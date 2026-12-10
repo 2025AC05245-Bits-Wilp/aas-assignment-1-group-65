@@ -1,0 +1,21 @@
+EMPLOYEE RESUME
+
+Employee ID: E001
+Name: Anindyasundar Jana
+Role: Frontend Developer
+
+Professional Summary:
+Frontend developer with experience in building responsive web applications using JavaScript and React.
+
+Technical Skills:
+- JavaScript
+- React
+- HTML and CSS
+- Basic TypeScript
+- Basic automated testing
+
+Project Experience:
+Developed reusable React components and integrated REST APIs for web applications.
+
+Development Areas:
+Advanced TypeScript, automated testing frameworks and enterprise deployment processes.

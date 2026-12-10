@@ -1,0 +1,20 @@
+[
+    {
+        "employee_id": "E001",
+        "weekly_learning_hours": 6,
+        "shift": "general",
+        "schedule_version": "1.0"
+    },
+    {
+        "employee_id": "E002",
+        "weekly_learning_hours": 6,
+        "shift": "general",
+        "schedule_version": "1.0"
+    },
+    {
+        "employee_id": "E003",
+        "weekly_learning_hours": 6,
+        "shift": "general",
+        "schedule_version": "1.0"
+    }
+]

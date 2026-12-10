@@ -1,0 +1,54 @@
+[
+    {
+        "jd_id": "JD001",
+        "version": "1.0",
+        "role": "Frontend Developer",
+        "required_skills": {
+            "JavaScript": 4,
+            "React": 4,
+            "TypeScript": 3,
+            "Automated Testing": 3
+        }
+    },
+    {
+        "jd_id": "JD002",
+        "version": "1.0",
+        "role": "Technical Lead",
+        "required_skills": {
+            "Programming": 4,
+            "System Design": 4,
+            "Mentoring": 4,
+            "Stakeholder Communication": 3
+        }
+    },
+    {
+        "jd_id": "JD003",
+        "version": "1.0",
+        "role": "AI Document Retrieval PoC",
+        "required_skills": {
+            "React": 4,
+            "Python": 3,
+            "FastAPI": 3,
+            "Vector Databases": 2
+        }
+    },
+    {
+        "jd_id": "JD004",
+        "version": "1.0",
+        "role": "Senior Software Engineer",
+        "required_skills": {
+            "Programming": 4,
+            "System Design": 2,
+            "Mentoring": 1,
+            "Stakeholder Communication": 2
+        }
+    },
+    {
+        "jd_id": "JD005",
+        "version": "1.0",
+        "role": "Python Developer",
+        "required_skills": {
+            "Python": 3
+        }
+    }
+]

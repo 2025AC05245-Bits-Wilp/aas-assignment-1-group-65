@@ -1,0 +1,24 @@
+TEMPORARY ASSIGNMENT – AI DOCUMENT RETRIEVAL POC
+
+Employee ID: E003
+Employee Name: Vidhee L Gujrati
+Current Role: React Developer
+
+Assignment Objective:
+Develop a small AI-enabled document retrieval application that allows users to search technical documents and retrieve relevant information.
+
+Required Technologies:
+- Python
+- FastAPI
+- Vector databases
+- React
+
+Expected Deliverables:
+A working backend service, document ingestion functionality, vector-based retrieval and a functional demonstration.
+
+Delivery Window:
+Four weeks from assignment initiation.
+
+The employee currently has strong React knowledge but limited experience with Python, FastAPI and vector databases.
+
+The PoC manager will review the final implementation and provide assessment sign-off.
