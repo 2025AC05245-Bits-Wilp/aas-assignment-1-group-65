@@ -1,0 +1,76 @@
+{
+    "version": "1.0",
+    "skills": {
+        "JavaScript": [
+            "javascript",
+            "js",
+            "ecmascript"
+        ],
+        "React": [
+            "react",
+            "react.js",
+            "reactjs"
+        ],
+        "TypeScript": [
+            "typescript",
+            "typed javascript"
+        ],
+        "Automated Testing": [
+            "automated testing",
+            "test automation",
+            "automated tests",
+            "playwright",
+            "selenium",
+            "jest"
+        ],
+        "Internal CI/CD": [
+            "ci/cd",
+            "deployment process",
+            "deployment procedures",
+            "rollback procedures",
+            "rollback process",
+            "team handoffs",
+            "release handoffs",
+            "release coordination"
+        ],
+        "Programming": [
+            "programming",
+            "software development"
+        ],
+        "System Design": [
+            "system design",
+            "application architecture",
+            "architecture design",
+            "scalable architecture"
+        ],
+        "Mentoring": [
+            "mentoring",
+            "team mentoring",
+            "technical guidance"
+        ],
+        "Stakeholder Communication": [
+            "stakeholder communication",
+            "stakeholder management",
+            "communicating technical decisions"
+        ],
+        "Python": [
+            "python",
+            "python programming"
+        ],
+        "FastAPI": [
+            "fastapi",
+            "fast api"
+        ],
+        "Vector Databases": [
+            "vector database",
+            "vector databases",
+            "vector db",
+            "chromadb"
+        ],
+        "AI Integration": [
+            "ai integration",
+            "ai document retrieval",
+            "ai-enabled document retrieval"
+        ]
+    }
+}

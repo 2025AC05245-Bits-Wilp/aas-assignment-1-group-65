@@ -5,6 +5,8 @@ from uuid import uuid4
 from src.ingestion import run_ingestion
 from src.audit_logger import write_audit_log
 from src.document_parser import run_document_parsing
+from src.skill_extractor import run_skill_extraction
+from src.reconciliation import run_reconciliation
 
 
 def main():
@@ -18,8 +20,16 @@ def main():
     write_audit_log(config["log_path"], "PIPELINE_STARTED", "SUCCESS", run_id=run_id)
 
     try:
+        # Stage 1: Data ingestion
         result = run_ingestion(config, run_id)
 
+        print("\nIngestion Summary")
+        print("-----------------")
+
+        for key, value in result.items():
+            print(f"{key}: {value}")
+
+        # Stage 2: Document parsing
         parsing_result = run_document_parsing(config, run_id)
 
         print("\nDocument Parsing Summary")
@@ -28,26 +38,50 @@ def main():
         for key, value in parsing_result.items():
             print(f"{key}: {value}")
 
+        # Stage 3: Skill extraction
+        extraction_result = run_skill_extraction(config, run_id)
+
+        print("\nSkill Extraction Summary")
+        print("------------------------")
+
+        for key, value in extraction_result.items():
+            print(f"{key}: {value}")
+
+        # Stage 4: Reconciliation
+        reconciliation_result = run_reconciliation(config, run_id)
+
+        print("\nReconciliation Summary")
+        print("----------------------")
+
+        for key, value in reconciliation_result.items():
+            print(f"{key}: {value}")
+
+        # Determine overall pipeline status
         status = (
             "PARTIAL_FAILURE"
-            if (result["failed"] > 0 or parsing_result["failed"] > 0)
+            if (
+                result["failed"] > 0
+                or parsing_result["failed"] > 0
+                or extraction_result["failed"] > 0
+                or reconciliation_result["failed"] > 0
+            )
             else "SUCCESS"
         )
 
+        # Record pipeline completion
         write_audit_log(
             config["log_path"],
             "PIPELINE_COMPLETED",
             status,
             run_id=run_id,
             parsing_summary=parsing_result,
+            extraction_summary=extraction_result,
+            reconciliation_summary=reconciliation_result,
             **result,
         )
 
-        print("\nIngestion Summary")
-        print("-----------------")
-
-        for key, value in result.items():
-            print(f"{key}: {value}")
+        print("\nPipeline Status:", status)
+        print("Run ID:", run_id)
 
     except Exception as error:
         write_audit_log(
