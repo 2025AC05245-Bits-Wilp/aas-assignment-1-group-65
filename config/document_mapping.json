@@ -1,0 +1,48 @@
+{
+    "version": "1.0",
+    "documents": [
+        {
+            "source_file": "documents/E001_week1_notes.txt",
+            "employee_id": "E001",
+            "source_type": "week1_notes",
+            "source_version": "1.0",
+            "source_event_at": "2026-12-07T10:00:00+05:30",
+            "reconcile": true
+        },
+        {
+            "source_file": "documents/E001_meeting_transcript.txt",
+            "employee_id": "E001",
+            "source_type": "meeting_transcript",
+            "source_version": "1.0",
+            "source_event_at": "2026-12-07T10:00:00+05:30",
+            "reconcile": true
+        },
+        {
+            "source_file": "documents/E003_poc_brief.txt",
+            "employee_id": "E003",
+            "source_type": "poc_brief",
+            "source_version": "1.0",
+            "source_event_at": "2026-12-07T11:00:00+05:30",
+            "reconcile": true
+        },
+        {
+            "source_file": "employee_profiles/resumes/E001_resume.txt",
+            "employee_id": "E001",
+            "source_type": "resume",
+            "source_version": "1.0",
+            "source_event_at": "2026-12-01T09:00:00+05:30",
+            "reconcile": false
+        },
+        {
+            "source_file": "documents/cicd_kt_document.txt",
+            "employee_id": null,
+            "source_type": "knowledge_transfer",
+            "source_version": "1.0",
+            "source_event_at": "2026-12-01T09:00:00+05:30",
+            "reconcile": false
+        }
+    ],
+    "proposed_required_levels": {
+        "Internal CI/CD": 2
+    }
+}
