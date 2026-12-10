@@ -1,0 +1,20 @@
+{
+    "pipeline_name": "SkillPath AI",
+    "pipeline_version": "1.0.0",
+    "dataset_version": "1.0",
+    "input_path": "data/input",
+    "bronze_path": "data/bronze",
+    "staging_path": "data/staging",
+    "silver_path": "data/silver",
+    "quarantine_path": "data/quarantine",
+    "log_path": "logs/ingestion.jsonl",
+    "max_retries": 3,
+    "retry_delay_seconds": 2,
+    "supported_formats": [
+        ".json",
+        ".csv",
+        ".txt",
+        ".pdf",
+        ".docx"
+    ]
+}
