@@ -1,0 +1,21 @@
+MEETING TRANSCRIPT - WEEK-1 CHECK-IN
+
+Employee ID: E001
+Employee Name: Anindyasundar Jana
+Participants: Reporting Manager and Employee
+
+Manager:
+The employee should become familiar with our internal
+CI/CD deployment process.
+
+Employee:
+I have worked with frontend applications but have limited
+experience with enterprise deployment procedures.
+
+Manager:
+Understanding rollback procedures and team handoffs is
+also important for production releases.
+
+Action Item:
+Review these additional responsibilities and include
+approved requirements in the onboarding learning plan.

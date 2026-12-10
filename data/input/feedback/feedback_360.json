@@ -1,0 +1,29 @@
+[
+    {
+        "feedback_id": "F360001",
+        "employee_id": "E002",
+        "reviewer_role": "Peer",
+        "skill": "Mentoring",
+        "rating": 2,
+        "feedback": "Provides technical assistance but needs more structured mentoring.",
+        "source_version": "1.0"
+    },
+    {
+        "feedback_id": "F360002",
+        "employee_id": "E002",
+        "reviewer_role": "Reporting Manager",
+        "skill": "Stakeholder Communication",
+        "rating": 2,
+        "feedback": "Needs improvement in communicating technical decisions to stakeholders.",
+        "source_version": "1.0"
+    },
+    {
+        "feedback_id": "F360003",
+        "employee_id": "E002",
+        "reviewer_role": "Technical Lead",
+        "skill": "System Design",
+        "rating": 2,
+        "feedback": "Requires additional exposure to architecture and design decisions.",
+        "source_version": "1.0"
+    }
+]
