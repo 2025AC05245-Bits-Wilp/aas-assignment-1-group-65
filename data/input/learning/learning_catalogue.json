@@ -1,0 +1,125 @@
+[
+    {
+        "module_id": "M01",
+        "title": "TypeScript Fundamentals",
+        "skill": "TypeScript",
+        "duration_hours": 4,
+        "prerequisites": [],
+        "rubric_id": "R01",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M02",
+        "title": "Advanced React with TypeScript",
+        "skill": "React",
+        "duration_hours": 4,
+        "prerequisites": [
+            "M01"
+        ],
+        "rubric_id": "R02",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M03",
+        "title": "Automated Testing",
+        "skill": "Automated Testing",
+        "duration_hours": 6,
+        "prerequisites": [
+            "M02"
+        ],
+        "rubric_id": "R03",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M04",
+        "title": "Internal CI/CD and Deployment",
+        "skill": "Internal CI/CD",
+        "duration_hours": 4,
+        "prerequisites": [
+            "M03"
+        ],
+        "rubric_id": "R04",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M05",
+        "title": "System Design Fundamentals",
+        "skill": "System Design",
+        "duration_hours": 6,
+        "prerequisites": [],
+        "rubric_id": "R05",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M06",
+        "title": "Architecture Case Study",
+        "skill": "System Design",
+        "duration_hours": 6,
+        "prerequisites": [
+            "M05"
+        ],
+        "rubric_id": "R06",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M07",
+        "title": "Team Mentoring",
+        "skill": "Mentoring",
+        "duration_hours": 4,
+        "prerequisites": [],
+        "rubric_id": "R07",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M08",
+        "title": "Stakeholder Communication",
+        "skill": "Stakeholder Communication",
+        "duration_hours": 2,
+        "prerequisites": [],
+        "rubric_id": "R08",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M09",
+        "title": "Python Programming",
+        "skill": "Python",
+        "duration_hours": 6,
+        "prerequisites": [],
+        "rubric_id": "R09",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M10",
+        "title": "FastAPI Development",
+        "skill": "FastAPI",
+        "duration_hours": 6,
+        "prerequisites": [
+            "M09"
+        ],
+        "rubric_id": "R10",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M11",
+        "title": "Vector Database Fundamentals",
+        "skill": "Vector Databases",
+        "duration_hours": 4,
+        "prerequisites": [
+            "M09"
+        ],
+        "rubric_id": "R11",
+        "version": "1.0"
+    },
+    {
+        "module_id": "M12",
+        "title": "Integrated AI Document Retrieval PoC",
+        "skill": "AI Integration",
+        "duration_hours": 8,
+        "prerequisites": [
+            "M10",
+            "M11"
+        ],
+        "rubric_id": "R12",
+        "version": "1.0"
+    }
+]

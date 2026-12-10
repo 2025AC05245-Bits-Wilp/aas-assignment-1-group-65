@@ -1,0 +1,25 @@
+[
+    {
+        "project_id": "PRJ001",
+        "employee_id": "E002",
+        "project_name": "Enterprise Application Development",
+        "role": "Senior Software Engineer",
+        "skills_used": [
+            "Programming",
+            "System Design"
+        ],
+        "delivery_status": "completed",
+        "source_version": "1.0"
+    },
+    {
+        "project_id": "PRJ002",
+        "employee_id": "E003",
+        "project_name": "Frontend Dashboard Development",
+        "role": "React Developer",
+        "skills_used": [
+            "React"
+        ],
+        "delivery_status": "completed",
+        "source_version": "1.0"
+    }
+]

@@ -1,0 +1,23 @@
+[
+    {
+        "milestone_id": "MS001",
+        "employee_id": "E001",
+        "milestone": "Onboarding competency assessment",
+        "target_week": 4,
+        "priority": "medium"
+    },
+    {
+        "milestone_id": "MS002",
+        "employee_id": "E002",
+        "milestone": "Technical Lead readiness review",
+        "target_week": 6,
+        "priority": "medium"
+    },
+    {
+        "milestone_id": "MS003",
+        "employee_id": "E003",
+        "milestone": "AI document retrieval PoC demonstration",
+        "target_week": 4,
+        "priority": "high"
+    }
+]

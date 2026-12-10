@@ -1,0 +1,23 @@
+[
+    {
+        "employee_id": "E001",
+        "shift": "general",
+        "weekly_working_hours": 40,
+        "approved_leave_hours": 0,
+        "schedule_version": "1.0"
+    },
+    {
+        "employee_id": "E002",
+        "shift": "rotational",
+        "weekly_working_hours": 40,
+        "approved_leave_hours": 0,
+        "schedule_version": "1.0"
+    },
+    {
+        "employee_id": "E003",
+        "shift": "general",
+        "weekly_working_hours": 40,
+        "approved_leave_hours": 0,
+        "schedule_version": "1.0"
+    }
+]
