@@ -1,0 +1,15 @@
+KNOWLEDGE TRANSFER – INTERNAL CI/CD PROCESS
+
+Document ID: KT001
+Document Version: 1.0
+
+The frontend deployment process begins with source code review and automated build validation.
+
+Once the build is successful, the application is deployed to the testing environment. The QA team validates the release before production deployment.
+
+In case of a production failure, the deployment team follows the approved rollback procedure to restore the previous stable version.
+
+Developers are expected to coordinate with the QA and deployment teams during release handoffs.
+
+Required Competency:
+Internal CI/CD deployment, rollback procedures and release coordination.
