@@ -1,0 +1,9 @@
+pandas
+pyarrow
+pydantic
+duckdb
+chromadb
+scikit-learn
+pypdf
+python-docx
+pytest
