@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from src.ingestion import run_ingestion
 from src.audit_logger import write_audit_log
+from src.document_parser import run_document_parsing
 
 
 def main():
@@ -19,10 +20,27 @@ def main():
     try:
         result = run_ingestion(config, run_id)
 
-        status = "PARTIAL_FAILURE" if result["failed"] > 0 else "SUCCESS"
+        parsing_result = run_document_parsing(config, run_id)
+
+        print("\nDocument Parsing Summary")
+        print("------------------------")
+
+        for key, value in parsing_result.items():
+            print(f"{key}: {value}")
+
+        status = (
+            "PARTIAL_FAILURE"
+            if (result["failed"] > 0 or parsing_result["failed"] > 0)
+            else "SUCCESS"
+        )
 
         write_audit_log(
-            config["log_path"], "PIPELINE_COMPLETED", status, run_id=run_id, **result
+            config["log_path"],
+            "PIPELINE_COMPLETED",
+            status,
+            run_id=run_id,
+            parsing_summary=parsing_result,
+            **result,
         )
 
         print("\nIngestion Summary")
