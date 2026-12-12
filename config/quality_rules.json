@@ -1,0 +1,154 @@
+{
+    "version": "1.0",
+    "skill_level_range": [0, 5],
+    "rating_range": [1, 5],
+    "feedback_conflict_threshold": 3,
+    "default_weekly_learning_hours": 2,
+    "approved_versions": {
+        "job_descriptions": ["1.0"],
+        "competency_matrix": ["1.0"],
+        "learning_catalogue": ["1.0"],
+        "rubrics": ["1.0"],
+        "feedback": ["1.0"],
+        "schedules": ["1.0"]
+    },
+    "datasets": {
+        "employees": {
+            "file": "employee_profiles/employees.json",
+            "key": "employee_id",
+            "owner_role": "hr_admin",
+            "mandatory": ["employee_id", "journey", "target_role", "jd_id", "jd_version", "skills"],
+            "types": {"employee_id": "str", "journey": "str", "target_role": "str", "jd_id": "str", "jd_version": "str", "skills": "dict"},
+            "allowed_values": {"journey": ["onboarding", "promotion", "poc_shift"]},
+            "skill_fields": ["skills"],
+            "jd_reference": {"id_field": "jd_id", "version_field": "jd_version"}
+        },
+        "job_descriptions": {
+            "file": "role_profiles/job_descriptions.json",
+            "key": ["jd_id", "version"],
+            "owner_role": "ld_partner",
+            "mandatory": ["jd_id", "version", "role", "required_skills"],
+            "types": {"jd_id": "str", "version": "str", "role": "str", "required_skills": "dict"},
+            "skill_fields": ["required_skills"],
+            "version_field": "version",
+            "version_category": "job_descriptions"
+        },
+        "competency_matrix": {
+            "file": "role_profiles/competency_matrix.json",
+            "key": "role",
+            "owner_role": "ld_partner",
+            "mandatory": ["matrix_version", "role", "competencies"],
+            "types": {"matrix_version": "str", "role": "str", "competencies": "list"},
+            "version_field": "matrix_version",
+            "version_category": "competency_matrix"
+        },
+        "learning_catalogue": {
+            "file": "learning/learning_catalogue.json",
+            "key": "module_id",
+            "owner_role": "ld_partner",
+            "mandatory": ["module_id", "title", "skill", "duration_hours", "prerequisites", "rubric_id", "version"],
+            "types": {"module_id": "str", "title": "str", "skill": "str", "duration_hours": "number", "prerequisites": "list", "rubric_id": "str", "version": "str"},
+            "positive_numbers": ["duration_hours"],
+            "version_field": "version",
+            "version_category": "learning_catalogue"
+        },
+        "rubrics": {
+            "file": "learning/rubrics.json",
+            "key": "rubric_id",
+            "owner_role": "sme_assessor",
+            "mandatory": ["rubric_id", "module_id", "version", "practical_task", "criteria", "pass_threshold", "reviewer_role"],
+            "types": {"rubric_id": "str", "module_id": "str", "version": "str", "practical_task": "str", "criteria": "dict", "pass_threshold": "number", "reviewer_role": "str"},
+            "version_field": "version",
+            "version_category": "rubrics"
+        },
+        "interview_feedback": {
+            "file": "feedback/interview_feedback.json",
+            "key": "feedback_id",
+            "owner_role": "reporting_manager",
+            "mandatory": ["feedback_id", "employee_id", "skill", "rating", "feedback", "reviewer_role", "source_version"],
+            "types": {"feedback_id": "str", "employee_id": "str", "skill": "str", "rating": "number", "feedback": "str", "reviewer_role": "str", "source_version": "str"},
+            "rating_fields": ["rating"],
+            "version_field": "source_version",
+            "version_category": "feedback",
+            "conflict_group": "feedback"
+        },
+        "feedback_360": {
+            "file": "feedback/feedback_360.json",
+            "key": "feedback_id",
+            "owner_role": "reporting_manager",
+            "mandatory": ["feedback_id", "employee_id", "skill", "rating", "feedback", "reviewer_role", "source_version"],
+            "types": {"feedback_id": "str", "employee_id": "str", "skill": "str", "rating": "number", "feedback": "str", "reviewer_role": "str", "source_version": "str"},
+            "rating_fields": ["rating"],
+            "version_field": "source_version",
+            "version_category": "feedback",
+            "conflict_group": "feedback"
+        },
+        "appraisals": {
+            "file": "feedback/appraisals.json",
+            "key": "appraisal_id",
+            "owner_role": "reporting_manager",
+            "mandatory": ["appraisal_id", "employee_id", "review_period", "overall_rating", "competencies", "source_version"],
+            "types": {"appraisal_id": "str", "employee_id": "str", "review_period": "str", "overall_rating": "number", "competencies": "dict", "source_version": "str"},
+            "rating_fields": ["overall_rating"],
+            "skill_fields": ["competencies"],
+            "version_field": "source_version",
+            "version_category": "feedback"
+        },
+        "project_history": {
+            "file": "feedback/project_history.json",
+            "key": "project_id",
+            "owner_role": "reporting_manager",
+            "mandatory": ["project_id", "employee_id", "project_name", "skills_used", "delivery_status", "source_version"],
+            "types": {"project_id": "str", "employee_id": "str", "project_name": "str", "skills_used": "list", "delivery_status": "str", "source_version": "str"},
+            "version_field": "source_version",
+            "version_category": "feedback"
+        },
+        "availability": {
+            "file": "schedules/availability.json",
+            "key": "employee_id",
+            "owner_role": "hr_admin",
+            "mandatory": ["employee_id", "weekly_learning_hours", "shift", "schedule_version"],
+            "types": {"employee_id": "str", "weekly_learning_hours": "number", "shift": "str", "schedule_version": "str"},
+            "non_negative_numbers": ["weekly_learning_hours"],
+            "version_field": "schedule_version",
+            "version_category": "schedules"
+        },
+        "leave_and_shifts": {
+            "file": "schedules/leave_and_shifts.json",
+            "key": "employee_id",
+            "owner_role": "hr_admin",
+            "mandatory": ["employee_id", "shift", "weekly_working_hours", "approved_leave_hours", "schedule_version"],
+            "types": {"employee_id": "str", "shift": "str", "weekly_working_hours": "number", "approved_leave_hours": "number", "schedule_version": "str"},
+            "non_negative_numbers": ["weekly_working_hours", "approved_leave_hours"],
+            "version_field": "schedule_version",
+            "version_category": "schedules"
+        },
+        "project_milestones": {
+            "file": "schedules/project_milestones.json",
+            "key": "milestone_id",
+            "owner_role": "reporting_manager",
+            "mandatory": ["milestone_id", "employee_id", "milestone", "target_week", "priority"],
+            "types": {"milestone_id": "str", "employee_id": "str", "milestone": "str", "target_week": "number", "priority": "str"},
+            "positive_numbers": ["target_week"],
+            "allowed_values": {"priority": ["low", "medium", "high"]}
+        },
+        "schedule_events": {
+            "file": "schedules/schedule_events.json",
+            "key": "event_id",
+            "owner_role": "reporting_manager",
+            "mandatory": ["event_id", "employee_id", "event_type", "start_week", "end_week", "updated_weekly_hours"],
+            "types": {"event_id": "str", "employee_id": "str", "event_type": "str", "start_week": "number", "end_week": "number", "updated_weekly_hours": "number"},
+            "non_negative_numbers": ["updated_weekly_hours"],
+            "week_range": ["start_week", "end_week"]
+        }
+    },
+    "pii": {
+        "drop_fields": ["employee_name", "email", "phone", "personal_email", "mobile", "address", "date_of_birth", "aadhaar", "pan"],
+        "patterns": {
+            "EMAIL": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+            "AADHAAR": "\\b[2-9][0-9]{3}\\s?[0-9]{4}\\s?[0-9]{4}\\b",
+            "PAN": "\\b[A-Z]{5}[0-9]{4}[A-Z]\\b",
+            "PHONE": "(?<![\\w-])(?:\\+91[\\s-]?)?[6-9][0-9]{9}(?![\\w-])"
+        }
+    }
+}

@@ -50,5 +50,14 @@
         "required_skills": {
             "Python": 3
         }
+    },
+    {
+        "jd_id": "JD001",
+        "version": "0.9",
+        "role": "Frontend Developer",
+        "required_skills": {
+            "JavaScript": 3,
+            "React": 3
+        }
     }
 ]
