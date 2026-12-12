@@ -7,6 +7,7 @@ from src.ingestion import run_ingestion
 from src.document_parser import run_document_parsing
 from src.skill_extractor import run_skill_extraction
 from src.reconciliation import run_reconciliation
+from src.quality_gates import run_quality_gates
 from src.audit_logger import write_audit_log
 
 
@@ -34,11 +35,14 @@ def main():
 
         reconciliation_result = run_reconciliation(config, run_id)
 
+        quality_result = run_quality_gates(config, run_id)
+
         summaries = {
             "ingestion": ingestion_result,
             "parsing": parsing_result,
             "extraction": extraction_result,
             "reconciliation": reconciliation_result,
+            "quality_gates": quality_result,
         }
 
         has_failure = any(
@@ -61,7 +65,13 @@ def main():
         print("\nPipeline Status:", status)
         print("Run ID:", run_id)
 
-        print("Silver publication is awaiting " "Task 3 quality validation.")
+        print(
+            f"Quality gates: {quality_result['passed']} passed, "
+            f"{quality_result['passed_with_fallback']} passed with fallback, "
+            f"{quality_result['quarantined']} quarantined"
+        )
+        print(f"Silver tables: {config['silver_path']}/{run_id}")
+        print(f"Quarantine:    {config['quarantine_path']}/{run_id}")
 
         return 1 if has_failure else 0
 
