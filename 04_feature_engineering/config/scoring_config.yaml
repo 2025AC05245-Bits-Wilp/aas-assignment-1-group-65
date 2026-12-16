@@ -1,0 +1,15 @@
+# Versioned scoring / policy parameters. Hashed into every feature definition version.
+scoring_config_version: "sc-1.0.0"
+promotion_readiness_weights: {skill_gap: 0.60, appraisal: 0.25, feedback_360: 0.15}
+appraisal_half_life_days: 365
+max_rating: 5.0
+max_severity: 3.0
+unsaid_default_criticality: 2.0       # assumed mean criticality of a formal JD responsibility
+ramp_urgency_horizon_days: 28
+capacity:
+  weekly_learning_cap_hours: 6.0      # policy cap on study time per week
+  high_load_factor_floor: 0.25        # full-crunch week keeps 25% of the cap (6h -> 1.5h)
+  hours_per_leave_day: 8
+  planning_weeks: 4
+  lookahead_days: 56
+high_load_event_types: [release, audit, quarter_close, poc_demo, client_travel]

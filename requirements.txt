@@ -1,10 +1,2 @@
-pandas
-pyarrow
-pydantic
-duckdb
-chromadb
-scikit-learn
-pypdf
-python-docx
-pytest
-reportlab
+pyyaml>=6.0
+pytest>=8.0

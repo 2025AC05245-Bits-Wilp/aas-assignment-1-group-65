@@ -1,0 +1,392 @@
+[
+  {
+    "case_id": "CASE-1",
+    "entity_id": "NH-001",
+    "track": "onboarding",
+    "as_of": "2026-12-14",
+    "jd": {
+      "jd_id": "JD-DE-L2",
+      "jd_version": "v3.1",
+      "role": "Data Engineer L2",
+      "required_skills": [
+        {
+          "skill": "python",
+          "level": 4,
+          "weight": 3
+        },
+        {
+          "skill": "sql",
+          "level": 3,
+          "weight": 2
+        },
+        {
+          "skill": "airflow",
+          "level": 3,
+          "weight": 2
+        },
+        {
+          "skill": "aws",
+          "level": 3,
+          "weight": 2
+        },
+        {
+          "skill": "data_modeling",
+          "level": 3,
+          "weight": 1
+        },
+        {
+          "skill": "communication",
+          "level": 3,
+          "weight": 1
+        }
+      ],
+      "responsibilities": [
+        "build_pipelines",
+        "own_dq_checks",
+        "oncall_rotation",
+        "document_designs"
+      ]
+    },
+    "resume": {
+      "ts": "2026-11-10",
+      "skills": {
+        "python": 4,
+        "sql": 3,
+        "aws": 2,
+        "data_modeling": 2,
+        "communication": 4
+      }
+    },
+    "interview": {
+      "ts": "2026-11-20",
+      "overall_score": 4,
+      "recommendation": "hire",
+      "positives": [
+        {
+          "theme": "python",
+          "strength": 3
+        },
+        {
+          "theme": "communication",
+          "strength": 2
+        }
+      ],
+      "improvements": [
+        {
+          "theme": "airflow",
+          "severity": 3
+        },
+        {
+          "theme": "data_modeling",
+          "severity": 2
+        }
+      ]
+    },
+    "week1_unsaid": {
+      "ts": "2026-12-11",
+      "items": [
+        {
+          "item": "legacy_etl_handoff",
+          "criticality": 3,
+          "in_jd": false
+        },
+        {
+          "item": "weekly_stakeholder_sync",
+          "criticality": 2,
+          "in_jd": false
+        },
+        {
+          "item": "jira_triage",
+          "criticality": 1,
+          "in_jd": true
+        }
+      ]
+    },
+    "schedule": {
+      "contracted_hours": 40,
+      "committed_hours": 32,
+      "shift_pattern": "day",
+      "shift_duty_hours": 0,
+      "leave": [
+        {
+          "ts": "2026-12-05",
+          "start": "2027-01-01",
+          "end": "2027-01-02"
+        }
+      ],
+      "calendar": [
+        {
+          "ts": "2026-12-01",
+          "type": "release",
+          "start": "2026-12-28",
+          "end": "2027-01-08"
+        },
+        {
+          "ts": "2026-12-20",
+          "type": "audit",
+          "start": "2027-01-11",
+          "end": "2027-01-15"
+        }
+      ]
+    },
+    "labels": {}
+  },
+  {
+    "case_id": "CASE-2",
+    "entity_id": "PR-002",
+    "track": "promotion",
+    "as_of": "2026-12-14",
+    "target_role": {
+      "jd_id": "JD-SDE-L4",
+      "jd_version": "v2.0",
+      "role": "Senior Engineer L4",
+      "competency_matrix": [
+        {
+          "skill": "system_design",
+          "level": 4,
+          "weight": 3
+        },
+        {
+          "skill": "leadership",
+          "level": 3,
+          "weight": 3
+        },
+        {
+          "skill": "mentoring",
+          "level": 3,
+          "weight": 2
+        },
+        {
+          "skill": "stakeholder_mgmt",
+          "level": 3,
+          "weight": 2
+        },
+        {
+          "skill": "python",
+          "level": 5,
+          "weight": 1
+        }
+      ]
+    },
+    "competency_snapshots": [
+      {
+        "ts": "2026-01-10",
+        "levels": {
+          "system_design": 3,
+          "leadership": 2,
+          "mentoring": 1,
+          "stakeholder_mgmt": 2,
+          "python": 4
+        }
+      },
+      {
+        "ts": "2026-10-01",
+        "levels": {
+          "system_design": 3,
+          "leadership": 2,
+          "mentoring": 2,
+          "stakeholder_mgmt": 3,
+          "python": 5
+        }
+      }
+    ],
+    "appraisals": [
+      {
+        "ts": "2026-02-15",
+        "cycle": "FY25-H2",
+        "rating": 3.8,
+        "improvements": [
+          {
+            "theme": "system_design",
+            "severity": 2
+          }
+        ]
+      },
+      {
+        "ts": "2026-08-20",
+        "cycle": "FY26-H1",
+        "rating": 4.2,
+        "improvements": [
+          {
+            "theme": "leadership",
+            "severity": 2
+          }
+        ]
+      },
+      {
+        "ts": "2027-02-15",
+        "cycle": "FY26-H2",
+        "rating": 4.8,
+        "improvements": []
+      }
+    ],
+    "feedback_360": [
+      {
+        "ts": "2026-10-05",
+        "competency": "leadership",
+        "score": 3.5
+      },
+      {
+        "ts": "2026-10-05",
+        "competency": "mentoring",
+        "score": 3.0
+      },
+      {
+        "ts": "2026-10-05",
+        "competency": "stakeholder_mgmt",
+        "score": 4.0
+      }
+    ],
+    "delivery": {
+      "ts": "2026-12-01",
+      "story_points_90d": 120,
+      "calendar_working_days_90d": 63,
+      "available_days_90d": 50
+    },
+    "schedule": {
+      "contracted_hours": 40,
+      "committed_hours": 30,
+      "shift_pattern": "day",
+      "shift_duty_hours": 0,
+      "leave": [],
+      "calendar": [
+        {
+          "ts": "2026-11-15",
+          "type": "quarter_close",
+          "start": "2026-12-21",
+          "end": "2026-12-31"
+        }
+      ]
+    },
+    "labels": {
+      "promotion_outcome": {
+        "value": "promoted",
+        "available_at": "2027-04-01"
+      }
+    }
+  },
+  {
+    "case_id": "CASE-3",
+    "entity_id": "PC-003",
+    "track": "poc_shift",
+    "as_of": "2026-12-14",
+    "brief": {
+      "ts": "2026-12-10",
+      "jd_id": "POC-GCP-17",
+      "jd_version": "v1.0",
+      "title": "GCP Vertex AI feature PoC",
+      "deadline": "2027-01-22",
+      "target_skills": [
+        {
+          "skill": "gcp",
+          "level": 3,
+          "weight": 3
+        },
+        {
+          "skill": "bigquery",
+          "level": 3,
+          "weight": 3
+        },
+        {
+          "skill": "vertexai",
+          "level": 2,
+          "weight": 2
+        },
+        {
+          "skill": "terraform",
+          "level": 2,
+          "weight": 2
+        },
+        {
+          "skill": "python",
+          "level": 3,
+          "weight": 1
+        }
+      ]
+    },
+    "skill_profile": {
+      "ts": "2026-11-30",
+      "skills": {
+        "java": 4,
+        "spring": 4,
+        "postgres": 3,
+        "kubernetes": 3,
+        "python": 3,
+        "terraform": 1
+      }
+    },
+    "schedule": {
+      "contracted_hours": 40,
+      "committed_hours": 24,
+      "shift_pattern": "rotational",
+      "shift_duty_hours": 4,
+      "leave": [
+        {
+          "ts": "2026-12-02",
+          "start": "2026-12-24",
+          "end": "2026-12-25"
+        }
+      ],
+      "calendar": [
+        {
+          "ts": "2026-12-10",
+          "type": "poc_demo",
+          "start": "2027-01-18",
+          "end": "2027-01-22"
+        }
+      ]
+    },
+    "labels": {
+      "poc_outcome": {
+        "value": "success",
+        "available_at": "2027-02-05"
+      }
+    }
+  },
+  {
+    "case_id": "CASE-4",
+    "entity_id": "BAD-004",
+    "track": "onboarding",
+    "as_of": "2026-12-14",
+    "jd": {
+      "jd_id": "JD-DE-L2",
+      "role": "Data Engineer L2",
+      "required_skills": [
+        {
+          "skill": "python",
+          "level": 4,
+          "weight": 3
+        }
+      ],
+      "responsibilities": [
+        "build_pipelines"
+      ]
+    },
+    "resume": {
+      "ts": "2026-11-10",
+      "skills": {
+        "python": 4
+      },
+      "pan": "ABCDE1234F",
+      "contact": "ravi.k@example.com, +91 9876543210"
+    },
+    "interview": {
+      "ts": "2026-11-20",
+      "overall_score": 5,
+      "recommendation": "no_hire",
+      "positives": [
+        {
+          "theme": "python",
+          "strength": 3
+        }
+      ],
+      "improvements": []
+    },
+    "week1_unsaid": {
+      "ts": "2026-12-11",
+      "items": []
+    },
+    "schedule": null,
+    "labels": {}
+  }
+]
