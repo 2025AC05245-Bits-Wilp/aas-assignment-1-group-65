@@ -1,31 +1,3 @@
-# Python virtual environment
-.venv/
-venv/
-
-# Python cache
 __pycache__/
-*.pyc
 .pytest_cache/
-
-# Environment configuration
-.env
-.env.*
-
-# Generated databases
-storage/*.db
-storage/*.duckdb
-storage/vector_store/
-
-# Generated data
-data/bronze/
-data/staging/
-data/silver/
-data/quarantine/
-
-# Generated outputs and logs
-logs/
-outputs/
-
-# Operating system files
-.DS_Store
-Thumbs.db
+*.sqlite
