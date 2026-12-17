@@ -100,6 +100,6 @@ modules = [
  {"id":"COMM-201","skill":"communication","level_from":3,"level_to":4,"hours":4,"prerequisites":[]},
 ]
 
-(OUT/"cases.json").write_text(json.dumps(cases, indent=2))
-(OUT/"module_catalogue.json").write_text(json.dumps(modules, indent=2))
+(OUT/"cases.json").write_text(json.dumps(cases, indent=2), encoding="utf-8")
+(OUT/"module_catalogue.json").write_text(json.dumps(modules, indent=2), encoding="utf-8")
 print("wrote", len(cases), "cases and", len(modules), "modules")

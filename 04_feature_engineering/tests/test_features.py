@@ -7,9 +7,9 @@ from feature_store import FeatureStore, LeakageError
 from precheck import validate
 import fairness_checks as fc
 
-CASES = {c["entity_id"]: c for c in json.load(open(ROOT / "data/cases.json"))}
-CAT = json.load(open(ROOT / "data/module_catalogue.json"))
-CFG = yaml.safe_load(open(ROOT / "config/scoring_config.yaml"))
+CASES = {c["entity_id"]: c for c in json.load(open(ROOT / "data/cases.json", encoding="utf-8"))}
+CAT = json.load(open(ROOT / "data/module_catalogue.json", encoding="utf-8"))
+CFG = yaml.safe_load(open(ROOT / "config/scoring_config.yaml", encoding="utf-8"))
 
 
 def test_malformed_record_quarantined_and_valid_pass():

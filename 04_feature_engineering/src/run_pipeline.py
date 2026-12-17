@@ -11,7 +11,7 @@ import fairness_checks as fc
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs"; OUT.mkdir(exist_ok=True)
 RUN_ID = uuid.uuid4().hex[:8]
-LOG = open(OUT / "run_log.jsonl", "w")
+LOG = open(OUT / "run_log.jsonl", "w", encoding="utf-8")
 
 
 def log(stage, status, **kw):
@@ -20,9 +20,9 @@ def log(stage, status, **kw):
 
 
 def main():
-    cases = json.load(open(ROOT / "data/cases.json"))
-    catalogue = json.load(open(ROOT / "data/module_catalogue.json"))
-    cfg = yaml.safe_load(open(ROOT / "config/scoring_config.yaml"))
+    cases = json.load(open(ROOT / "data/cases.json", encoding="utf-8"))
+    catalogue = json.load(open(ROOT / "data/module_catalogue.json", encoding="utf-8"))
+    cfg = yaml.safe_load(open(ROOT / "config/scoring_config.yaml", encoding="utf-8"))
     (OUT / "feature_store.sqlite").unlink(missing_ok=True)
     fs = FeatureStore(str(OUT / "feature_store.sqlite"))
     ver = fs.register(ROOT / "config/feature_definitions.yaml", ROOT / "config/scoring_config.yaml")
@@ -105,9 +105,9 @@ def main():
             failed.append(k)
     report["failed_proofs"] = failed
 
-    json.dump(report, open(OUT / "feature_report.json", "w"), indent=2, default=str)
+    json.dump(report, open(OUT / "feature_report.json", "w", encoding="utf-8"), indent=2, default=str)
     cols = sorted({k for r in rows for k in r}, key=lambda c: (c not in ("entity_id", "track", "as_of"), c))
-    with open(OUT / "feature_vectors.csv", "w", newline="") as f:
+    with open(OUT / "feature_vectors.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, cols); w.writeheader(); w.writerows(rows)
     write_metadata_doc(fs, ver)
     log("pipeline", "complete" if not failed else "FAILED", registry_version=ver, failed_proofs=failed)
@@ -135,7 +135,7 @@ def write_metadata_doc(fs, ver):
             if f["view"] != view: continue
             s = f.get("safeguards", {})
             L.append(f"| `{n}` | {f['dtype']} | {', '.join(f['tracks'])} | {f['source']} | {f['formula']} | {s.get('skew','-')} | {s.get('leakage','-')} | {s.get('fairness','-')} |")
-    (ROOT / "docs/feature_metadata.md").write_text("\n".join(L) + "\n")
+    (ROOT / "docs/feature_metadata.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

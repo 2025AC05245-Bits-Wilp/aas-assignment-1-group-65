@@ -34,8 +34,8 @@ class FeatureStore:
 
     # ------------------------------------------------------------------ registry
     def register(self, definitions_path, scoring_cfg_path):
-        reg = yaml.safe_load(open(definitions_path))
-        cfg_txt = json.dumps(yaml.safe_load(open(scoring_cfg_path)), sort_keys=True)
+        reg = yaml.safe_load(open(definitions_path, encoding="utf-8"))
+        cfg_txt = json.dumps(yaml.safe_load(open(scoring_cfg_path, encoding="utf-8")), sort_keys=True)
         self.version = hashlib.sha256((json.dumps(reg, sort_keys=True) + cfg_txt).encode()).hexdigest()[:12]
         for f in reg["features"]:
             h = hashlib.sha256((json.dumps(f, sort_keys=True) + cfg_txt).encode()).hexdigest()[:12]
