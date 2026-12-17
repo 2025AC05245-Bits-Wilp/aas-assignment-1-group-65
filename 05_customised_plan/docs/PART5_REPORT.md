@@ -57,7 +57,7 @@ The rubric is a learning assessment only. It must not automatically approve a pr
 
 ### 5.1 Event contract
 
-The prototype consumes a JSON-like event with `event_id`, `type`, `start`, `end`, `weekly_hours`, `received_at`, `source` and `description`. The sample event is:
+The prototype reads the event from `05_customised_plan/events/schedule_change_event.json` (the contract the Task 6 listener will deliver). It has `event_id`, `type`, `start`, `end`, `weekly_hours`, `received_at`, `source` and `description`. The sample event is:
 
 - Event: `EVT-RELEASE-CRUNCH-001`
 - Type: `capacity_override`
@@ -68,7 +68,7 @@ This represents a two-week release crunch. The event is retained in the revised 
 
 ### 5.2 Recalculation
 
-The scheduler rebuilds the timeline from the original plan and the new capacity signal. It spreads weekly study capacity across weekdays, schedules modules in prerequisite order, and attaches an evaluation checkpoint two days after each module's completion (moved to the next weekday when needed). Rebuilding from the plan avoids accumulating date-shift errors across repeated events. A production implementation should make event processing idempotent using `event_id`, persist the event stream, and handle event cancellation/correction explicitly.
+The scheduler rebuilds the timeline from the original plan and all capacity signals. The baseline already respects what is known at the feature `as_of` date: the employee's high-load calendar events (study capacity at the 1.5 hours/week crunch floor) and approved leave (no study), using the same `ts <= as_of` leakage rule as Task 4. The schedule-change event is then added on top; when several signals cover the same day, the most restrictive one wins. Weekly capacity is spread across weekdays, modules are scheduled in prerequisite order, and each module gets an evaluation checkpoint two days after its last study day (moved to the next weekday when needed). A dependent module starts only after its prerequisite's evaluation checkpoint, so learners are assessed on a prerequisite before building on it. An AT_RISK timeline records the shortfall in days and an action for the PoC lead/manager. Rebuilding from the plan avoids accumulating date-shift errors across repeated events. A production implementation should make event processing idempotent using `event_id`, persist the event stream, and handle event cancellation/correction explicitly.
 
 ### 5.3 Versioning and diff
 
@@ -80,11 +80,11 @@ All three valid cases are generated before and after the same two-week release-c
 
 | Employee | Track | Modules | Learning hours | Baseline completion | After crunch | Deadline status |
 |---|---|---:|---:|---|---|---|
-| NH-001 | Onboarding | 4 | 36 | 27-Jan-2027 | 08-Feb-2027 | On time → On time |
-| PR-002 | Promotion | 5 | 40 | 29-Jan-2027 | 10-Feb-2027 | On time → On time |
-| PC-003 | PoC shift | 5 | 46 | 08-Feb-2027 | 18-Feb-2027 | At risk → At risk |
+| NH-001 | Onboarding | 4 | 36 | 08-Feb-2027 | 11-Feb-2027 | On time → On time |
+| PR-002 | Promotion | 5 | 40 | 11-Feb-2027 | 12-Feb-2027 | On time → On time |
+| PC-003 | PoC shift | 5 | 46 | 16-Feb-2027 | 26-Feb-2027 | At risk → At risk (shortfall 25 → 35 days) |
 
-The PoC case is already at risk under the baseline because the required learning volume exceeds the available capacity before the 22-Jan-2027 deadline. The crunch pushes completion further out. The system flags this honestly instead of silently violating the deadline or prerequisite order. A manager/PoC lead must then decide whether to increase protected learning time, reduce scope, add support, or revise the deadline.
+The baselines already include known load: NH-001's release (28-Dec to 08-Jan) and leave, PR-002's quarter close (21-Dec to 31-Dec) and PC-003's PoC demo week and leave. The crunch therefore moves PR-002 by only one day, because most of its window overlaps the quarter close the plan already allowed for, while NH-001 and PC-003 move by three and ten days. The PoC case is already at risk under the baseline because the required learning volume exceeds the available capacity before the 22-Jan-2027 deadline. The crunch pushes completion further out. The system flags this honestly instead of silently violating the deadline or prerequisite order. A manager/PoC lead must then decide whether to increase protected learning time, reduce scope, add support, or revise the deadline.
 
 `BAD-004` is quarantined with the same Part-4 validation findings (missing JD version, missing schedule feed, contradictory interview feedback and detected PII); no plan or schedule is generated for it.
 
@@ -142,6 +142,7 @@ The script writes the Part-5 JSON and CSV outputs to `outputs/`. It uses paths r
 ## 10. Assumptions and limitations
 
 - The sample schedule begins on 15-Dec-2026, the day after the Part-4 feature `as_of` date. The release-crunch event window is synthetic and is used to demonstrate the required event-driven recalculation.
+- Public holidays are not modelled; approved leave and known high-load calendar events are.
 - Weekly capacity is distributed evenly across five weekdays. Real HRMS/calendar integrations should provide employee-specific available study slots, holidays, shifts and event priorities.
 - Modules are scheduled serially even when independent. This avoids prerequisite violations but may be slower than a resource-constrained parallel scheduler.
 - The evaluation tasks and reviewer roles are prototype templates. The organisation's SMEs should approve the final task wording, rubric versions and reviewer assignments.
