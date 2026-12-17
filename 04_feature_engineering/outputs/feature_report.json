@@ -1,6 +1,6 @@
 {
-  "run_id": "43a1a240",
-  "registry_version": "91fe69c20eeb",
+  "run_id": "7e5e7c10",
+  "registry_version": "52c4b7a17b89",
   "quarantined": [
     {
       "entity": "BAD-004",
@@ -96,7 +96,7 @@
       },
       "pass": true
     },
-    "stale_definition_blocked": "blocked: online value of 'skill_gap_severity' computed with definition 722a14e70b9f, registry now tampered",
+    "stale_definition_blocked": "blocked: online value of 'skill_gap_severity' computed with definition d1f94b8a76f9, registry now tampered",
     "point_in_time_PR-002": {
       "as_of_2026-06-30": {
         "appraisal_strength": 0.76,
@@ -198,5 +198,6 @@
       "normalised_parity_ratio": 0.991,
       "pass(0.95<=normalised_ratio<=1.05)": true
     }
-  }
+  },
+  "failed_proofs": []
 }
