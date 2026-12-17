@@ -1,0 +1,95 @@
+{
+  "run_id": "R20261218-010507-1a98",
+  "mode": "event",
+  "parent_run": "R20261218-010506-02ca",
+  "status": "SUCCESS",
+  "started_at": "2026-12-17T19:35:07+00:00",
+  "finished_at": "2026-12-17T19:35:07+00:00",
+  "stages": {
+    "ingestion": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "parsing": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "skill_extraction": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "reconciliation": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "quality_gates": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "silver_handoff": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "feature_store": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "plan_generation": {
+      "status": "REUSED",
+      "from_run": "R20261218-010506-02ca"
+    },
+    "schedule_listener": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "processed": [
+          "EVT-RELEASE-CRUNCH-001",
+          "EVT-ONCALL-ROTA-002",
+          "EVT-SICK-LEAVE-003"
+        ],
+        "rejected": [],
+        "slippage_events": 3,
+        "slippage_days": 33,
+        "at_risk": [
+          "PC-003"
+        ],
+        "completion": {
+          "NH-001": "2027-02-16",
+          "PR-002": "2027-02-19",
+          "PC-003": "2027-03-05"
+        },
+        "max_recalculation_ms": 0.3
+      }
+    },
+    "drift_monitor": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "alerts": [
+          "RECURRING_SCHEDULE_SLIPPAGE"
+        ],
+        "baseline_run": "R20261218-010450-5f14",
+        "schedule": {
+          "events_processed": 3,
+          "slippage_events": 3,
+          "slippage_days": 33,
+          "at_risk_cases": 1
+        }
+      }
+    }
+  },
+  "versions": {
+    "dataset_version": "ds-cf7545510ffa",
+    "config_version": "cfg-95450bf7fc19",
+    "code_version": "code-c5812704f89c",
+    "events_version": "evt-37da475cf1ec",
+    "fingerprint": "83acf66146eb",
+    "feature_registry_version": "52c4b7a17b89",
+    "orchestration_version": "orch-1.0.0",
+    "pipeline_version": "1.0.0",
+    "quality_rules_version": "1.0",
+    "scoring_config_version": "sc-1.0.0",
+    "drift_baseline_version": "base-8617f1b3d7f6"
+  },
+  "active_release": "R20261218-010507-1a98"
+}

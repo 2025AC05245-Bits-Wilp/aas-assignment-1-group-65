@@ -1,0 +1,108 @@
+{
+  "run_id": "R20261218-010506-3499",
+  "mode": "full",
+  "parent_run": null,
+  "status": "FAILED",
+  "started_at": "2026-12-17T19:35:06+00:00",
+  "finished_at": "2026-12-17T19:35:06+00:00",
+  "stages": {
+    "ingestion": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "successful": 19,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "parsing": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "successful": 19,
+        "failed": 0
+      }
+    },
+    "skill_extraction": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "documents_processed": 6,
+        "skills_extracted": 16,
+        "failed": 0
+      }
+    },
+    "reconciliation": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "comparisons": 11,
+        "additional_requirements": 2,
+        "failed": 0
+      }
+    },
+    "quality_gates": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "records_checked": 64,
+        "passed": 59,
+        "passed_with_fallback": 0,
+        "quarantined": 5,
+        "missing_datasets": 0,
+        "failed": 0
+      }
+    },
+    "silver_handoff": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "admitted": [
+          "NH-001",
+          "PR-002",
+          "PC-003"
+        ],
+        "blocked": [
+          "BAD-004"
+        ]
+      }
+    },
+    "feature_store": {
+      "status": "FAILED",
+      "attempts": 1,
+      "error": "StageError: injected failure at 'feature_store' (--fail-at)"
+    },
+    "plan_generation": {
+      "status": "SKIPPED",
+      "blocked_by": [
+        "feature_store"
+      ]
+    },
+    "schedule_listener": {
+      "status": "SKIPPED",
+      "blocked_by": [
+        "plan_generation"
+      ]
+    },
+    "drift_monitor": {
+      "status": "SKIPPED",
+      "blocked_by": [
+        "schedule_listener"
+      ]
+    }
+  },
+  "versions": {
+    "dataset_version": "ds-cf7545510ffa",
+    "config_version": "cfg-95450bf7fc19",
+    "code_version": "code-c5812704f89c",
+    "events_version": "evt-b135ee605a55",
+    "fingerprint": "e9387ec90f97",
+    "feature_registry_version": null,
+    "orchestration_version": "orch-1.0.0",
+    "pipeline_version": "1.0.0",
+    "quality_rules_version": "1.0",
+    "scoring_config_version": "sc-1.0.0",
+    "drift_baseline_version": "base-8617f1b3d7f6"
+  },
+  "active_release": "R20261218-010505-bc64"
+}

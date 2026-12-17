@@ -1,0 +1,10 @@
+{
+  "event_id": "EVT-RELEASE-CRUNCH-001",
+  "type": "capacity_override",
+  "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+  "start": "2026-12-21",
+  "end": "2027-01-03",
+  "weekly_hours": 1.5,
+  "received_at": "2026-12-17T09:00:00+05:30",
+  "source": "synthetic sprint calendar event (same event as Task 5)"
+}

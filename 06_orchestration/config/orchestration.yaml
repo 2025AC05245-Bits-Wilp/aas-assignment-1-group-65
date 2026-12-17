@@ -1,0 +1,35 @@
+# Task 6 - orchestration, versioning and drift-monitoring settings.
+# Every value here is hashed into the run manifest, so a change to this file is a new config version.
+orchestration_version: "orch-1.0.0"
+
+paths:
+  run_root: 06_orchestration/runs                # full per-run workspace (git-ignored)
+  evidence_root: 06_orchestration/execution_logs # small, committable copy of each run's logs
+  active_release: 06_orchestration/runs/active_release.json
+
+retry:
+  max_attempts: 2          # a stage that raises a transient error is tried once more
+  backoff_seconds: 1
+
+# Silver employee record -> Task-4 feature case for the same journey.
+# A case is admitted to the feature store only if its Silver source passed the quality gate.
+case_links:
+  - {employee_id: E001, case_id: NH-001, journey: onboarding}
+  - {employee_id: E002, case_id: PR-002, journey: promotion}
+  - {employee_id: E003, case_id: PC-003, journey: poc_shift}
+  - {employee_id: E004, case_id: BAD-004, journey: onboarding}
+
+schedule_listener:
+  inbox: 06_orchestration/events/inbox
+  plan_start_date: "2026-12-15"   # same start date Task 5 uses
+
+drift:
+  baseline_file: 06_orchestration/monitoring/drift_baseline.json
+  history_window_runs: 3
+  thresholds:
+    quarantine_rate_abs_change: 0.05     # 5 percentage points
+    fallback_rate_abs_change: 0.05
+    feature_mean_rel_change: 0.20        # 20% shift in a feature's mean
+    slippage_events_per_run: 2           # schedule-change events that pushed a completion date
+    slippage_days_per_run: 7             # total days of delay across all cases
+    recurring_slippage_runs: 2           # runs with slippage inside the history window

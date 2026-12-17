@@ -1,0 +1,98 @@
+{
+  "event": {
+    "event_id": "EVT-SICK-LEAVE-003",
+    "type": "capacity_override",
+    "description": "Approved sick leave for one week; no study time",
+    "entity_ids": [
+      "PC-003"
+    ],
+    "start": "2027-01-04",
+    "end": "2027-01-08",
+    "weekly_hours": 0,
+    "received_at": "2026-12-19T08:15:00+05:30",
+    "source": "synthetic HRMS leave feed"
+  },
+  "targets": [
+    "PC-003"
+  ],
+  "recalculation_ms": 0.1,
+  "diffs": {
+    "PC-003": {
+      "from_version": "timeline-2.0",
+      "to_version": "timeline-3.0",
+      "changed_module_count": 5,
+      "changes": [
+        {
+          "module_id": "GCP-101",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2027-01-04",
+            "evaluation_checkpoint": "2027-01-06"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2027-01-11",
+            "evaluation_checkpoint": "2027-01-13"
+          }
+        },
+        {
+          "module_id": "BQ-101",
+          "before": {
+            "start_date": "2027-01-07",
+            "end_date": "2027-01-25",
+            "evaluation_checkpoint": "2027-01-27"
+          },
+          "after": {
+            "start_date": "2027-01-14",
+            "end_date": "2027-02-01",
+            "evaluation_checkpoint": "2027-02-03"
+          }
+        },
+        {
+          "module_id": "GCP-201",
+          "before": {
+            "start_date": "2027-01-26",
+            "end_date": "2027-02-03",
+            "evaluation_checkpoint": "2027-02-05"
+          },
+          "after": {
+            "start_date": "2027-02-02",
+            "end_date": "2027-02-10",
+            "evaluation_checkpoint": "2027-02-12"
+          }
+        },
+        {
+          "module_id": "TF-201",
+          "before": {
+            "start_date": "2027-02-04",
+            "end_date": "2027-02-12",
+            "evaluation_checkpoint": "2027-02-15"
+          },
+          "after": {
+            "start_date": "2027-02-11",
+            "end_date": "2027-02-19",
+            "evaluation_checkpoint": "2027-02-22"
+          }
+        },
+        {
+          "module_id": "VERTEX-101",
+          "before": {
+            "start_date": "2027-02-15",
+            "end_date": "2027-02-26",
+            "evaluation_checkpoint": "2027-03-01"
+          },
+          "after": {
+            "start_date": "2027-02-22",
+            "end_date": "2027-03-05",
+            "evaluation_checkpoint": "2027-03-08"
+          }
+        }
+      ],
+      "completion_date_before": "2027-02-26",
+      "completion_date_after": "2027-03-05",
+      "deadline_status_before": "AT_RISK",
+      "deadline_status_after": "AT_RISK",
+      "completion_delay_days": 7
+    }
+  }
+}

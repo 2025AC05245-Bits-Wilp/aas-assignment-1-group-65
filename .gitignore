@@ -29,3 +29,6 @@ outputs/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Task 6 orchestration workspaces (evidence is kept in 06_orchestration/execution_logs)
+06_orchestration/runs/
