@@ -97,16 +97,34 @@ def main():
     proofs["fairness_counterfactual"] = [fc.counterfactual_invariance(c, catalogue, cfg) for c in cases[:3]]
     proofs["fairness_cohort_parity"] = fc.cohort_parity()
     report["proofs"] = proofs
+    failed = []
     for k, v in proofs.items():
-        ok = (v.get("pass") if isinstance(v, dict) and "pass" in v else True)
+        ok = proof_ok(v)
         log("proof", "ok" if ok else "FAIL", name=k)
+        if not ok:
+            failed.append(k)
+    report["failed_proofs"] = failed
 
     json.dump(report, open(OUT / "feature_report.json", "w"), indent=2, default=str)
     cols = sorted({k for r in rows for k in r}, key=lambda c: (c not in ("entity_id", "track", "as_of"), c))
     with open(OUT / "feature_vectors.csv", "w", newline="") as f:
         w = csv.DictWriter(f, cols); w.writeheader(); w.writerows(rows)
     write_metadata_doc(fs, ver)
-    log("pipeline", "complete", registry_version=ver)
+    log("pipeline", "complete" if not failed else "FAILED", registry_version=ver, failed_proofs=failed)
+    if failed:
+        sys.exit(1)
+
+
+def proof_ok(v):
+    """A guard proof passes only if it was blocked; dict/list proofs pass only if every pass* flag is true."""
+    if isinstance(v, str):
+        return v.startswith("blocked")
+    if isinstance(v, list):
+        return all(proof_ok(x) for x in v)
+    if isinstance(v, dict):
+        flags = [val for key, val in v.items() if key.startswith("pass")]
+        return all(flags) if flags else True
+    return True
 
 
 def write_metadata_doc(fs, ver):

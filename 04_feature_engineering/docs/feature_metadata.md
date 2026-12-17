@@ -1,6 +1,6 @@
 # Feature Metadata (auto-generated)
 
-Registry: `lnd_unified_feature_store` | version `91fe69c20eeb`
+Registry: `lnd_unified_feature_store` | version `52c4b7a17b89`
 
 
 ## View: `fitment_gap`
