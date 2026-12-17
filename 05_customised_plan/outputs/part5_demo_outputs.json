@@ -1,0 +1,1162 @@
+{
+  "part": "5 - Customised Plan, Evaluation Criteria & Dynamic Schedule Engine",
+  "implementation_version": "part5-1.0.0",
+  "generated_at": "2026-12-17",
+  "event": {
+    "event_id": "EVT-RELEASE-CRUNCH-001",
+    "type": "capacity_override",
+    "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+    "start": "2026-12-21",
+    "end": "2027-01-03",
+    "weekly_hours": 1.5,
+    "received_at": "2026-12-17T09:00:00+05:30",
+    "source": "synthetic sprint calendar event"
+  },
+  "generation_policy": {
+    "module_selection": "Task-4 required_modules gap coverage and unmet prerequisite closure",
+    "ordering": "stable topological sort; prerequisites before dependent modules",
+    "evaluation": "module-skill practical deliverable + weighted rubric + 80% pass threshold + named reviewer role",
+    "scheduling": "sequential dependency-safe schedule; weekly learning capacity spread across weekdays; evaluation checkpoint two working days after module completion",
+    "human_control": "SME/manager review and sign-off required; no automated promotion/probation decision"
+  },
+  "plans": {
+    "NH-001": {
+      "entity_id": "NH-001",
+      "case_id": "CASE-1",
+      "track": "onboarding",
+      "as_of": "2026-12-14",
+      "plan_version": "plan-1.0.0",
+      "generation_basis": "Task-4 point-in-time features + required_modules + module catalogue",
+      "features_used": {
+        "skill_gap_severity": 0.2727,
+        "skill_gap_count": 3,
+        "required_learning_hours": 36.0,
+        "weekly_available_learning_hours": 6.0,
+        "prereq_chain_depth": 2
+      },
+      "target_deadline": null,
+      "total_learning_hours": 36,
+      "modules": [
+        {
+          "sequence": 1,
+          "module_id": "AIRFLOW-101",
+          "skill": "airflow",
+          "target_level": 2,
+          "estimated_hours": 8,
+          "prerequisites": [],
+          "evaluation": {
+            "deliverable": "Build and run a parameterised DAG with retries, dependencies and failure alerts.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 2,
+          "module_id": "AWS-201",
+          "skill": "aws",
+          "target_level": 3,
+          "estimated_hours": 10,
+          "prerequisites": [],
+          "evaluation": {
+            "deliverable": "Deploy a small secure data workflow on AWS and demonstrate IAM and monitoring controls.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 3,
+          "module_id": "DM-201",
+          "skill": "data_modeling",
+          "target_level": 3,
+          "estimated_hours": 8,
+          "prerequisites": [],
+          "evaluation": {
+            "deliverable": "Produce an ER/data model and justify keys, grain, constraints and trade-offs.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 4,
+          "module_id": "AIRFLOW-201",
+          "skill": "airflow",
+          "target_level": 3,
+          "estimated_hours": 10,
+          "prerequisites": [
+            "AIRFLOW-101"
+          ],
+          "evaluation": {
+            "deliverable": "Build and run a parameterised DAG with retries, dependencies and failure alerts.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
+            "sign_off_required": true
+          }
+        }
+      ]
+    },
+    "PR-002": {
+      "entity_id": "PR-002",
+      "case_id": "CASE-2",
+      "track": "promotion",
+      "as_of": "2026-12-14",
+      "plan_version": "plan-1.0.0",
+      "generation_basis": "Task-4 point-in-time features + required_modules + module catalogue",
+      "features_used": {
+        "skill_gap_severity": 0.2197,
+        "skill_gap_count": 3,
+        "required_learning_hours": 40.0,
+        "weekly_available_learning_hours": 6.0,
+        "prereq_chain_depth": 3
+      },
+      "target_deadline": null,
+      "total_learning_hours": 40,
+      "modules": [
+        {
+          "sequence": 1,
+          "module_id": "DM-101",
+          "skill": "data_modeling",
+          "target_level": 2,
+          "estimated_hours": 6,
+          "prerequisites": [],
+          "evaluation": {
+            "deliverable": "Produce an ER/data model and justify keys, grain, constraints and trade-offs.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Target-role SME panel; reporting manager validates evidence",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 2,
+          "module_id": "LEAD-201",
+          "skill": "leadership",
+          "target_level": 3,
+          "estimated_hours": 8,
+          "prerequisites": [],
+          "evaluation": {
+            "deliverable": "Lead a scoped delivery exercise; submit a decision log, delegation plan and retrospective.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Target-role SME panel; reporting manager validates evidence",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 3,
+          "module_id": "MENTOR-201",
+          "skill": "mentoring",
+          "target_level": 3,
+          "estimated_hours": 6,
+          "prerequisites": [],
+          "evaluation": {
+            "deliverable": "Conduct a recorded/observed mentoring session and submit a development plan for the mentee.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Target-role SME panel; reporting manager validates evidence",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 4,
+          "module_id": "DM-201",
+          "skill": "data_modeling",
+          "target_level": 3,
+          "estimated_hours": 8,
+          "prerequisites": [
+            "DM-101"
+          ],
+          "evaluation": {
+            "deliverable": "Produce an ER/data model and justify keys, grain, constraints and trade-offs.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Target-role SME panel; reporting manager validates evidence",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 5,
+          "module_id": "SD-301",
+          "skill": "system_design",
+          "target_level": 4,
+          "estimated_hours": 12,
+          "prerequisites": [
+            "DM-201"
+          ],
+          "evaluation": {
+            "deliverable": "Submit a system-design proposal covering scale, reliability, data flow, trade-offs and failure modes.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "Target-role SME panel; reporting manager validates evidence",
+            "sign_off_required": true
+          }
+        }
+      ]
+    },
+    "PC-003": {
+      "entity_id": "PC-003",
+      "case_id": "CASE-3",
+      "track": "poc_shift",
+      "as_of": "2026-12-14",
+      "plan_version": "plan-1.0.0",
+      "generation_basis": "Task-4 point-in-time features + required_modules + module catalogue",
+      "features_used": {
+        "skill_gap_severity": 0.8182,
+        "skill_gap_count": 4,
+        "required_learning_hours": 46.0,
+        "weekly_available_learning_hours": 6.0,
+        "prereq_chain_depth": 2
+      },
+      "target_deadline": "2027-01-22",
+      "total_learning_hours": 46,
+      "modules": [
+        {
+          "sequence": 1,
+          "module_id": "GCP-101",
+          "skill": "gcp",
+          "target_level": 2,
+          "estimated_hours": 8,
+          "prerequisites": [],
+          "evaluation": {
+            "deliverable": "Configure a GCP project and deploy a secure starter workload; demonstrate IAM and cost controls.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 2,
+          "module_id": "BQ-101",
+          "skill": "bigquery",
+          "target_level": 3,
+          "estimated_hours": 10,
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "evaluation": {
+            "deliverable": "Build a BigQuery dataset and reproducible analytical query; demonstrate partitioning and validation.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 3,
+          "module_id": "GCP-201",
+          "skill": "gcp",
+          "target_level": 3,
+          "estimated_hours": 8,
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "evaluation": {
+            "deliverable": "Configure a GCP project and deploy a secure starter workload; demonstrate IAM and cost controls.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 4,
+          "module_id": "TF-201",
+          "skill": "terraform",
+          "target_level": 2,
+          "estimated_hours": 8,
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "evaluation": {
+            "deliverable": "Provision the required cloud resources using reusable Terraform; submit plan/apply evidence.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
+            "sign_off_required": true
+          }
+        },
+        {
+          "sequence": 5,
+          "module_id": "VERTEX-101",
+          "skill": "vertexai",
+          "target_level": 2,
+          "estimated_hours": 12,
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "evaluation": {
+            "deliverable": "Deliver a working Vertex AI feature PoC demo with evaluation results and limitations.",
+            "rubric": [
+              {
+                "criterion": "Technical correctness and completeness",
+                "weight": 40
+              },
+              {
+                "criterion": "Practical execution and reproducibility",
+                "weight": 25
+              },
+              {
+                "criterion": "Quality, security and best practices",
+                "weight": 20
+              },
+              {
+                "criterion": "Explanation and evidence",
+                "weight": 15
+              }
+            ],
+            "pass_threshold_percent": 80,
+            "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
+            "sign_off_required": true
+          }
+        }
+      ]
+    }
+  },
+  "baseline_timelines": {
+    "NH-001": {
+      "timeline_version": "timeline-1.0",
+      "plan_version": "plan-1.0.0",
+      "entity_id": "NH-001",
+      "start_date": "2026-12-15",
+      "scheduled_modules": [
+        {
+          "sequence": 1,
+          "module_id": "AIRFLOW-101",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2026-12-15",
+          "end_date": "2026-12-23",
+          "evaluation_checkpoint": "2026-12-25"
+        },
+        {
+          "sequence": 2,
+          "module_id": "AWS-201",
+          "prerequisites": [],
+          "estimated_hours": 10,
+          "start_date": "2026-12-24",
+          "end_date": "2027-01-05",
+          "evaluation_checkpoint": "2027-01-07"
+        },
+        {
+          "sequence": 3,
+          "module_id": "DM-201",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2027-01-06",
+          "end_date": "2027-01-14",
+          "evaluation_checkpoint": "2027-01-18"
+        },
+        {
+          "sequence": 4,
+          "module_id": "AIRFLOW-201",
+          "prerequisites": [
+            "AIRFLOW-101"
+          ],
+          "estimated_hours": 10,
+          "start_date": "2027-01-15",
+          "end_date": "2027-01-27",
+          "evaluation_checkpoint": "2027-01-29"
+        }
+      ],
+      "completion_date": "2027-01-27",
+      "target_deadline": null,
+      "deadline_status": "ON_TIME",
+      "events_applied": []
+    },
+    "PR-002": {
+      "timeline_version": "timeline-1.0",
+      "plan_version": "plan-1.0.0",
+      "entity_id": "PR-002",
+      "start_date": "2026-12-15",
+      "scheduled_modules": [
+        {
+          "sequence": 1,
+          "module_id": "DM-101",
+          "prerequisites": [],
+          "estimated_hours": 6,
+          "start_date": "2026-12-15",
+          "end_date": "2026-12-21",
+          "evaluation_checkpoint": "2026-12-23"
+        },
+        {
+          "sequence": 2,
+          "module_id": "LEAD-201",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2026-12-22",
+          "end_date": "2026-12-30",
+          "evaluation_checkpoint": "2027-01-01"
+        },
+        {
+          "sequence": 3,
+          "module_id": "MENTOR-201",
+          "prerequisites": [],
+          "estimated_hours": 6,
+          "start_date": "2026-12-31",
+          "end_date": "2027-01-06",
+          "evaluation_checkpoint": "2027-01-08"
+        },
+        {
+          "sequence": 4,
+          "module_id": "DM-201",
+          "prerequisites": [
+            "DM-101"
+          ],
+          "estimated_hours": 8,
+          "start_date": "2027-01-07",
+          "end_date": "2027-01-15",
+          "evaluation_checkpoint": "2027-01-18"
+        },
+        {
+          "sequence": 5,
+          "module_id": "SD-301",
+          "prerequisites": [
+            "DM-201"
+          ],
+          "estimated_hours": 12,
+          "start_date": "2027-01-18",
+          "end_date": "2027-01-29",
+          "evaluation_checkpoint": "2027-02-01"
+        }
+      ],
+      "completion_date": "2027-01-29",
+      "target_deadline": null,
+      "deadline_status": "ON_TIME",
+      "events_applied": []
+    },
+    "PC-003": {
+      "timeline_version": "timeline-1.0",
+      "plan_version": "plan-1.0.0",
+      "entity_id": "PC-003",
+      "start_date": "2026-12-15",
+      "scheduled_modules": [
+        {
+          "sequence": 1,
+          "module_id": "GCP-101",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2026-12-15",
+          "end_date": "2026-12-23",
+          "evaluation_checkpoint": "2026-12-25"
+        },
+        {
+          "sequence": 2,
+          "module_id": "BQ-101",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 10,
+          "start_date": "2026-12-24",
+          "end_date": "2027-01-05",
+          "evaluation_checkpoint": "2027-01-07"
+        },
+        {
+          "sequence": 3,
+          "module_id": "GCP-201",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 8,
+          "start_date": "2027-01-06",
+          "end_date": "2027-01-14",
+          "evaluation_checkpoint": "2027-01-18"
+        },
+        {
+          "sequence": 4,
+          "module_id": "TF-201",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 8,
+          "start_date": "2027-01-15",
+          "end_date": "2027-01-25",
+          "evaluation_checkpoint": "2027-01-27"
+        },
+        {
+          "sequence": 5,
+          "module_id": "VERTEX-101",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 12,
+          "start_date": "2027-01-26",
+          "end_date": "2027-02-08",
+          "evaluation_checkpoint": "2027-02-10"
+        }
+      ],
+      "completion_date": "2027-02-08",
+      "target_deadline": "2027-01-22",
+      "deadline_status": "AT_RISK",
+      "events_applied": []
+    }
+  },
+  "disrupted_timelines": {
+    "NH-001": {
+      "timeline_version": "timeline-2.0",
+      "plan_version": "plan-1.0.0",
+      "entity_id": "NH-001",
+      "start_date": "2026-12-15",
+      "scheduled_modules": [
+        {
+          "sequence": 1,
+          "module_id": "AIRFLOW-101",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2026-12-15",
+          "end_date": "2027-01-04",
+          "evaluation_checkpoint": "2027-01-06"
+        },
+        {
+          "sequence": 2,
+          "module_id": "AWS-201",
+          "prerequisites": [],
+          "estimated_hours": 10,
+          "start_date": "2027-01-05",
+          "end_date": "2027-01-15",
+          "evaluation_checkpoint": "2027-01-18"
+        },
+        {
+          "sequence": 3,
+          "module_id": "DM-201",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2027-01-18",
+          "end_date": "2027-01-26",
+          "evaluation_checkpoint": "2027-01-28"
+        },
+        {
+          "sequence": 4,
+          "module_id": "AIRFLOW-201",
+          "prerequisites": [
+            "AIRFLOW-101"
+          ],
+          "estimated_hours": 10,
+          "start_date": "2027-01-27",
+          "end_date": "2027-02-08",
+          "evaluation_checkpoint": "2027-02-10"
+        }
+      ],
+      "completion_date": "2027-02-08",
+      "target_deadline": null,
+      "deadline_status": "ON_TIME",
+      "events_applied": [
+        {
+          "event_id": "EVT-RELEASE-CRUNCH-001",
+          "type": "capacity_override",
+          "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+          "start": "2026-12-21",
+          "end": "2027-01-03",
+          "weekly_hours": 1.5,
+          "received_at": "2026-12-17T09:00:00+05:30",
+          "source": "synthetic sprint calendar event"
+        }
+      ]
+    },
+    "PR-002": {
+      "timeline_version": "timeline-2.0",
+      "plan_version": "plan-1.0.0",
+      "entity_id": "PR-002",
+      "start_date": "2026-12-15",
+      "scheduled_modules": [
+        {
+          "sequence": 1,
+          "module_id": "DM-101",
+          "prerequisites": [],
+          "estimated_hours": 6,
+          "start_date": "2026-12-15",
+          "end_date": "2026-12-24",
+          "evaluation_checkpoint": "2026-12-28"
+        },
+        {
+          "sequence": 2,
+          "module_id": "LEAD-201",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2026-12-25",
+          "end_date": "2027-01-11",
+          "evaluation_checkpoint": "2027-01-13"
+        },
+        {
+          "sequence": 3,
+          "module_id": "MENTOR-201",
+          "prerequisites": [],
+          "estimated_hours": 6,
+          "start_date": "2027-01-12",
+          "end_date": "2027-01-18",
+          "evaluation_checkpoint": "2027-01-20"
+        },
+        {
+          "sequence": 4,
+          "module_id": "DM-201",
+          "prerequisites": [
+            "DM-101"
+          ],
+          "estimated_hours": 8,
+          "start_date": "2027-01-19",
+          "end_date": "2027-01-27",
+          "evaluation_checkpoint": "2027-01-29"
+        },
+        {
+          "sequence": 5,
+          "module_id": "SD-301",
+          "prerequisites": [
+            "DM-201"
+          ],
+          "estimated_hours": 12,
+          "start_date": "2027-01-28",
+          "end_date": "2027-02-10",
+          "evaluation_checkpoint": "2027-02-12"
+        }
+      ],
+      "completion_date": "2027-02-10",
+      "target_deadline": null,
+      "deadline_status": "ON_TIME",
+      "events_applied": [
+        {
+          "event_id": "EVT-RELEASE-CRUNCH-001",
+          "type": "capacity_override",
+          "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+          "start": "2026-12-21",
+          "end": "2027-01-03",
+          "weekly_hours": 1.5,
+          "received_at": "2026-12-17T09:00:00+05:30",
+          "source": "synthetic sprint calendar event"
+        }
+      ]
+    },
+    "PC-003": {
+      "timeline_version": "timeline-2.0",
+      "plan_version": "plan-1.0.0",
+      "entity_id": "PC-003",
+      "start_date": "2026-12-15",
+      "scheduled_modules": [
+        {
+          "sequence": 1,
+          "module_id": "GCP-101",
+          "prerequisites": [],
+          "estimated_hours": 8,
+          "start_date": "2026-12-15",
+          "end_date": "2027-01-04",
+          "evaluation_checkpoint": "2027-01-06"
+        },
+        {
+          "sequence": 2,
+          "module_id": "BQ-101",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 10,
+          "start_date": "2027-01-05",
+          "end_date": "2027-01-15",
+          "evaluation_checkpoint": "2027-01-18"
+        },
+        {
+          "sequence": 3,
+          "module_id": "GCP-201",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 8,
+          "start_date": "2027-01-18",
+          "end_date": "2027-01-26",
+          "evaluation_checkpoint": "2027-01-28"
+        },
+        {
+          "sequence": 4,
+          "module_id": "TF-201",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 8,
+          "start_date": "2027-01-27",
+          "end_date": "2027-02-04",
+          "evaluation_checkpoint": "2027-02-08"
+        },
+        {
+          "sequence": 5,
+          "module_id": "VERTEX-101",
+          "prerequisites": [
+            "GCP-101"
+          ],
+          "estimated_hours": 12,
+          "start_date": "2027-02-05",
+          "end_date": "2027-02-18",
+          "evaluation_checkpoint": "2027-02-22"
+        }
+      ],
+      "completion_date": "2027-02-18",
+      "target_deadline": "2027-01-22",
+      "deadline_status": "AT_RISK",
+      "events_applied": [
+        {
+          "event_id": "EVT-RELEASE-CRUNCH-001",
+          "type": "capacity_override",
+          "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+          "start": "2026-12-21",
+          "end": "2027-01-03",
+          "weekly_hours": 1.5,
+          "received_at": "2026-12-17T09:00:00+05:30",
+          "source": "synthetic sprint calendar event"
+        }
+      ]
+    }
+  },
+  "timeline_diffs": {
+    "NH-001": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 4,
+      "changes": [
+        {
+          "module_id": "AIRFLOW-101",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-23",
+            "evaluation_checkpoint": "2026-12-25"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2027-01-04",
+            "evaluation_checkpoint": "2027-01-06"
+          }
+        },
+        {
+          "module_id": "AWS-201",
+          "before": {
+            "start_date": "2026-12-24",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          },
+          "after": {
+            "start_date": "2027-01-05",
+            "end_date": "2027-01-15",
+            "evaluation_checkpoint": "2027-01-18"
+          }
+        },
+        {
+          "module_id": "DM-201",
+          "before": {
+            "start_date": "2027-01-06",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-18",
+            "end_date": "2027-01-26",
+            "evaluation_checkpoint": "2027-01-28"
+          }
+        },
+        {
+          "module_id": "AIRFLOW-201",
+          "before": {
+            "start_date": "2027-01-15",
+            "end_date": "2027-01-27",
+            "evaluation_checkpoint": "2027-01-29"
+          },
+          "after": {
+            "start_date": "2027-01-27",
+            "end_date": "2027-02-08",
+            "evaluation_checkpoint": "2027-02-10"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-27",
+      "completion_date_after": "2027-02-08",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME"
+    },
+    "PR-002": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 5,
+      "changes": [
+        {
+          "module_id": "DM-101",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-21",
+            "evaluation_checkpoint": "2026-12-23"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-24",
+            "evaluation_checkpoint": "2026-12-28"
+          }
+        },
+        {
+          "module_id": "LEAD-201",
+          "before": {
+            "start_date": "2026-12-22",
+            "end_date": "2026-12-30",
+            "evaluation_checkpoint": "2027-01-01"
+          },
+          "after": {
+            "start_date": "2026-12-25",
+            "end_date": "2027-01-11",
+            "evaluation_checkpoint": "2027-01-13"
+          }
+        },
+        {
+          "module_id": "MENTOR-201",
+          "before": {
+            "start_date": "2026-12-31",
+            "end_date": "2027-01-06",
+            "evaluation_checkpoint": "2027-01-08"
+          },
+          "after": {
+            "start_date": "2027-01-12",
+            "end_date": "2027-01-18",
+            "evaluation_checkpoint": "2027-01-20"
+          }
+        },
+        {
+          "module_id": "DM-201",
+          "before": {
+            "start_date": "2027-01-07",
+            "end_date": "2027-01-15",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-19",
+            "end_date": "2027-01-27",
+            "evaluation_checkpoint": "2027-01-29"
+          }
+        },
+        {
+          "module_id": "SD-301",
+          "before": {
+            "start_date": "2027-01-18",
+            "end_date": "2027-01-29",
+            "evaluation_checkpoint": "2027-02-01"
+          },
+          "after": {
+            "start_date": "2027-01-28",
+            "end_date": "2027-02-10",
+            "evaluation_checkpoint": "2027-02-12"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-29",
+      "completion_date_after": "2027-02-10",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME"
+    },
+    "PC-003": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 5,
+      "changes": [
+        {
+          "module_id": "GCP-101",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-23",
+            "evaluation_checkpoint": "2026-12-25"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2027-01-04",
+            "evaluation_checkpoint": "2027-01-06"
+          }
+        },
+        {
+          "module_id": "BQ-101",
+          "before": {
+            "start_date": "2026-12-24",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          },
+          "after": {
+            "start_date": "2027-01-05",
+            "end_date": "2027-01-15",
+            "evaluation_checkpoint": "2027-01-18"
+          }
+        },
+        {
+          "module_id": "GCP-201",
+          "before": {
+            "start_date": "2027-01-06",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-18",
+            "end_date": "2027-01-26",
+            "evaluation_checkpoint": "2027-01-28"
+          }
+        },
+        {
+          "module_id": "TF-201",
+          "before": {
+            "start_date": "2027-01-15",
+            "end_date": "2027-01-25",
+            "evaluation_checkpoint": "2027-01-27"
+          },
+          "after": {
+            "start_date": "2027-01-27",
+            "end_date": "2027-02-04",
+            "evaluation_checkpoint": "2027-02-08"
+          }
+        },
+        {
+          "module_id": "VERTEX-101",
+          "before": {
+            "start_date": "2027-01-26",
+            "end_date": "2027-02-08",
+            "evaluation_checkpoint": "2027-02-10"
+          },
+          "after": {
+            "start_date": "2027-02-05",
+            "end_date": "2027-02-18",
+            "evaluation_checkpoint": "2027-02-22"
+          }
+        }
+      ],
+      "completion_date_before": "2027-02-08",
+      "completion_date_after": "2027-02-18",
+      "deadline_status_before": "AT_RISK",
+      "deadline_status_after": "AT_RISK"
+    }
+  },
+  "quarantined_cases": [
+    {
+      "entity_id": "BAD-004",
+      "reasons": [
+        "MISSING_JD_VERSION",
+        "MISSING_SCHEDULE_FEED",
+        "CONTRADICTORY_INTERVIEW_FEEDBACK",
+        "PII_DETECTED:PAN",
+        "PII_DETECTED:PHONE",
+        "PII_DETECTED:EMAIL"
+      ]
+    }
+  ]
+}
