@@ -3,6 +3,8 @@ import json, pathlib, sys
 import yaml
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
+T4 = ROOT.parent / "04_feature_engineering"   # single source of Task-4 code, data and config
+sys.path.insert(0, str(T4 / "src"))
 sys.path.insert(0, str(HERE))
 from feature_logic import compute_features
 from precheck import validate
@@ -14,9 +16,9 @@ OUT.mkdir(exist_ok=True)
 
 
 def main():
-    cases = json.loads((ROOT / "data/cases.json").read_text(encoding="utf-8"))
-    catalogue = json.loads((ROOT / "data/module_catalogue.json").read_text(encoding="utf-8"))
-    cfg = yaml.safe_load((ROOT / "config/scoring_config.yaml").read_text(encoding="utf-8"))
+    cases = json.loads((T4 / "data/cases.json").read_text(encoding="utf-8"))
+    catalogue = json.loads((T4 / "data/module_catalogue.json").read_text(encoding="utf-8"))
+    cfg = yaml.safe_load((T4 / "config/scoring_config.yaml").read_text(encoding="utf-8"))
     plans, timelines, disrupted, diffs, quarantined = {}, {}, {}, {}, []
     event = {
         "event_id": "EVT-RELEASE-CRUNCH-001", "type": "capacity_override",

@@ -10,11 +10,11 @@ The implementation is a deterministic, explainable prototype using Python, JSON 
 
 | Input | Existing Part-4 source | Part-5 use |
 |---|---|---|
-| Employee profile, track and point-in-time data | `data/cases.json` | Identify the employee journey and target skills |
-| Learning modules, hours and prerequisite edges | `data/module_catalogue.json` | Select modules and build a dependency graph |
-| Gap, readiness, urgency and capacity features | `src/feature_logic.py` / `compute_features()` | Drive plan scope and schedule capacity |
-| Quality-gate decision | `src/precheck.py` / `validate()` | Prevent malformed records entering plan generation |
-| Capacity policy and high-load factors | `config/scoring_config.yaml` | Consistent schedule capacity assumptions |
+| Employee profile, track and point-in-time data | `04_feature_engineering/data/cases.json` | Identify the employee journey and target skills |
+| Learning modules, hours and prerequisite edges | `04_feature_engineering/data/module_catalogue.json` | Select modules and build a dependency graph |
+| Gap, readiness, urgency and capacity features | `04_feature_engineering/src/feature_logic.py` / `compute_features()` | Drive plan scope and schedule capacity |
+| Quality-gate decision | `04_feature_engineering/src/precheck.py` / `validate()` | Prevent malformed records entering plan generation |
+| Capacity policy and high-load factors | `04_feature_engineering/config/scoring_config.yaml` | Consistent schedule capacity assumptions |
 
 The Part-5 runner calls the same `compute_features()` used by Part 4. It uses `FeatureResult.audit.required_modules` (the selected gap-covering modules plus unmet prerequisite closure), rather than reimplementing skill-gap calculations. Only cases that pass the existing quality gate proceed. The intentionally malformed `BAD-004` remains quarantined.
 
@@ -129,11 +129,12 @@ cases.json + module_catalogue.json + scoring_config.yaml
 
 ## 9. Run instructions
 
-From the extracted project root:
+From the repository root:
 
 ```bash
 pip install -r requirements.txt
-python src/run_part5.py
+python 05_customised_plan/src/run_part5.py
+python -m pytest -q 05_customised_plan/tests
 ```
 
 The script writes the Part-5 JSON and CSV outputs to `outputs/`. It uses paths relative to the script, so it can be run from a different current working directory. No external service or API key is required.

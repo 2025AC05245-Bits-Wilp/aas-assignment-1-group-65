@@ -1,4 +1,0 @@
-as_of,entity_id,track,appraisal_improvement_severity,appraisal_strength,avg_learning_hours_4w,critical_gap_count,days_to_next_high_load,deadline_pressure_ratio,delivery_velocity_norm,feedback_360_score,high_load_days_next_8w,interview_improvement_severity,interview_strength,min_learning_hours_4w,prereq_chain_depth,promotion_readiness_gap,ramp_urgency,required_learning_hours,required_module_count,requirement_coverage,skill_gap_count,skill_gap_severity,stack_delta,week1_unsaid_delta,weekly_available_learning_hours
-2026-12-14,NH-001,onboarding,,,3.75,0,14,,,,10,0.8333,0.8333,1.5,2,,,36.0,4,0.7273,3,0.2727,,0.3846,6.0
-2026-12-14,PR-002,promotion,0.6667,0.807,3.98,2,7,,2.4,0.7,9,,,1.5,3,0.2251,,40.0,5,0.7803,3,0.2197,,,6.0
-2026-12-14,PC-003,poc_shift,,,6.0,2,35,1.46,,,5,,,6.0,2,,0.4308,46.0,5,0.1818,4,0.8182,0.6,,6.0
