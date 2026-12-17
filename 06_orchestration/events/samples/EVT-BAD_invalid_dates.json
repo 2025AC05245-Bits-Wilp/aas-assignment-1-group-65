@@ -1,0 +1,10 @@
+{
+  "event_id": "EVT-BAD-004",
+  "type": "capacity_override",
+  "description": "Malformed event: end date is before start date",
+  "start": "2027-02-10",
+  "end": "2027-02-01",
+  "weekly_hours": 2,
+  "received_at": "2026-12-19T09:00:00+05:30",
+  "source": "synthetic malformed feed"
+}

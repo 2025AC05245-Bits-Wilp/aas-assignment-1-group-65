@@ -1,0 +1,39 @@
+{
+  "silver_dir": "data/silver/R20261218-010450-5f14",
+  "admitted": [
+    {
+      "employee_id": "E001",
+      "case_id": "NH-001",
+      "journey": "onboarding",
+      "silver_quality_status": "PASSED",
+      "silver_rules_version": "1.0"
+    },
+    {
+      "employee_id": "E002",
+      "case_id": "PR-002",
+      "journey": "promotion",
+      "silver_quality_status": "PASSED",
+      "silver_rules_version": "1.0"
+    },
+    {
+      "employee_id": "E003",
+      "case_id": "PC-003",
+      "journey": "poc_shift",
+      "silver_quality_status": "PASSED",
+      "silver_rules_version": "1.0"
+    }
+  ],
+  "blocked": [
+    {
+      "employee_id": "E004",
+      "case_id": "BAD-004",
+      "journey": "onboarding",
+      "reason": "source employee quarantined in Silver gate",
+      "quarantine_reasons": [
+        "FEEDBACK_CONFLICT",
+        "MISSING_MANDATORY_FIELD",
+        "OUT_OF_RANGE"
+      ]
+    }
+  ]
+}

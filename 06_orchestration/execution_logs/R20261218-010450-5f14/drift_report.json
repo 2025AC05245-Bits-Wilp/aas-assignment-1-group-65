@@ -1,0 +1,80 @@
+{
+  "run_id": "R20261218-010450-5f14",
+  "baseline_run": null,
+  "metrics": {
+    "quality": {
+      "records_checked": 64,
+      "quarantine_rate": 0.0781,
+      "fallback_rate": 0.0
+    },
+    "jd_versions": {
+      "JD001": "1.0",
+      "JD002": "1.0",
+      "JD003": "1.0",
+      "JD004": "1.0",
+      "JD005": "1.0"
+    },
+    "promotion_bar": {
+      "JD002": {
+        "Programming": 4,
+        "System Design": 4,
+        "Mentoring": 4,
+        "Stakeholder Communication": 3
+      }
+    },
+    "uncovered_skills": [
+      "javascript",
+      "programming"
+    ],
+    "feature_means": {
+      "appraisal_improvement_severity": 0.6667,
+      "appraisal_strength": 0.807,
+      "avg_learning_hours_4w": 4.5767,
+      "critical_gap_count": 1.3333,
+      "days_to_next_high_load": 18.6667,
+      "deadline_pressure_ratio": 1.46,
+      "delivery_velocity_norm": 2.4,
+      "feedback_360_score": 0.7,
+      "high_load_days_next_8w": 8.0,
+      "interview_improvement_severity": 0.8333,
+      "interview_strength": 0.8333,
+      "min_learning_hours_4w": 3.0,
+      "prereq_chain_depth": 2.3333,
+      "promotion_readiness_gap": 0.2251,
+      "ramp_urgency": 0.4308,
+      "required_learning_hours": 40.6667,
+      "required_module_count": 4.6667,
+      "requirement_coverage": 0.5631,
+      "skill_gap_count": 3.3333,
+      "skill_gap_severity": 0.4369,
+      "stack_delta": 0.6,
+      "week1_unsaid_delta": 0.3846,
+      "weekly_available_learning_hours": 6.0
+    },
+    "schedule": {
+      "events_processed": 2,
+      "slippage_events": 2,
+      "slippage_days": 26,
+      "at_risk_cases": 1
+    }
+  },
+  "alerts": [
+    {
+      "trigger": "RECURRING_SCHEDULE_SLIPPAGE",
+      "drift_type": "operational / concept drift",
+      "evidence": {
+        "slippage_events": 2,
+        "slippage_days": 26,
+        "runs_with_slippage_in_window": 1
+      },
+      "recommended_action": "Recalibrate the weekly learning-capacity assumption for affected teams; manager confirms protected time.",
+      "owner": "Reporting manager + L&D partner",
+      "re_run_scope": [
+        "feature_store (capacity features)",
+        "plan_generation",
+        "schedule_listener"
+      ],
+      "requires_human_approval": true
+    }
+  ]
+}

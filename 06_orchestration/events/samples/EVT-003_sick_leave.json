@@ -1,0 +1,11 @@
+{
+  "event_id": "EVT-SICK-LEAVE-003",
+  "type": "capacity_override",
+  "description": "Approved sick leave for one week; no study time",
+  "entity_ids": ["PC-003"],
+  "start": "2027-01-04",
+  "end": "2027-01-08",
+  "weekly_hours": 0,
+  "received_at": "2026-12-19T08:15:00+05:30",
+  "source": "synthetic HRMS leave feed"
+}

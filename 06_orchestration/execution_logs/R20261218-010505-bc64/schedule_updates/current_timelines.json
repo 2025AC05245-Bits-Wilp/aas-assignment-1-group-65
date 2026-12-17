@@ -1,0 +1,281 @@
+{
+  "NH-001": {
+    "timeline_version": "timeline-3.0",
+    "plan_version": "plan-1.0.0",
+    "entity_id": "NH-001",
+    "start_date": "2026-12-15",
+    "scheduled_modules": [
+      {
+        "sequence": 1,
+        "module_id": "AIRFLOW-101",
+        "prerequisites": [],
+        "estimated_hours": 8,
+        "start_date": "2026-12-15",
+        "end_date": "2027-01-05",
+        "evaluation_checkpoint": "2027-01-07"
+      },
+      {
+        "sequence": 2,
+        "module_id": "AWS-201",
+        "prerequisites": [],
+        "estimated_hours": 10,
+        "start_date": "2027-01-06",
+        "end_date": "2027-01-25",
+        "evaluation_checkpoint": "2027-01-27"
+      },
+      {
+        "sequence": 3,
+        "module_id": "DM-201",
+        "prerequisites": [],
+        "estimated_hours": 8,
+        "start_date": "2027-01-26",
+        "end_date": "2027-02-03",
+        "evaluation_checkpoint": "2027-02-05"
+      },
+      {
+        "sequence": 4,
+        "module_id": "AIRFLOW-201",
+        "prerequisites": [
+          "AIRFLOW-101"
+        ],
+        "estimated_hours": 10,
+        "start_date": "2027-02-04",
+        "end_date": "2027-02-16",
+        "evaluation_checkpoint": "2027-02-18"
+      }
+    ],
+    "completion_date": "2027-02-16",
+    "target_deadline": null,
+    "deadline_status": "ON_TIME",
+    "events_applied": [
+      {
+        "event_id": "KNOWN-RELEASE-2026-12-28",
+        "type": "capacity_override",
+        "start": "2026-12-28",
+        "end": "2027-01-08",
+        "weekly_hours": 1.5,
+        "source": "known calendar (Task-4 input)"
+      },
+      {
+        "event_id": "KNOWN-LEAVE-2027-01-01",
+        "type": "capacity_override",
+        "start": "2027-01-01",
+        "end": "2027-01-02",
+        "weekly_hours": 0.0,
+        "source": "approved leave (Task-4 input)"
+      },
+      {
+        "event_id": "EVT-RELEASE-CRUNCH-001",
+        "type": "capacity_override",
+        "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+        "start": "2026-12-21",
+        "end": "2027-01-03",
+        "weekly_hours": 1.5,
+        "received_at": "2026-12-17T09:00:00+05:30",
+        "source": "synthetic sprint calendar event (same event as Task 5)"
+      },
+      {
+        "event_id": "EVT-ONCALL-ROTA-002",
+        "type": "capacity_override",
+        "description": "Added to the production on-call rota for two weeks; study capacity reduced to 3 hours/week",
+        "entity_ids": [
+          "NH-001",
+          "PR-002"
+        ],
+        "start": "2027-01-04",
+        "end": "2027-01-17",
+        "weekly_hours": 3.0,
+        "received_at": "2026-12-18T10:30:00+05:30",
+        "source": "synthetic HRMS shift feed"
+      }
+    ]
+  },
+  "PR-002": {
+    "timeline_version": "timeline-3.0",
+    "plan_version": "plan-1.0.0",
+    "entity_id": "PR-002",
+    "start_date": "2026-12-15",
+    "scheduled_modules": [
+      {
+        "sequence": 1,
+        "module_id": "DM-101",
+        "prerequisites": [],
+        "estimated_hours": 6,
+        "start_date": "2026-12-15",
+        "end_date": "2026-12-24",
+        "evaluation_checkpoint": "2026-12-28"
+      },
+      {
+        "sequence": 2,
+        "module_id": "LEAD-201",
+        "prerequisites": [],
+        "estimated_hours": 8,
+        "start_date": "2026-12-25",
+        "end_date": "2027-01-18",
+        "evaluation_checkpoint": "2027-01-20"
+      },
+      {
+        "sequence": 3,
+        "module_id": "MENTOR-201",
+        "prerequisites": [],
+        "estimated_hours": 6,
+        "start_date": "2027-01-19",
+        "end_date": "2027-01-25",
+        "evaluation_checkpoint": "2027-01-27"
+      },
+      {
+        "sequence": 4,
+        "module_id": "DM-201",
+        "prerequisites": [
+          "DM-101"
+        ],
+        "estimated_hours": 8,
+        "start_date": "2027-01-26",
+        "end_date": "2027-02-03",
+        "evaluation_checkpoint": "2027-02-05"
+      },
+      {
+        "sequence": 5,
+        "module_id": "SD-301",
+        "prerequisites": [
+          "DM-201"
+        ],
+        "estimated_hours": 12,
+        "start_date": "2027-02-08",
+        "end_date": "2027-02-19",
+        "evaluation_checkpoint": "2027-02-22"
+      }
+    ],
+    "completion_date": "2027-02-19",
+    "target_deadline": null,
+    "deadline_status": "ON_TIME",
+    "events_applied": [
+      {
+        "event_id": "KNOWN-QUARTER_CLOSE-2026-12-21",
+        "type": "capacity_override",
+        "start": "2026-12-21",
+        "end": "2026-12-31",
+        "weekly_hours": 1.5,
+        "source": "known calendar (Task-4 input)"
+      },
+      {
+        "event_id": "EVT-RELEASE-CRUNCH-001",
+        "type": "capacity_override",
+        "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+        "start": "2026-12-21",
+        "end": "2027-01-03",
+        "weekly_hours": 1.5,
+        "received_at": "2026-12-17T09:00:00+05:30",
+        "source": "synthetic sprint calendar event (same event as Task 5)"
+      },
+      {
+        "event_id": "EVT-ONCALL-ROTA-002",
+        "type": "capacity_override",
+        "description": "Added to the production on-call rota for two weeks; study capacity reduced to 3 hours/week",
+        "entity_ids": [
+          "NH-001",
+          "PR-002"
+        ],
+        "start": "2027-01-04",
+        "end": "2027-01-17",
+        "weekly_hours": 3.0,
+        "received_at": "2026-12-18T10:30:00+05:30",
+        "source": "synthetic HRMS shift feed"
+      }
+    ]
+  },
+  "PC-003": {
+    "timeline_version": "timeline-2.0",
+    "plan_version": "plan-1.0.0",
+    "entity_id": "PC-003",
+    "start_date": "2026-12-15",
+    "scheduled_modules": [
+      {
+        "sequence": 1,
+        "module_id": "GCP-101",
+        "prerequisites": [],
+        "estimated_hours": 8,
+        "start_date": "2026-12-15",
+        "end_date": "2027-01-04",
+        "evaluation_checkpoint": "2027-01-06"
+      },
+      {
+        "sequence": 2,
+        "module_id": "BQ-101",
+        "prerequisites": [
+          "GCP-101"
+        ],
+        "estimated_hours": 10,
+        "start_date": "2027-01-07",
+        "end_date": "2027-01-25",
+        "evaluation_checkpoint": "2027-01-27"
+      },
+      {
+        "sequence": 3,
+        "module_id": "GCP-201",
+        "prerequisites": [
+          "GCP-101"
+        ],
+        "estimated_hours": 8,
+        "start_date": "2027-01-26",
+        "end_date": "2027-02-03",
+        "evaluation_checkpoint": "2027-02-05"
+      },
+      {
+        "sequence": 4,
+        "module_id": "TF-201",
+        "prerequisites": [
+          "GCP-101"
+        ],
+        "estimated_hours": 8,
+        "start_date": "2027-02-04",
+        "end_date": "2027-02-12",
+        "evaluation_checkpoint": "2027-02-15"
+      },
+      {
+        "sequence": 5,
+        "module_id": "VERTEX-101",
+        "prerequisites": [
+          "GCP-101"
+        ],
+        "estimated_hours": 12,
+        "start_date": "2027-02-15",
+        "end_date": "2027-02-26",
+        "evaluation_checkpoint": "2027-03-01"
+      }
+    ],
+    "completion_date": "2027-02-26",
+    "target_deadline": "2027-01-22",
+    "deadline_status": "AT_RISK",
+    "events_applied": [
+      {
+        "event_id": "KNOWN-POC_DEMO-2027-01-18",
+        "type": "capacity_override",
+        "start": "2027-01-18",
+        "end": "2027-01-22",
+        "weekly_hours": 1.5,
+        "source": "known calendar (Task-4 input)"
+      },
+      {
+        "event_id": "KNOWN-LEAVE-2026-12-24",
+        "type": "capacity_override",
+        "start": "2026-12-24",
+        "end": "2026-12-25",
+        "weekly_hours": 0.0,
+        "source": "approved leave (Task-4 input)"
+      },
+      {
+        "event_id": "EVT-RELEASE-CRUNCH-001",
+        "type": "capacity_override",
+        "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+        "start": "2026-12-21",
+        "end": "2027-01-03",
+        "weekly_hours": 1.5,
+        "received_at": "2026-12-17T09:00:00+05:30",
+        "source": "synthetic sprint calendar event (same event as Task 5)"
+      }
+    ],
+    "deadline_shortfall_days": 35,
+    "action_required": "Escalate to the PoC lead/manager: increase protected learning time, reduce PoC scope, add support, or revise the deadline. No automatic change is made."
+  }
+}
