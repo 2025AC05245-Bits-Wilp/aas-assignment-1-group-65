@@ -6,6 +6,7 @@ so the design can be swapped for Feast/Redis/BigQuery in production (see README,
 """
 from __future__ import annotations
 import hashlib, json, sqlite3, time
+from pathlib import Path
 import yaml
 
 SCHEMA = """
@@ -36,6 +37,8 @@ class FeatureStore:
     def register(self, definitions_path, scoring_cfg_path):
         reg = yaml.safe_load(open(definitions_path, encoding="utf-8"))
         cfg_txt = json.dumps(yaml.safe_load(open(scoring_cfg_path, encoding="utf-8")), sort_keys=True)
+        cfg_txt += hashlib.sha256(Path(__file__).with_name("feature_logic.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        self.registry = {}
         self.version = hashlib.sha256((json.dumps(reg, sort_keys=True) + cfg_txt).encode()).hexdigest()[:12]
         for f in reg["features"]:
             h = hashlib.sha256((json.dumps(f, sort_keys=True) + cfg_txt).encode()).hexdigest()[:12]
@@ -77,14 +80,18 @@ class FeatureStore:
     # ------------------------------------------------------------------ offline (point-in-time)
     def get_historical_features(self, entity_id, as_of, features=None):
         """Latest value per feature with event_ts <= as_of. Never sees anything computed for a later date."""
-        q = """SELECT feature_name, value, event_ts FROM offline_features o
+        q = """SELECT feature_name, value, event_ts, def_version FROM offline_features o
                WHERE entity_id=? AND event_ts<=? AND event_ts=(SELECT MAX(event_ts) FROM offline_features
                     WHERE entity_id=o.entity_id AND feature_name=o.feature_name AND event_ts<=?)
                AND created_ts=(SELECT MAX(created_ts) FROM offline_features WHERE entity_id=o.entity_id
                     AND feature_name=o.feature_name AND event_ts=o.event_ts)
                GROUP BY feature_name"""
         rows = self.db.execute(q, (entity_id, as_of, as_of)).fetchall()
-        out = {n: json.loads(v) for n, v, _ in rows}
+        out = {}
+        for n,v,_,version in rows:
+            if n not in self.registry or self.registry[n]["def_hash"] != version:
+                raise SkewError(f"Historical feature {n} requires recomputation under current definition")
+            out[n] = json.loads(v)
         return {k: v for k, v in out.items() if features is None or k in features}
 
     def get_labels(self, entity_id, label_name, known_at):
@@ -111,6 +118,8 @@ class FeatureStore:
     # ------------------------------------------------------------------ online
     def materialize_online(self, as_of):
         n = 0
+        # Clear old online values on a fresh materialization; never relabel stale offline values.
+        self.db.execute("DELETE FROM online_features")
         for (e,) in self.db.execute("SELECT DISTINCT entity_id FROM offline_features").fetchall():
             for name, val in self.get_historical_features(e, as_of).items():
                 ver = self.registry[name]["def_hash"]

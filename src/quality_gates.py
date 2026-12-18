@@ -1,4 +1,5 @@
 import json
+import math
 
 from pathlib import Path
 from datetime import datetime, timezone
@@ -59,7 +60,7 @@ def is_missing(value):
 
 def has_type(value, expected):
     if expected == "number":
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
     return isinstance(value, {"str": str, "dict": dict, "list": list}[expected])
 
@@ -250,7 +251,7 @@ def check_references(results, rules):
         if isinstance(criteria, dict) and criteria:
             total = sum(value for value in criteria.values() if has_type(value, "number"))
 
-            if total != 100:
+            if total != 100 or any(not has_type(v,"number") or v <= 0 for v in criteria.values()):
                 entry["issues"].append(
                     issue("INVALID_RUBRIC_WEIGHTS", "criteria", f"Criteria weights add up to {total}, expected 100")
                 )
@@ -259,6 +260,30 @@ def check_references(results, rules):
 
         if has_type(threshold, "number") and not 0 < threshold <= 100:
             entry["issues"].append(issue("OUT_OF_RANGE", "pass_threshold", "Pass threshold must be 1-100"))
+
+    # Invalid/outdated rubrics cannot be used merely because an ID exists.
+    rubrics = {e["record"].get("rubric_id"): e for e in results.get("rubrics", []) if not has_errors(e)}
+    modules = {e["record"].get("module_id"): e for e in results.get("learning_catalogue", []) if not has_errors(e)}
+    for mid, entry in modules.items():
+        rec = entry["record"]
+        rubric = rubrics.get(rec.get("rubric_id"))
+        if not rubric or rubric["record"].get("module_id") != mid:
+            entry["issues"].append(issue("INVALID_RUBRIC_REFERENCE", "rubric_id", "Rubric missing, invalid or linked to another module"))
+    def walk(mid, path):
+        if mid in path: return True
+        entry = modules.get(mid)
+        if entry is None: return False
+        return any(walk(parent, path | {mid}) for parent in entry["record"].get("prerequisites", []))
+    for mid, entry in modules.items():
+        if walk(mid, set()):
+            entry["issues"].append(issue("PREREQUISITE_CYCLE", "prerequisites", "Cyclic prerequisite graph"))
+    changed = True
+    while changed:
+        changed = False
+        for mid, entry in modules.items():
+            if not has_errors(entry) and any(p not in modules or has_errors(modules[p]) for p in entry["record"].get("prerequisites", [])):
+                entry["issues"].append(issue("INVALID_PREREQUISITE", "prerequisites", "Prerequisite not eligible for Silver"))
+                changed = True
 
 
 def has_errors(entry):
@@ -342,6 +367,8 @@ def process_documents(config, run_id, staging_path, rules, patterns, employee_st
             issues.append(
                 issue("UNMAPPED_DOCUMENT", "source_file", "No provenance mapping (employee, source type, version)")
             )
+        elif provenance.get("employee_id") and provenance["employee_id"] not in employee_status:
+            issues.append(issue("UNKNOWN_EMPLOYEE", "employee_id", "Document has no known employee"))
         elif provenance.get("employee_id") and employee_status.get(provenance["employee_id"]) == QUARANTINED:
             issues.append(
                 issue("UPSTREAM_EMPLOYEE_QUARANTINED", "employee_id", f"Employee {provenance['employee_id']} is quarantined")
