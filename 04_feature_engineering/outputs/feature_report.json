@@ -1,0 +1,203 @@
+{
+  "run_id": "7e5e7c10",
+  "registry_version": "52c4b7a17b89",
+  "quarantined": [
+    {
+      "entity": "BAD-004",
+      "reasons": [
+        "MISSING_JD_VERSION",
+        "MISSING_SCHEDULE_FEED",
+        "CONTRADICTORY_INTERVIEW_FEEDBACK",
+        "PII_DETECTED:PAN",
+        "PII_DETECTED:PHONE",
+        "PII_DETECTED:EMAIL"
+      ]
+    }
+  ],
+  "features": {
+    "NH-001": {
+      "interview_strength": 0.8333,
+      "interview_improvement_severity": 0.8333,
+      "week1_unsaid_delta": 0.3846,
+      "requirement_coverage": 0.7273,
+      "skill_gap_severity": 0.2727,
+      "skill_gap_count": 3,
+      "critical_gap_count": 0,
+      "required_module_count": 4,
+      "required_learning_hours": 36.0,
+      "prereq_chain_depth": 2,
+      "weekly_available_learning_hours": 6.0,
+      "avg_learning_hours_4w": 3.75,
+      "min_learning_hours_4w": 1.5,
+      "high_load_days_next_8w": 10,
+      "days_to_next_high_load": 14
+    },
+    "PR-002": {
+      "appraisal_strength": 0.807,
+      "appraisal_improvement_severity": 0.6667,
+      "feedback_360_score": 0.7,
+      "delivery_velocity_norm": 2.4,
+      "requirement_coverage": 0.7803,
+      "skill_gap_severity": 0.2197,
+      "skill_gap_count": 3,
+      "critical_gap_count": 2,
+      "promotion_readiness_gap": 0.2251,
+      "required_module_count": 5,
+      "required_learning_hours": 40.0,
+      "prereq_chain_depth": 3,
+      "weekly_available_learning_hours": 6.0,
+      "avg_learning_hours_4w": 3.98,
+      "min_learning_hours_4w": 1.5,
+      "high_load_days_next_8w": 9,
+      "days_to_next_high_load": 7
+    },
+    "PC-003": {
+      "stack_delta": 0.6,
+      "ramp_urgency": 0.4308,
+      "requirement_coverage": 0.1818,
+      "skill_gap_severity": 0.8182,
+      "skill_gap_count": 4,
+      "critical_gap_count": 2,
+      "required_module_count": 5,
+      "required_learning_hours": 46.0,
+      "prereq_chain_depth": 2,
+      "weekly_available_learning_hours": 6.0,
+      "avg_learning_hours_4w": 6.0,
+      "min_learning_hours_4w": 6.0,
+      "high_load_days_next_8w": 5,
+      "days_to_next_high_load": 35,
+      "deadline_pressure_ratio": 1.46
+    }
+  },
+  "leakage": {
+    "NH-001": {
+      "calendar": 1
+    },
+    "PR-002": {
+      "appraisals": 1
+    },
+    "PC-003": {}
+  },
+  "proofs": {
+    "skew_online_vs_recomputed": {
+      "results": {
+        "NH-001": {
+          "max_abs_diff": 0.0,
+          "n": 15
+        },
+        "PR-002": {
+          "max_abs_diff": 0.0,
+          "n": 17
+        },
+        "PC-003": {
+          "max_abs_diff": 0.0,
+          "n": 15
+        }
+      },
+      "pass": true
+    },
+    "stale_definition_blocked": "blocked: online value of 'skill_gap_severity' computed with definition d1f94b8a76f9, registry now tampered",
+    "point_in_time_PR-002": {
+      "as_of_2026-06-30": {
+        "appraisal_strength": 0.76,
+        "promotion_readiness_gap": 0.4255
+      },
+      "as_of_2026-12-14": {
+        "appraisal_strength": 0.807,
+        "promotion_readiness_gap": 0.2251
+      },
+      "leaky_if_future_appraisal_used(as_of 2027-03-01)": {
+        "appraisal_strength": 0.8762,
+        "promotion_readiness_gap": 0.2078
+      }
+    },
+    "future_records_dropped": {
+      "NH-001": {
+        "calendar": 1
+      },
+      "PR-002": {
+        "appraisals": 1
+      },
+      "PC-003": {}
+    },
+    "feature_cannot_be_written_as_label": "blocked: skill_gap_severity is not registered as a label",
+    "label_cannot_be_written_as_feature": "blocked: 'promotion_outcome' is unregistered or a label; cannot be written as a feature",
+    "label_hidden_before_available_at": {
+      "known_at_2026-12-14": null,
+      "known_at_2027-04-02": "promoted"
+    },
+    "training_set_rejects_label_known_before_as_of": "blocked: label promotion_outcome for PR-002 was available 2027-04-01 <= feature as_of 2027-05-01",
+    "training_set_row(as_of=2026-12-14)": [
+      {
+        "entity_id": "PR-002",
+        "appraisal_improvement_severity": 0.6667,
+        "appraisal_strength": 0.807,
+        "avg_learning_hours_4w": 3.98,
+        "critical_gap_count": 2,
+        "days_to_next_high_load": 7,
+        "delivery_velocity_norm": 2.4,
+        "feedback_360_score": 0.7,
+        "high_load_days_next_8w": 9,
+        "min_learning_hours_4w": 1.5,
+        "prereq_chain_depth": 3,
+        "promotion_readiness_gap": 0.2251,
+        "required_learning_hours": 40.0,
+        "required_module_count": 5,
+        "requirement_coverage": 0.7803,
+        "skill_gap_count": 3,
+        "skill_gap_severity": 0.2197,
+        "weekly_available_learning_hours": 6.0,
+        "promotion_outcome": "promoted"
+      }
+    ],
+    "fairness_counterfactual": [
+      {
+        "entity": "NH-001",
+        "fitment_features_changed": [],
+        "capacity_features_changed(expected)": [
+          "weekly_available_learning_hours",
+          "avg_learning_hours_4w",
+          "min_learning_hours_4w"
+        ],
+        "pass": true
+      },
+      {
+        "entity": "PR-002",
+        "fitment_features_changed": [],
+        "capacity_features_changed(expected)": [
+          "weekly_available_learning_hours",
+          "avg_learning_hours_4w",
+          "min_learning_hours_4w"
+        ],
+        "pass": true
+      },
+      {
+        "entity": "PC-003",
+        "fitment_features_changed": [],
+        "capacity_features_changed(expected)": [
+          "weekly_available_learning_hours",
+          "avg_learning_hours_4w",
+          "min_learning_hours_4w",
+          "deadline_pressure_ratio"
+        ],
+        "pass": true
+      }
+    ],
+    "fairness_cohort_parity": {
+      "day_shift": {
+        "n": 204,
+        "naive_velocity_mean": 2.302,
+        "normalised_velocity_mean": 2.411
+      },
+      "rotational_shift": {
+        "n": 196,
+        "naive_velocity_mean": 1.949,
+        "normalised_velocity_mean": 2.39
+      },
+      "naive_parity_ratio": 0.847,
+      "normalised_parity_ratio": 0.991,
+      "pass(0.95<=normalised_ratio<=1.05)": true
+    }
+  },
+  "failed_proofs": []
+}

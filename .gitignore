@@ -1,3 +1,34 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
 __pycache__/
+*.pyc
 .pytest_cache/
-*.sqlite
+
+# Environment configuration
+.env
+.env.*
+
+# Generated databases
+storage/*.db
+storage/*.duckdb
+storage/vector_store/
+
+# Generated data
+data/bronze/
+data/staging/
+data/silver/
+data/quarantine/
+
+# Generated outputs and logs
+logs/
+outputs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Task 6 orchestration workspaces (evidence is kept in 06_orchestration/execution_logs)
+06_orchestration/runs/

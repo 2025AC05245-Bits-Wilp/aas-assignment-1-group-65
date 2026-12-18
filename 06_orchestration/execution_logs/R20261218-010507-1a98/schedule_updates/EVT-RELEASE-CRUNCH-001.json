@@ -1,0 +1,225 @@
+{
+  "event": {
+    "event_id": "EVT-RELEASE-CRUNCH-001",
+    "type": "capacity_override",
+    "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+    "start": "2026-12-21",
+    "end": "2027-01-03",
+    "weekly_hours": 1.5,
+    "received_at": "2026-12-17T09:00:00+05:30",
+    "source": "synthetic sprint calendar event (same event as Task 5)"
+  },
+  "targets": [
+    "NH-001",
+    "PR-002",
+    "PC-003"
+  ],
+  "recalculation_ms": 0.3,
+  "diffs": {
+    "NH-001": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 4,
+      "changes": [
+        {
+          "module_id": "AIRFLOW-101",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-23",
+            "evaluation_checkpoint": "2026-12-25"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          }
+        },
+        {
+          "module_id": "AWS-201",
+          "before": {
+            "start_date": "2026-12-24",
+            "end_date": "2027-01-15",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-06",
+            "end_date": "2027-01-20",
+            "evaluation_checkpoint": "2027-01-22"
+          }
+        },
+        {
+          "module_id": "DM-201",
+          "before": {
+            "start_date": "2027-01-18",
+            "end_date": "2027-01-26",
+            "evaluation_checkpoint": "2027-01-28"
+          },
+          "after": {
+            "start_date": "2027-01-21",
+            "end_date": "2027-01-29",
+            "evaluation_checkpoint": "2027-02-01"
+          }
+        },
+        {
+          "module_id": "AIRFLOW-201",
+          "before": {
+            "start_date": "2027-01-27",
+            "end_date": "2027-02-08",
+            "evaluation_checkpoint": "2027-02-10"
+          },
+          "after": {
+            "start_date": "2027-02-01",
+            "end_date": "2027-02-11",
+            "evaluation_checkpoint": "2027-02-15"
+          }
+        }
+      ],
+      "completion_date_before": "2027-02-08",
+      "completion_date_after": "2027-02-11",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME",
+      "completion_delay_days": 3
+    },
+    "PR-002": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 4,
+      "changes": [
+        {
+          "module_id": "LEAD-201",
+          "before": {
+            "start_date": "2026-12-25",
+            "end_date": "2027-01-08",
+            "evaluation_checkpoint": "2027-01-11"
+          },
+          "after": {
+            "start_date": "2026-12-25",
+            "end_date": "2027-01-11",
+            "evaluation_checkpoint": "2027-01-13"
+          }
+        },
+        {
+          "module_id": "MENTOR-201",
+          "before": {
+            "start_date": "2027-01-11",
+            "end_date": "2027-01-15",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-12",
+            "end_date": "2027-01-18",
+            "evaluation_checkpoint": "2027-01-20"
+          }
+        },
+        {
+          "module_id": "DM-201",
+          "before": {
+            "start_date": "2027-01-18",
+            "end_date": "2027-01-26",
+            "evaluation_checkpoint": "2027-01-28"
+          },
+          "after": {
+            "start_date": "2027-01-19",
+            "end_date": "2027-01-27",
+            "evaluation_checkpoint": "2027-01-29"
+          }
+        },
+        {
+          "module_id": "SD-301",
+          "before": {
+            "start_date": "2027-01-29",
+            "end_date": "2027-02-11",
+            "evaluation_checkpoint": "2027-02-15"
+          },
+          "after": {
+            "start_date": "2027-02-01",
+            "end_date": "2027-02-12",
+            "evaluation_checkpoint": "2027-02-15"
+          }
+        }
+      ],
+      "completion_date_before": "2027-02-11",
+      "completion_date_after": "2027-02-12",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME",
+      "completion_delay_days": 1
+    },
+    "PC-003": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 5,
+      "changes": [
+        {
+          "module_id": "GCP-101",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-23",
+            "evaluation_checkpoint": "2026-12-25"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2027-01-04",
+            "evaluation_checkpoint": "2027-01-06"
+          }
+        },
+        {
+          "module_id": "BQ-101",
+          "before": {
+            "start_date": "2026-12-28",
+            "end_date": "2027-01-07",
+            "evaluation_checkpoint": "2027-01-11"
+          },
+          "after": {
+            "start_date": "2027-01-07",
+            "end_date": "2027-01-25",
+            "evaluation_checkpoint": "2027-01-27"
+          }
+        },
+        {
+          "module_id": "GCP-201",
+          "before": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-20",
+            "evaluation_checkpoint": "2027-01-22"
+          },
+          "after": {
+            "start_date": "2027-01-26",
+            "end_date": "2027-02-03",
+            "evaluation_checkpoint": "2027-02-05"
+          }
+        },
+        {
+          "module_id": "TF-201",
+          "before": {
+            "start_date": "2027-01-21",
+            "end_date": "2027-02-02",
+            "evaluation_checkpoint": "2027-02-04"
+          },
+          "after": {
+            "start_date": "2027-02-04",
+            "end_date": "2027-02-12",
+            "evaluation_checkpoint": "2027-02-15"
+          }
+        },
+        {
+          "module_id": "VERTEX-101",
+          "before": {
+            "start_date": "2027-02-03",
+            "end_date": "2027-02-16",
+            "evaluation_checkpoint": "2027-02-18"
+          },
+          "after": {
+            "start_date": "2027-02-15",
+            "end_date": "2027-02-26",
+            "evaluation_checkpoint": "2027-03-01"
+          }
+        }
+      ],
+      "completion_date_before": "2027-02-16",
+      "completion_date_after": "2027-02-26",
+      "deadline_status_before": "AT_RISK",
+      "deadline_status_after": "AT_RISK",
+      "completion_delay_days": 10
+    }
+  }
+}

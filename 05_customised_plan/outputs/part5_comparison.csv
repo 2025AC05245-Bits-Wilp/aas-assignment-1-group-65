@@ -1,0 +1,4 @@
+entity_id,track,modules,learning_hours,baseline_completion,disrupted_completion,baseline_deadline_status,disrupted_deadline_status,changed_modules
+NH-001,onboarding,4,36,2027-02-08,2027-02-11,ON_TIME,ON_TIME,4
+PR-002,promotion,5,40,2027-02-11,2027-02-12,ON_TIME,ON_TIME,4
+PC-003,poc_shift,5,46,2027-02-16,2027-02-26,AT_RISK,AT_RISK,5

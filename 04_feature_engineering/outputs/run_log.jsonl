@@ -1,0 +1,21 @@
+{"ts": 1797474047.866, "run_id": "7e5e7c10", "stage": "registry", "status": "ok", "version": "52c4b7a17b89", "scoring_cfg": "sc-1.0.0", "n_features": 26}
+{"ts": 1797474047.867, "run_id": "7e5e7c10", "stage": "quality_gate", "status": "PASS", "entity": "NH-001"}
+{"ts": 1797474047.867, "run_id": "7e5e7c10", "stage": "feature_compute", "status": "ok", "entity": "NH-001", "n": 15, "dropped_future": {"calendar": 1}}
+{"ts": 1797474047.867, "run_id": "7e5e7c10", "stage": "quality_gate", "status": "PASS", "entity": "PR-002"}
+{"ts": 1797474047.868, "run_id": "7e5e7c10", "stage": "feature_compute", "status": "ok", "entity": "PR-002", "n": 17, "dropped_future": {"appraisals": 1}}
+{"ts": 1797474047.869, "run_id": "7e5e7c10", "stage": "quality_gate", "status": "PASS", "entity": "PC-003"}
+{"ts": 1797474047.87, "run_id": "7e5e7c10", "stage": "feature_compute", "status": "ok", "entity": "PC-003", "n": 15, "dropped_future": {}}
+{"ts": 1797474047.871, "run_id": "7e5e7c10", "stage": "quality_gate", "status": "QUARANTINE", "entity": "BAD-004", "reasons": ["MISSING_JD_VERSION", "MISSING_SCHEDULE_FEED", "CONTRADICTORY_INTERVIEW_FEEDBACK", "PII_DETECTED:PAN", "PII_DETECTED:PHONE", "PII_DETECTED:EMAIL"]}
+{"ts": 1797474047.873, "run_id": "7e5e7c10", "stage": "materialize_online", "status": "ok", "rows": 47}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "skew_online_vs_recomputed"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "stale_definition_blocked"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "point_in_time_PR-002"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "future_records_dropped"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "feature_cannot_be_written_as_label"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "label_cannot_be_written_as_feature"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "label_hidden_before_available_at"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "training_set_rejects_label_known_before_as_of"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "training_set_row(as_of=2026-12-14)"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "fairness_counterfactual"}
+{"ts": 1797474047.898, "run_id": "7e5e7c10", "stage": "proof", "status": "ok", "name": "fairness_cohort_parity"}
+{"ts": 1797474047.899, "run_id": "7e5e7c10", "stage": "pipeline", "status": "complete", "registry_version": "52c4b7a17b89", "failed_proofs": []}

@@ -1,0 +1,25 @@
+[
+    {
+        "appraisal_id": "APP001",
+        "employee_id": "E002",
+        "review_period": "2026-H1",
+        "overall_rating": 4,
+        "competencies": {
+            "Programming": 4,
+            "System Design": 2,
+            "Mentoring": 2,
+            "Stakeholder Communication": 2
+        },
+        "strengths": [
+            "Consistent software delivery",
+            "Strong programming knowledge"
+        ],
+        "development_areas": [
+            "System Design",
+            "Mentoring",
+            "Stakeholder Communication"
+        ],
+        "reviewer_role": "Reporting Manager",
+        "source_version": "1.0"
+    }
+]

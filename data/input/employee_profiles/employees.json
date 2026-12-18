@@ -1,0 +1,62 @@
+[
+    {
+        "employee_id": "E001",
+        "employee_name": "Anindyasundar Jana",
+        "journey": "onboarding",
+        "current_role": "New Hire",
+        "target_role": "Frontend Developer",
+        "jd_id": "JD001",
+        "jd_version": "1.0",
+        "skills": {
+            "JavaScript": 4,
+            "React": 3,
+            "TypeScript": 1,
+            "Automated Testing": 1,
+            "Internal CI/CD": 0
+        }
+    },
+    {
+        "employee_id": "E002",
+        "employee_name": "Rishabh Sharma",
+        "journey": "promotion",
+        "current_role": "Senior Software Engineer",
+        "target_role": "Technical Lead",
+        "current_jd_id": "JD004",
+        "current_jd_version": "1.0",
+        "jd_id": "JD002",
+        "jd_version": "1.0",
+        "skills": {
+            "Programming": 4,
+            "System Design": 2,
+            "Mentoring": 2,
+            "Stakeholder Communication": 2
+        }
+    },
+    {
+        "employee_id": "E003",
+        "employee_name": "Vidhee L Gujrati",
+        "journey": "poc_shift",
+        "current_role": "React Developer",
+        "target_role": "AI Document Retrieval PoC",
+        "jd_id": "JD003",
+        "jd_version": "1.0",
+        "skills": {
+            "React": 4,
+            "Python": 1,
+            "FastAPI": 0,
+            "Vector Databases": 0
+        }
+    },
+    {
+        "employee_id": "E004",
+        "employee_name": "Test Employee",
+        "journey": "onboarding",
+        "current_role": "New Hire",
+        "target_role": "Python Developer",
+        "jd_id": "JD005",
+        "email": "employee@example.com",
+        "skills": {
+            "Python": 8
+        }
+    }
+]

@@ -1,0 +1,13 @@
+WEEK-1 EMPLOYEE CHECK-IN
+
+Employee ID: E001
+Employee Name: Anindyasundar Jana
+Assigned Role: Frontend Developer
+
+During the first-week discussion, the reporting manager identified a few operational responsibilities that were not explicitly mentioned in the official job description.
+
+The employee is expected to understand the internal CI/CD deployment process, rollback procedures and team handoffs during production releases.
+
+The employee has good JavaScript and React knowledge but requires additional guidance in automated testing and TypeScript.
+
+The additional operational expectations must be reviewed and confirmed by the reporting manager before inclusion in the learning plan.

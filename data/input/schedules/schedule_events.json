@@ -1,0 +1,29 @@
+[
+    {
+        "event_id": "EVT001",
+        "employee_id": "E001",
+        "event_type": "release_crunch",
+        "start_week": 2,
+        "end_week": 3,
+        "previous_weekly_hours": 6,
+        "updated_weekly_hours": 1.5
+    },
+    {
+        "event_id": "EVT002",
+        "employee_id": "E002",
+        "event_type": "release_crunch",
+        "start_week": 2,
+        "end_week": 3,
+        "previous_weekly_hours": 6,
+        "updated_weekly_hours": 1.5
+    },
+    {
+        "event_id": "EVT003",
+        "employee_id": "E003",
+        "event_type": "release_crunch",
+        "start_week": 2,
+        "end_week": 3,
+        "previous_weekly_hours": 6,
+        "updated_weekly_hours": 1.5
+    }
+]

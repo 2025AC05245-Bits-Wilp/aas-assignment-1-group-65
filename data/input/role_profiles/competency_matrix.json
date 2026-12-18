@@ -1,0 +1,26 @@
+{
+    "matrix_version": "1.0",
+    "role": "Technical Lead",
+    "competencies": [
+        {
+            "skill": "Programming",
+            "required_level": 4,
+            "category": "technical"
+        },
+        {
+            "skill": "System Design",
+            "required_level": 4,
+            "category": "technical"
+        },
+        {
+            "skill": "Mentoring",
+            "required_level": 4,
+            "category": "leadership"
+        },
+        {
+            "skill": "Stakeholder Communication",
+            "required_level": 3,
+            "category": "behavioural"
+        }
+    ]
+}

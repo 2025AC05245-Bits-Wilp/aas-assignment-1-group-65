@@ -1,0 +1,52 @@
+[
+    {
+        "feedback_id": "FB001",
+        "employee_id": "E001",
+        "source_type": "interview",
+        "skill": "JavaScript",
+        "rating": 4,
+        "feedback": "Demonstrated strong JavaScript fundamentals.",
+        "reviewer_role": "Technical Interviewer",
+        "source_version": "1.0"
+    },
+    {
+        "feedback_id": "FB002",
+        "employee_id": "E001",
+        "source_type": "interview",
+        "skill": "TypeScript",
+        "rating": 1,
+        "feedback": "Requires additional practical exposure to TypeScript.",
+        "reviewer_role": "Technical Interviewer",
+        "source_version": "1.0"
+    },
+    {
+        "feedback_id": "FB003",
+        "employee_id": "E001",
+        "source_type": "interview",
+        "skill": "Automated Testing",
+        "rating": 1,
+        "feedback": "Limited experience with automated testing frameworks.",
+        "reviewer_role": "Technical Interviewer",
+        "source_version": "1.0"
+    },
+    {
+        "feedback_id": "FB004",
+        "employee_id": "E004",
+        "source_type": "interview",
+        "skill": "Python",
+        "rating": 1,
+        "feedback": "Limited Python programming knowledge.",
+        "reviewer_role": "Technical Interviewer A",
+        "source_version": "1.0"
+    },
+    {
+        "feedback_id": "FB005",
+        "employee_id": "E004",
+        "source_type": "interview",
+        "skill": "Python",
+        "rating": 5,
+        "feedback": "Demonstrated expert-level Python knowledge.",
+        "reviewer_role": "Technical Interviewer B",
+        "source_version": "1.0"
+    }
+]

@@ -1,0 +1,20 @@
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "pipeline", "status": "STARTED", "mode": "full", "events_in_inbox": ["EVT-001_release_crunch.json", "EVT-002_oncall_rota.json"]}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "ingestion", "status": "STARTED", "attempt": 1}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "ingestion", "status": "SUCCESS", "attempt": 1, "duration_ms": 9, "metrics": {"successful": 19, "failed": 0, "skipped": 1}}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "parsing", "status": "STARTED", "attempt": 1}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "parsing", "status": "SUCCESS", "attempt": 1, "duration_ms": 5, "metrics": {"successful": 19, "failed": 0}}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "skill_extraction", "status": "STARTED", "attempt": 1}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "skill_extraction", "status": "SUCCESS", "attempt": 1, "duration_ms": 6, "metrics": {"documents_processed": 6, "skills_extracted": 16, "failed": 0}}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "reconciliation", "status": "STARTED", "attempt": 1}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "reconciliation", "status": "SUCCESS", "attempt": 1, "duration_ms": 1, "metrics": {"comparisons": 11, "additional_requirements": 2, "failed": 0}}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "quality_gates", "status": "STARTED", "attempt": 1}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "quality_gates", "status": "SUCCESS", "attempt": 1, "duration_ms": 28, "metrics": {"records_checked": 64, "passed": 59, "passed_with_fallback": 0, "quarantined": 5, "missing_datasets": 0, "failed": 0}}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "silver_handoff", "status": "STARTED", "attempt": 1}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "silver_handoff", "status": "SUCCESS", "attempt": 1, "duration_ms": 3, "metrics": {"admitted": ["NH-001", "PR-002", "PC-003"], "blocked": ["BAD-004"]}}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "feature_store", "status": "STARTED", "attempt": 1}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "feature_store", "status": "FAILED", "attempt": 1, "duration_ms": 0, "error_type": "StageError", "error": "injected failure at 'feature_store' (--fail-at)", "traceback": "Traceback (most recent call last):\n  File \"<repo>/06_orchestration/src/orchestrator.py\", line 105, in run_stage\n    raise exc(f\"injected failure at '{name}' (--fail-at)\")\nStageError: injected failure at 'feature_store' (--fail-at)\n"}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "plan_generation", "status": "SKIPPED", "reason": "upstream not successful: feature_store"}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "schedule_listener", "status": "SKIPPED", "reason": "upstream not successful: plan_generation"}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "drift_monitor", "status": "SKIPPED", "reason": "upstream not successful: schedule_listener"}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "lineage", "status": "SUCCESS", "fingerprint": "e9387ec90f97", "dataset": "ds-cf7545510ffa", "code": "code-c5812704f89c"}
+{"ts": "2026-12-17T19:35:06+00:00", "run_id": "R20261218-010506-3499", "stage": "release", "status": "KEPT_PREVIOUS", "active_run": "R20261218-010505-bc64", "reason": "run status FAILED; plans of this run are not served"}

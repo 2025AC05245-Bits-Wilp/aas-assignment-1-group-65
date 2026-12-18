@@ -1,0 +1,160 @@
+[
+    {
+        "rubric_id": "R01",
+        "module_id": "M01",
+        "version": "1.0",
+        "practical_task": "Convert a JavaScript utility into TypeScript.",
+        "criteria": {
+            "Type correctness": 40,
+            "Functional correctness": 40,
+            "Code quality": 20
+        },
+        "pass_threshold": 75,
+        "reviewer_role": "Frontend SME"
+    },
+    {
+        "rubric_id": "R02",
+        "module_id": "M02",
+        "version": "1.0",
+        "practical_task": "Develop a reusable typed React component.",
+        "criteria": {
+            "Component functionality": 40,
+            "Type safety": 30,
+            "Reusability": 30
+        },
+        "pass_threshold": 75,
+        "reviewer_role": "Frontend SME"
+    },
+    {
+        "rubric_id": "R03",
+        "module_id": "M03",
+        "version": "1.0",
+        "practical_task": "Implement automated tests for a React feature.",
+        "criteria": {
+            "Test coverage": 40,
+            "Assertion correctness": 35,
+            "Maintainability": 25
+        },
+        "pass_threshold": 80,
+        "reviewer_role": "QA Lead"
+    },
+    {
+        "rubric_id": "R04",
+        "module_id": "M04",
+        "version": "1.0",
+        "practical_task": "Demonstrate deployment, rollback and release handoff.",
+        "criteria": {
+            "Deployment correctness": 40,
+            "Rollback execution": 35,
+            "Process documentation": 25
+        },
+        "pass_threshold": 80,
+        "reviewer_role": "DevOps SME"
+    },
+    {
+        "rubric_id": "R05",
+        "module_id": "M05",
+        "version": "1.0",
+        "practical_task": "Design a scalable application architecture.",
+        "criteria": {
+            "Architecture correctness": 40,
+            "Scalability": 35,
+            "Design justification": 25
+        },
+        "pass_threshold": 75,
+        "reviewer_role": "Solution Architect"
+    },
+    {
+        "rubric_id": "R06",
+        "module_id": "M06",
+        "version": "1.0",
+        "practical_task": "Present an architecture case study with trade-offs.",
+        "criteria": {
+            "Design decisions": 40,
+            "Trade-off analysis": 35,
+            "Presentation": 25
+        },
+        "pass_threshold": 80,
+        "reviewer_role": "Technical Manager"
+    },
+    {
+        "rubric_id": "R07",
+        "module_id": "M07",
+        "version": "1.0",
+        "practical_task": "Conduct a structured mentoring session.",
+        "criteria": {
+            "Technical guidance": 40,
+            "Clarity": 30,
+            "Feedback quality": 30
+        },
+        "pass_threshold": 75,
+        "reviewer_role": "Reporting Manager"
+    },
+    {
+        "rubric_id": "R08",
+        "module_id": "M08",
+        "version": "1.0",
+        "practical_task": "Present a technical status update to stakeholders.",
+        "criteria": {
+            "Communication clarity": 40,
+            "Information accuracy": 35,
+            "Stakeholder alignment": 25
+        },
+        "pass_threshold": 75,
+        "reviewer_role": "Reporting Manager"
+    },
+    {
+        "rubric_id": "R09",
+        "module_id": "M09",
+        "version": "1.0",
+        "practical_task": "Develop a Python-based document processing script.",
+        "criteria": {
+            "Functional correctness": 40,
+            "Error handling": 30,
+            "Code quality": 30
+        },
+        "pass_threshold": 75,
+        "reviewer_role": "Python SME"
+    },
+    {
+        "rubric_id": "R10",
+        "module_id": "M10",
+        "version": "1.0",
+        "practical_task": "Develop REST endpoints using FastAPI.",
+        "criteria": {
+            "API functionality": 40,
+            "Input validation": 30,
+            "Error handling": 30
+        },
+        "pass_threshold": 80,
+        "reviewer_role": "Backend SME"
+    },
+    {
+        "rubric_id": "R11",
+        "module_id": "M11",
+        "version": "1.0",
+        "practical_task": "Store and retrieve relevant document vectors.",
+        "criteria": {
+            "Document indexing": 35,
+            "Retrieval relevance": 40,
+            "Implementation quality": 25
+        },
+        "pass_threshold": 75,
+        "reviewer_role": "AI SME"
+    },
+    {
+        "rubric_id": "R12",
+        "module_id": "M12",
+        "version": "1.0",
+        "practical_task": "Build and demonstrate an AI document retrieval PoC.",
+        "criteria": {
+            "Functional correctness": 30,
+            "Integration": 25,
+            "Code quality": 15,
+            "Error handling": 15,
+            "Documentation and demonstration": 15
+        },
+        "pass_threshold": 80,
+        "reviewer_role": "PoC Manager"
+    }
+]

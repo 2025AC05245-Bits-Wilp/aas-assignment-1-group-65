@@ -1,0 +1,58 @@
+{
+    "version": "1.0",
+    "description": "Field-level access to Silver tables by persona. scope 'self' = only the requester's own records; 'all' = every record. Fields not listed are hidden. Datasets not listed for a role are denied.",
+    "roles": {
+        "employee": {
+            "employees": {"scope": "self", "fields": ["employee_id", "journey", "current_role", "target_role", "jd_id", "jd_version", "skills"]},
+            "job_descriptions": {"scope": "all", "fields": "*"},
+            "learning_catalogue": {"scope": "all", "fields": "*"},
+            "rubrics": {"scope": "all", "fields": "*"},
+            "availability": {"scope": "self", "fields": ["employee_id", "weekly_learning_hours"]},
+            "schedule_events": {"scope": "self", "fields": ["event_id", "employee_id", "event_type", "start_week", "end_week", "updated_weekly_hours"]},
+            "project_milestones": {"scope": "self", "fields": "*"}
+        },
+        "reporting_manager": {
+            "employees": {"scope": "all", "fields": "*"},
+            "job_descriptions": {"scope": "all", "fields": "*"},
+            "competency_matrix": {"scope": "all", "fields": "*"},
+            "learning_catalogue": {"scope": "all", "fields": "*"},
+            "rubrics": {"scope": "all", "fields": "*"},
+            "interview_feedback": {"scope": "all", "fields": "*"},
+            "feedback_360": {"scope": "all", "fields": "*"},
+            "appraisals": {"scope": "all", "fields": "*"},
+            "project_history": {"scope": "all", "fields": "*"},
+            "availability": {"scope": "all", "fields": ["employee_id", "weekly_learning_hours"]},
+            "schedule_events": {"scope": "all", "fields": "*"},
+            "project_milestones": {"scope": "all", "fields": "*"},
+            "documents": {"scope": "all", "fields": "*"}
+        },
+        "ld_partner": {
+            "employees": {"scope": "all", "fields": ["employee_id", "journey", "target_role", "jd_id", "jd_version", "skills"]},
+            "job_descriptions": {"scope": "all", "fields": "*"},
+            "competency_matrix": {"scope": "all", "fields": "*"},
+            "learning_catalogue": {"scope": "all", "fields": "*"},
+            "rubrics": {"scope": "all", "fields": "*"},
+            "availability": {"scope": "all", "fields": ["employee_id", "weekly_learning_hours"]},
+            "project_milestones": {"scope": "all", "fields": "*"}
+        },
+        "sme_assessor": {
+            "learning_catalogue": {"scope": "all", "fields": "*"},
+            "rubrics": {"scope": "all", "fields": "*"},
+            "employees": {"scope": "all", "fields": ["employee_id", "target_role", "skills"]}
+        },
+        "promotion_committee": {
+            "employees": {"scope": "all", "fields": ["employee_id", "journey", "current_role", "target_role", "skills"]},
+            "competency_matrix": {"scope": "all", "fields": "*"},
+            "appraisals": {"scope": "all", "fields": "*"},
+            "feedback_360": {"scope": "all", "fields": "*"},
+            "project_history": {"scope": "all", "fields": "*"}
+        },
+        "hr_admin": {
+            "employees": {"scope": "all", "fields": "*"},
+            "interview_feedback": {"scope": "all", "fields": "*"},
+            "availability": {"scope": "all", "fields": "*"},
+            "leave_and_shifts": {"scope": "all", "fields": "*"},
+            "schedule_events": {"scope": "all", "fields": "*"}
+        }
+    }
+}
