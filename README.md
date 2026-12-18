@@ -66,8 +66,7 @@ More Task 6 commands (`compare`, `verify`, `rollback`, `baseline`) are described
 python -m pytest -q
 ```
 
-77 tests: Tasks 2-3 (`tests/`, 44), Task 4 (`04_feature_engineering/tests/`, 10), Task 5
-(`05_customised_plan/tests/`, 8) and Task 6 (`06_orchestration/tests/`, 15).
+83 tests: 44 original Tasks 2–3 tests, 6 integration regressions, 10 Task 4, 8 Task 5 and 15 Task 6. The final team JUnit report records 83 passed, 0 failures/errors/skips in 4.354 seconds.
 
 ## Synthetic cases
 
@@ -90,3 +89,9 @@ python -m pytest -q
 | Task 6 - Orchestration & Versioning | `documentation/task_06/AAS_Assignment_1_Group_65_Task6_Orchestration_and_Versioning.docx` |
 
 All data in this repository is synthetic. Personal data is masked before it reaches the Silver layer.
+
+## Final integrated validation (18 December 2026)
+
+The corrected pipeline builds its feature cases and module/rubric catalogue from validated Silver records using `src/feature_handoff.py` and `config/feature_handoff.json`. Standalone Task 4/5 scripts retain older regression fixtures; they are not the integrated employee plans. All 83 tests passed in the committed team run. See [final validation and assignment coverage](documentation/report/FINAL_VALIDATION.md) and [demo summary](06_orchestration/execution_logs/DEMO_SUMMARY.md) for authoritative current results. The older drift baseline needs review after the feature population change.
+
+On-demand draft: `python -m scripts.employee_plan E001`. Optional validated warehouse/vector publication: `python -m scripts.publish_run_stores --run-id RUN_ID` (use a local successful run). The standalone store demos remain supported. The final PDF must reflect the new evidence; submit a compact archive ≤8 MB or accessible Drive links plus a ≤5-minute demonstration.

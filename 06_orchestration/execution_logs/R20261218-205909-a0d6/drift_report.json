@@ -1,0 +1,150 @@
+{
+  "run_id": "R20261218-205909-a0d6",
+  "baseline_run": "R20261218-010450-5f14",
+  "metrics": {
+    "quality": {
+      "records_checked": 64,
+      "quarantine_rate": 0.0781,
+      "fallback_rate": 0.0
+    },
+    "jd_versions": {
+      "JD001": "1.0",
+      "JD002": "1.0",
+      "JD003": "1.0",
+      "JD004": "1.0",
+      "JD005": "1.0"
+    },
+    "promotion_bar": {
+      "JD002": {
+        "Programming": 4,
+        "System Design": 4,
+        "Mentoring": 4,
+        "Stakeholder Communication": 3
+      }
+    },
+    "uncovered_skills": [
+      "javascript",
+      "programming"
+    ],
+    "feature_means": {
+      "appraisal_improvement_severity": 0.5556,
+      "appraisal_strength": 0.8,
+      "avg_learning_hours_4w": 6.0,
+      "critical_gap_count": 0.0,
+      "days_to_next_high_load": 675.3333,
+      "deadline_pressure_ratio": 1.0,
+      "feedback_360_score": 0.4,
+      "high_load_days_next_8w": 0.3333,
+      "interview_improvement_severity": 0.6667,
+      "interview_strength": 0.6667,
+      "min_learning_hours_4w": 6.0,
+      "prereq_chain_depth": 3.0,
+      "promotion_readiness_gap": 0.34,
+      "ramp_urgency": 0.6,
+      "required_learning_hours": 20.0,
+      "required_module_count": 4.0,
+      "requirement_coverage": 0.4722,
+      "skill_gap_count": 3.6667,
+      "skill_gap_severity": 0.5278,
+      "stack_delta": 0.6,
+      "week1_unsaid_delta": 0.2,
+      "weekly_available_learning_hours": 6.0,
+      "work_history_coverage": 0.35
+    },
+    "schedule": {
+      "events_processed": 3,
+      "slippage_events": 3,
+      "slippage_days": 51,
+      "at_risk_cases": 1
+    }
+  },
+  "alerts": [
+    {
+      "trigger": "RECURRING_SCHEDULE_SLIPPAGE",
+      "drift_type": "operational / concept drift",
+      "evidence": {
+        "slippage_events": 3,
+        "slippage_days": 51,
+        "runs_with_slippage_in_window": 3
+      },
+      "recommended_action": "Recalibrate the weekly learning-capacity assumption for affected teams; manager confirms protected time.",
+      "owner": "Reporting manager + L&D partner",
+      "re_run_scope": [
+        "feature_store (capacity features)",
+        "plan_generation",
+        "schedule_listener"
+      ],
+      "requires_human_approval": true
+    },
+    {
+      "trigger": "FEATURE_DISTRIBUTION_DRIFT",
+      "drift_type": "data drift",
+      "evidence": {
+        "features": {
+          "avg_learning_hours_4w": {
+            "baseline": 4.5767,
+            "current": 6.0
+          },
+          "critical_gap_count": {
+            "baseline": 1.3333,
+            "current": 0.0
+          },
+          "days_to_next_high_load": {
+            "baseline": 18.6667,
+            "current": 675.3333
+          },
+          "deadline_pressure_ratio": {
+            "baseline": 1.46,
+            "current": 1.0
+          },
+          "feedback_360_score": {
+            "baseline": 0.7,
+            "current": 0.4
+          },
+          "high_load_days_next_8w": {
+            "baseline": 8.0,
+            "current": 0.3333
+          },
+          "min_learning_hours_4w": {
+            "baseline": 3.0,
+            "current": 6.0
+          },
+          "prereq_chain_depth": {
+            "baseline": 2.3333,
+            "current": 3.0
+          },
+          "promotion_readiness_gap": {
+            "baseline": 0.2251,
+            "current": 0.34
+          },
+          "ramp_urgency": {
+            "baseline": 0.4308,
+            "current": 0.6
+          },
+          "required_learning_hours": {
+            "baseline": 40.6667,
+            "current": 20.0
+          },
+          "skill_gap_severity": {
+            "baseline": 0.4369,
+            "current": 0.5278
+          },
+          "week1_unsaid_delta": {
+            "baseline": 0.3846,
+            "current": 0.2
+          },
+          "work_history_coverage": {
+            "baseline": null,
+            "current": 0.35
+          }
+        }
+      },
+      "recommended_action": "Re-check feature definitions and the skew / leakage proofs, then back-test before approving a new registry version.",
+      "owner": "ML / data engineer",
+      "re_run_scope": [
+        "feature_store"
+      ],
+      "requires_human_approval": true
+    }
+  ]
+}

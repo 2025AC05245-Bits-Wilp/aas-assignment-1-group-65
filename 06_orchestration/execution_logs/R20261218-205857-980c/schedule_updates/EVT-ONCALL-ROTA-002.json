@@ -1,0 +1,125 @@
+{
+  "event": {
+    "event_id": "EVT-ONCALL-ROTA-002",
+    "type": "capacity_override",
+    "description": "Added to the production on-call rota for two weeks; study capacity reduced to 3 hours/week",
+    "entity_ids": [
+      "NH-001",
+      "PR-002"
+    ],
+    "start": "2027-01-04",
+    "end": "2027-01-17",
+    "weekly_hours": 3.0,
+    "received_at": "2026-12-18T10:30:00+05:30",
+    "source": "synthetic HRMS shift feed"
+  },
+  "targets": [
+    "NH-001",
+    "PR-002"
+  ],
+  "recalculation_ms": 0.1,
+  "diffs": {
+    "NH-001": {
+      "from_version": "timeline-2.0",
+      "to_version": "timeline-3.0",
+      "changed_module_count": 3,
+      "changes": [
+        {
+          "module_id": "M02",
+          "before": {
+            "start_date": "2026-12-22",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          },
+          "after": {
+            "start_date": "2026-12-22",
+            "end_date": "2027-01-06",
+            "evaluation_checkpoint": "2027-01-08"
+          }
+        },
+        {
+          "module_id": "M03",
+          "before": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-11",
+            "end_date": "2027-01-20",
+            "evaluation_checkpoint": "2027-01-22"
+          }
+        },
+        {
+          "module_id": "M04",
+          "before": {
+            "start_date": "2027-01-19",
+            "end_date": "2027-01-22",
+            "evaluation_checkpoint": "2027-01-25"
+          },
+          "after": {
+            "start_date": "2027-01-25",
+            "end_date": "2027-01-28",
+            "evaluation_checkpoint": "2027-02-01"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-25",
+      "completion_date_after": "2027-02-01",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME",
+      "completion_delay_days": 7
+    },
+    "PR-002": {
+      "from_version": "timeline-2.0",
+      "to_version": "timeline-3.0",
+      "changed_module_count": 3,
+      "changes": [
+        {
+          "module_id": "M07",
+          "before": {
+            "start_date": "2026-12-25",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          },
+          "after": {
+            "start_date": "2026-12-25",
+            "end_date": "2027-01-07",
+            "evaluation_checkpoint": "2027-01-11"
+          }
+        },
+        {
+          "module_id": "M08",
+          "before": {
+            "start_date": "2027-01-06",
+            "end_date": "2027-01-07",
+            "evaluation_checkpoint": "2027-01-11"
+          },
+          "after": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-13",
+            "evaluation_checkpoint": "2027-01-15"
+          }
+        },
+        {
+          "module_id": "M06",
+          "before": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-14",
+            "end_date": "2027-01-21",
+            "evaluation_checkpoint": "2027-01-25"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-18",
+      "completion_date_after": "2027-01-25",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME",
+      "completion_delay_days": 7
+    }
+  }
+}

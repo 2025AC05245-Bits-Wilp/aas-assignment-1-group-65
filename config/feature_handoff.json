@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "snapshot_as_of": "2026-12-14",
+  "plan_start_date": "2026-12-15",
+  "timestamp_policy": "For this synthetic snapshot only, undated structured records are assumed known on 2026-12-14. Earlier backtests must not use these records.",
+  "module_levels": {"M01": [0,3], "M02": [3,4], "M03": [0,3], "M04": [0,2], "M05": [2,3], "M06": [3,4], "M07": [2,4], "M08": [2,3], "M09": [0,3], "M10": [0,3], "M11": [0,2], "M12": [0,2]},
+  "synthetic_approvals": [
+    {"employee_id":"E001","jd_id":"JD001","jd_version":"1.0","skill":"Internal CI/CD","required_level":2,"approved_by":"Synthetic reporting manager","approved_at":"2026-12-08","source_type":"week1_notes"},
+    {"employee_id":"E003","jd_id":"JD003","jd_version":"1.0","skill":"AI Integration","required_level":2,"approved_by":"Synthetic PoC manager","approved_at":"2026-12-08","source_type":"poc_brief"}
+  ]
+}

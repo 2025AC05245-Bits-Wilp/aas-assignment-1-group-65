@@ -55,3 +55,7 @@ Ingestion -> Parsing -> Skill extraction -> Reconciliation -> Quality gates     
 
 Tasks 4 and 5 run inside a copy in the run folder, so their committed outputs in `04_feature_engineering/` and
 `05_customised_plan/` are never overwritten by an orchestrated run.
+
+## Final verified demonstration
+
+The corrected Silver hand-off builds the actual feature contract, rather than merely filtering fixture IDs. The 18 December team run passed all 83 tests and demonstrated the full workflow, expected injected failure, retry, cumulative event processing and rollback. See [final validation](../documentation/report/FINAL_VALIDATION.md). The pre-integration drift baseline is intentionally retained as historical evidence; approve a new compatible baseline after review if needed.

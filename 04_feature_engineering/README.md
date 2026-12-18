@@ -39,3 +39,7 @@ and `docs/feature_metadata.md` is regenerated from the registry.
 SQLite + YAML registry: zero-infrastructure, reproducible by evaluators, same concepts as Feast
 (entity / view / event timestamp / materialize / online read). Production mapping: offline → warehouse (BigQuery/Snowflake),
 online → Redis/DynamoDB, registry → Feast or a metadata catalogue; transformation code unchanged.
+
+## Integrated execution
+
+The standalone fixtures above are regression-only. Task 6 builds the actual employee cases and validated catalogue from Silver in each run workspace. For the final integrated run, registry `55bb49b3b7b3` had 27 definitions, 48 online values, three entities and no failed proofs. See [final validation](../documentation/report/FINAL_VALIDATION.md).

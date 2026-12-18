@@ -21,3 +21,7 @@ python -m pytest -q 05_customised_plan/tests
 | `outputs/part5_demo_outputs.json` | Full plans, evaluations, timelines and diffs |
 | `outputs/part5_comparison.csv` | Before/after summary for the three valid cases |
 | `docs/PART5_REPORT.md` | Design, assumptions, results and limitations |
+
+## Integrated execution
+
+Task 6 uses the validated Silver-derived case and rubric catalogue. The root-level outputs above remain standalone regression examples. The integrated E001–E003 cases each receive four modules (18, 18, 24 hours); E004 is blocked. Completion includes the final evaluation checkpoint. See [final validation](../documentation/report/FINAL_VALIDATION.md) for actual before/after dates and run links.

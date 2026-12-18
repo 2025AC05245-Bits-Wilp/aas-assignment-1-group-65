@@ -1,0 +1,167 @@
+{
+  "run_id": "R20261218-205908-9dff",
+  "mode": "full",
+  "parent_run": null,
+  "status": "SUCCESS",
+  "started_at": "2026-12-18T15:29:08+00:00",
+  "finished_at": "2026-12-18T15:29:09+00:00",
+  "pipeline_run_id": "R20261218-205908-9dff",
+  "stages": {
+    "ingestion": {
+      "status": "SUCCESS",
+      "attempts": 2,
+      "metrics": {
+        "successful": 19,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "parsing": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "successful": 19,
+        "failed": 0
+      }
+    },
+    "skill_extraction": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "documents_processed": 6,
+        "skills_extracted": 16,
+        "failed": 0
+      }
+    },
+    "reconciliation": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "comparisons": 11,
+        "additional_requirements": 2,
+        "failed": 0
+      }
+    },
+    "quality_gates": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "records_checked": 64,
+        "passed": 59,
+        "passed_with_fallback": 0,
+        "quarantined": 5,
+        "missing_datasets": 0,
+        "failed": 0
+      }
+    },
+    "silver_handoff": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "admitted": [
+          "NH-001",
+          "PR-002",
+          "PC-003"
+        ],
+        "blocked": [
+          "BAD-004"
+        ]
+      }
+    },
+    "feature_store": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "registry_version": "55bb49b3b7b3",
+        "entities": [
+          "NH-001",
+          "PC-003",
+          "PR-002"
+        ],
+        "quarantined_in_task4": [],
+        "failed_proofs": []
+      }
+    },
+    "plan_generation": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "plans": {
+          "NH-001": 4,
+          "PR-002": 4,
+          "PC-003": 4
+        },
+        "baseline_completion": {
+          "NH-001": "2027-01-14",
+          "PR-002": "2027-01-07",
+          "PC-003": "2027-01-21"
+        },
+        "baseline_at_risk": [
+          "PC-003"
+        ]
+      }
+    },
+    "schedule_listener": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "processed": [
+          "EVT-RELEASE-CRUNCH-001",
+          "EVT-ONCALL-ROTA-002"
+        ],
+        "rejected": [],
+        "slippage_events": 2,
+        "slippage_days": 44,
+        "at_risk": [
+          "PC-003"
+        ],
+        "completion": {
+          "NH-001": "2027-02-01",
+          "PR-002": "2027-01-25",
+          "PC-003": "2027-01-29"
+        },
+        "max_recalculation_ms": 0.2
+      }
+    },
+    "drift_monitor": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "alerts": [
+          "RECURRING_SCHEDULE_SLIPPAGE",
+          "FEATURE_DISTRIBUTION_DRIFT"
+        ],
+        "baseline_run": "R20261218-010450-5f14",
+        "schedule": {
+          "events_processed": 2,
+          "slippage_events": 2,
+          "slippage_days": 44,
+          "at_risk_cases": 1
+        }
+      }
+    }
+  },
+  "versions": {
+    "dataset_version": "ds-cf7545510ffa",
+    "config_version": "cfg-7a03f442c69c",
+    "code_version": "code-0e53e56acf4a",
+    "events_version": "evt-b135ee605a55",
+    "fingerprint": "2e542af1d579",
+    "feature_registry_version": "55bb49b3b7b3",
+    "orchestration_version": "orch-1.0.0",
+    "pipeline_version": "1.0.0",
+    "quality_rules_version": "1.0",
+    "scoring_config_version": "sc-1.0.0",
+    "drift_baseline_version": "base-8617f1b3d7f6"
+  },
+  "active_release": "R20261218-205908-9dff",
+  "quality": {
+    "records_checked": 64,
+    "passed": 59,
+    "passed_with_fallback": 0,
+    "quarantined": 5,
+    "missing_datasets": 0,
+    "failed": 0
+  },
+  "registry_version": "55bb49b3b7b3"
+}

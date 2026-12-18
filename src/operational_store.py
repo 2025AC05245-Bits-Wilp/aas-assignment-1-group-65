@@ -106,3 +106,19 @@ def list_employees(db_path):
         """).fetchall()
 
         return [dict(row) for row in rows]
+
+
+def publish_plan_snapshots(db_path, plans, timelines, employee_roles):
+    """Run-local draft plans and schedule snapshots. Human approval is never inferred."""
+    import json
+    initialize_operational_store(db_path)
+    with get_connection(db_path) as conn:
+        for entity, plan in plans.items():
+            emp = plan.get("source_refs", {}).get("employee", entity)
+            conn.execute("INSERT OR REPLACE INTO employees VALUES (?,?,?)", (emp,plan["track"],employee_roles.get(entity,plan["track"])))
+            conn.execute("INSERT OR REPLACE INTO learning_plans VALUES (?,?,?,?)", (entity,emp,"PENDING_REVIEW",plan["as_of"]))
+            for module in plan["modules"]:
+                conn.execute("INSERT OR REPLACE INTO plan_modules VALUES (?,?,?,?)", (entity,module["module_id"],None,"PENDING"))
+            snapshot={"plan":plan,"timeline":timelines[entity]}
+            conn.execute("INSERT OR REPLACE INTO plan_versions VALUES (?,?,?,?)",(entity,1,json.dumps(snapshot,sort_keys=True),plan["as_of"]))
+    return len(plans)

@@ -52,10 +52,10 @@ def main():
             continue
         features = compute_features(rec, catalogue, cfg)
         plan = build_plan(rec, features, catalogue)
-        base_hours = float(cfg["capacity"]["weekly_learning_cap_hours"])
+        base_hours = min(float(cfg["capacity"]["weekly_learning_cap_hours"]), float(rec["schedule"].get("protected_weekly_hours", cfg["capacity"]["weekly_learning_cap_hours"])))
         known = known_capacity_signals(rec, cfg)
         baseline = schedule_plan(plan, START_DATE, base_hours, known, "timeline-1.0")
-        revised = schedule_plan(plan, START_DATE, base_hours, known + [event], "timeline-2.0")
+        revised = schedule_plan(plan, START_DATE, base_hours, known + [rec.get("schedule_change",event)], "timeline-2.0")
         plans[rec["entity_id"]] = plan
         timelines[rec["entity_id"]] = baseline
         disrupted[rec["entity_id"]] = revised
@@ -67,7 +67,7 @@ def main():
         "generation_policy": {
             "module_selection": "Task-4 required_modules gap coverage and unmet prerequisite closure",
             "ordering": "stable topological sort; prerequisites before dependent modules",
-            "evaluation": "module-skill practical deliverable + weighted rubric + 80% pass threshold + named reviewer role",
+            "evaluation": "validated rubric ID/version, practical task, weighted criteria, pass threshold and reviewer (standalone fixtures use templates)",
             "scheduling": ("sequential dependency-safe schedule; a dependent module starts only after its prerequisite's "
                            "evaluation checkpoint; weekly capacity spread across weekdays; baseline already respects known "
                            "high-load calendar events and approved leave; the most restrictive capacity signal wins"),

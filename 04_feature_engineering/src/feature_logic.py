@@ -35,9 +35,11 @@ class _Ctx:
     def visible(self, items, name):
         kept = []
         for it in items or []:
-            if d(it["ts"]) <= self.as_of:
+            if it is None: continue
+            known = max(d(it["ts"]), d(it.get("available_at",it["ts"])))
+            if known <= self.as_of:
                 kept.append(it)
-                self.max_ts = max(self.max_ts, d(it["ts"]))
+                self.max_ts = max(self.max_ts, known)
             else:
                 self.dropped[name] = self.dropped.get(name, 0) + 1
         return kept
@@ -51,7 +53,7 @@ class _Ctx:
 def gap_features(reqs, have):
     if not reqs:
         raise ValueError("No visible skill requirements")
-    if any(r["level"] <= 0 or r["weight"] <= 0 for r in reqs):
+    if any(not 0 < r["level"] <= 5 or r["weight"] <= 0 for r in reqs):
         raise ValueError("Requirement levels and weights must be positive")
     tw = sum(r["weight"] for r in reqs)
     cov = sum(r["weight"] * min(have.get(r["skill"], 0) / r["level"], 1) for r in reqs) / tw
@@ -133,7 +135,7 @@ def capacity_features(sched, ctx: _Ctx, cfg, as_of: date, req_hours, deadline: d
         free = max(0.0, (contracted - leave_h) * (1 - committed / contracted))
         frac = sum(x in load_days for x in wd) / 5
         factor = 1 - (1 - c["high_load_factor_floor"]) * frac
-        return round(min(c["weekly_learning_cap_hours"], free) * factor, 2)
+        return round(min(c["weekly_learning_cap_hours"], sched.get("protected_weekly_hours", float("inf")), free) * factor, 2)
 
     wk = [week_hours(i) for i in range(c["planning_weeks"])]
     horizon = as_of + timedelta(days=c["lookahead_days"])
@@ -160,6 +162,13 @@ def compute_features(rec: dict, catalogue: list, cfg: dict, as_of: str | None = 
     track, v = rec["track"], {}
     deadline = None
 
+    # Legacy standalone regression fixtures predate explicit JD and schedule timestamps.
+    # The integrated adapter always supplies them. A missing/future integrated dependency fails closed.
+    if rec.get("source_kind") == "validated_silver":
+        for key in ("schedule", {"onboarding":"jd", "promotion":"target_role", "poc_shift":"brief"}[track]):
+            if not ctx.latest([rec.get(key)], key):
+                raise ValueError(f"No visible {key} at {as_of_d}")
+        catalogue = ctx.visible(catalogue, "catalogue")
     if track == "onboarding":
         reqs = rec["jd"]["required_skills"]
         resume = ctx.latest([rec["resume"]], "resume")
@@ -187,7 +196,7 @@ def compute_features(rec: dict, catalogue: list, cfg: dict, as_of: str | None = 
         if fb:
             v["feedback_360_score"] = round(_mean(f["score"] for f in fb) / cfg["max_rating"], 4)
         dl = ctx.latest([rec["delivery"]], "delivery")
-        if dl:
+        if dl and dl.get("available_days_90d", 0) > 0:
             v["delivery_velocity_norm"] = round(dl["story_points_90d"] / dl["available_days_90d"], 4)
 
     elif track == "poc_shift":
@@ -209,7 +218,11 @@ def compute_features(rec: dict, catalogue: list, cfg: dict, as_of: str | None = 
         raise ValueError(f"unknown track {track}")
 
     v.update(gap_features(reqs, have))
-    if track == "promotion" and "appraisal_strength" in v:
+    if rec.get("project_history"):
+        projects = ctx.visible(rec["project_history"], "project_history")
+        used = {s for project in projects for s in project["skills_used"]}
+        v["work_history_coverage"] = round(sum(r["weight"] for r in reqs if r["skill"] in used) / sum(r["weight"] for r in reqs), 4)
+    if track == "promotion" and "appraisal_strength" in v and "feedback_360_score" in v:
         w = cfg["promotion_readiness_weights"]
         v["promotion_readiness_gap"] = round(
             w["skill_gap"] * v["skill_gap_severity"] + w["appraisal"] * (1 - v["appraisal_strength"])
@@ -223,4 +236,4 @@ def compute_features(rec: dict, catalogue: list, cfg: dict, as_of: str | None = 
 
     assert ctx.max_ts <= as_of_d, "LEAKAGE: a source newer than as_of was used"
     return FeatureResult(rec["entity_id"], track, as_of_d.isoformat(), v, ctx.max_ts.isoformat(),
-                         {"dropped_future_records": ctx.dropped, "required_modules": sorted(mods)})
+                         {"dropped_future_records": ctx.dropped, "required_modules": sorted(mods), "uncovered_skills": sorted(r["skill"] for r in reqs if have.get(r["skill"], 0) < r["level"] and not any(m["skill"] == r["skill"] and m["level_to"] >= r["level"] for m in mods.values()))})

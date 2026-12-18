@@ -49,12 +49,13 @@ def main():
         log("feature_compute", "ok", entity=rec["entity_id"], n=len(res.values), dropped_future=res.audit["dropped_future_records"])
     fs.validate_registry_vs_code(computed_names)
 
-    # historical snapshot for backtesting demo (PR-002 as of 2026-06-30)
-    pr = next(c for c in cases if c["entity_id"] == "PR-002")
-    fs.write_features(compute_features(pr, catalogue, cfg, as_of="2026-06-30"), RUN_ID)
+    integrated = bool(cases) and all(c.get("source_kind") == "validated_silver" for c in cases)
+    pr = next((c for c in cases if c["entity_id"] == "PR-002"), None)
+    if not integrated:
+        fs.write_features(compute_features(pr, catalogue, cfg, as_of="2026-06-30"), RUN_ID)
 
     # ---- stage 3: online materialisation --------------------------------------------------
-    n = fs.materialize_online("2026-12-14")
+    n = fs.materialize_online(max(c["as_of"] for c in cases))
     log("materialize_online", "ok", rows=n)
 
     # ---- proofs ----------------------------------------------------------------------------
@@ -69,30 +70,53 @@ def main():
     proofs["skew_online_vs_recomputed"] = {"results": skew, "pass": all(v["max_abs_diff"] == 0 for v in skew.values())}
     # (a2) stale definition is refused at serving time
     fs.registry["skill_gap_severity"]["def_hash"] = "tampered"
-    try: fs.get_online_features("NH-001"); stale = "NOT BLOCKED"
+    try: fs.get_online_features(next(iter(report["features"]))); stale = "NOT BLOCKED"
     except SkewError as e: stale = f"blocked: {e}"
     proofs["stale_definition_blocked"] = stale
     fs.register(ROOT / "config/feature_definitions.yaml", ROOT / "config/scoring_config.yaml")  # restore
-    # (b) leakage: point-in-time retrieval + label guard
-    h0, h1 = fs.get_historical_features("PR-002", "2026-06-30"), fs.get_historical_features("PR-002", "2026-12-14")
-    naive_leaky = compute_features({**copy.deepcopy(pr), "as_of": "2027-03-01"}, catalogue, cfg).values   # what a leaky 'latest' read would use
-    proofs["point_in_time_PR-002"] = {
-        "as_of_2026-06-30": {k: h0[k] for k in ("appraisal_strength", "promotion_readiness_gap")},
-        "as_of_2026-12-14": {k: h1[k] for k in ("appraisal_strength", "promotion_readiness_gap")},
-        "leaky_if_future_appraisal_used(as_of 2027-03-01)": {k: naive_leaky[k] for k in ("appraisal_strength", "promotion_readiness_gap")}}
-    proofs["future_records_dropped"] = report["leakage"]
-    try: fs.write_label("PR-002", "skill_gap_severity", 1, "2027-04-01"); lab = "NOT BLOCKED"
-    except LeakageError as e: lab = f"blocked: {e}"
-    proofs["feature_cannot_be_written_as_label"] = lab
-    try: fs.write_features(type("R", (), {"entity_id": "PR-002", "values": {"promotion_outcome": 1}, "as_of": "2026-12-14", "source_max_ts": "2026-12-01"})(), RUN_ID); lk = "NOT BLOCKED"
-    except LeakageError as e: lk = f"blocked: {e}"
-    proofs["label_cannot_be_written_as_feature"] = lk
-    proofs["label_hidden_before_available_at"] = {"known_at_2026-12-14": fs.get_labels("PR-002", "promotion_outcome", "2026-12-14"),
-                                                  "known_at_2027-04-02": fs.get_labels("PR-002", "promotion_outcome", "2027-04-02")}
-    try: fs.build_training_set(["PR-002"], "2027-05-01", "promotion_outcome"); tr = "NOT BLOCKED"
-    except LeakageError as e: tr = f"blocked: {e}"
-    proofs["training_set_rejects_label_known_before_as_of"] = tr
-    proofs["training_set_row(as_of=2026-12-14)"] = fs.build_training_set(["PR-002"], "2026-12-14", "promotion_outcome")
+    if integrated:
+        # Do not manufacture historical employee snapshots or outcomes for this source dataset.
+        proofs["no_earlier_snapshot"] = {"pass": all(not fs.get_historical_features(c["entity_id"], "2026-12-13") for c in cases)}
+        try:
+            compute_features(cases[0], catalogue, cfg, as_of="2026-12-13")
+            future = "NOT BLOCKED"
+        except ValueError as e:
+            future = f"blocked: {e}"
+        proofs["future_snapshot_blocked"] = future
+        try:
+            fs.write_label(cases[0]["entity_id"], "skill_gap_severity", 1, "2027-04-01")
+            label_guard = "NOT BLOCKED"
+        except LeakageError as e:
+            label_guard = f"blocked: {e}"
+        proofs["feature_cannot_be_written_as_label"] = label_guard
+        try:
+            fs.write_features(type("R", (), {"entity_id":cases[0]["entity_id"], "values":{"promotion_outcome":1}, "as_of":"2026-12-14", "source_max_ts":"2026-12-01"})(), RUN_ID)
+            label_guard = "NOT BLOCKED"
+        except LeakageError as e:
+            label_guard = f"blocked: {e}"
+        proofs["label_cannot_be_written_as_feature"] = label_guard
+        report["source_kind"] = "validated_silver"
+    else:
+        # (b) leakage: point-in-time retrieval + label guard
+        h0, h1 = fs.get_historical_features("PR-002", "2026-06-30"), fs.get_historical_features("PR-002", "2026-12-14")
+        naive_leaky = compute_features({**copy.deepcopy(pr), "as_of": "2027-03-01"}, catalogue, cfg).values   # what a leaky 'latest' read would use
+        proofs["point_in_time_PR-002"] = {
+            "as_of_2026-06-30": {k: h0[k] for k in ("appraisal_strength", "promotion_readiness_gap")},
+            "as_of_2026-12-14": {k: h1[k] for k in ("appraisal_strength", "promotion_readiness_gap")},
+            "leaky_if_future_appraisal_used(as_of 2027-03-01)": {k: naive_leaky[k] for k in ("appraisal_strength", "promotion_readiness_gap")}}
+        proofs["future_records_dropped"] = report["leakage"]
+        try: fs.write_label("PR-002", "skill_gap_severity", 1, "2027-04-01"); lab = "NOT BLOCKED"
+        except LeakageError as e: lab = f"blocked: {e}"
+        proofs["feature_cannot_be_written_as_label"] = lab
+        try: fs.write_features(type("R", (), {"entity_id": "PR-002", "values": {"promotion_outcome": 1}, "as_of": "2026-12-14", "source_max_ts": "2026-12-01"})(), RUN_ID); lk = "NOT BLOCKED"
+        except LeakageError as e: lk = f"blocked: {e}"
+        proofs["label_cannot_be_written_as_feature"] = lk
+        proofs["label_hidden_before_available_at"] = {"known_at_2026-12-14": fs.get_labels("PR-002", "promotion_outcome", "2026-12-14"),
+                                                      "known_at_2027-04-02": fs.get_labels("PR-002", "promotion_outcome", "2027-04-02")}
+        try: fs.build_training_set(["PR-002"], "2027-05-01", "promotion_outcome"); tr = "NOT BLOCKED"
+        except LeakageError as e: tr = f"blocked: {e}"
+        proofs["training_set_rejects_label_known_before_as_of"] = tr
+        proofs["training_set_row(as_of=2026-12-14)"] = fs.build_training_set(["PR-002"], "2026-12-14", "promotion_outcome")
     # (c) fairness
     proofs["fairness_counterfactual"] = [fc.counterfactual_invariance(c, catalogue, cfg) for c in cases[:3]]
     proofs["fairness_cohort_parity"] = fc.cohort_parity()

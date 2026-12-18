@@ -19,7 +19,8 @@ def _day_capacity(weekly_hours):
 
 
 def schedule_plan(plan: dict, start_date: str, base_weekly_hours: float,
-                  events: list[dict] | None = None, version: str = "timeline-1") -> dict:
+                  events: list[dict] | None = None, version: str = "timeline-1",
+                  completed: list[dict] | None = None, reschedule_from: str | None = None) -> dict:
     """Serial, prerequisite-safe schedule.
 
     events: capacity_override signals {start, end, weekly_hours}. Known calendar load, approved leave and
@@ -41,7 +42,12 @@ def schedule_plan(plan: dict, start_date: str, base_weekly_hours: float,
                 raise ValueError("Event start is after end")
     overrides = [e for e in events if e["type"] == "capacity_override"]
     current = date.fromisoformat(start_date)
+    if reschedule_from:
+        current = max(current, date.fromisoformat(reschedule_from))
     scheduled, checkpoint = [], {}
+    fixed = {m["module_id"]: m for m in (completed or [])}
+    if len(fixed) != len(completed or []): raise ValueError("Duplicate completion evidence")
+    if set(fixed) - {m["module_id"] for m in plan["modules"]}: raise ValueError("Unknown completed module")
 
     def capacity_for(day):
         cap = base_weekly_hours
@@ -56,6 +62,25 @@ def schedule_plan(plan: dict, start_date: str, base_weekly_hours: float,
         missing = set(module["prerequisites"]) - checkpoint.keys()
         if missing:
             raise ValueError(f"Unscheduled prerequisites: {sorted(missing)}")
+        if module["module_id"] in fixed:
+            evidence = fixed[module["module_id"]]
+            if not evidence.get("signed_off_by") or not evidence.get("completed_at"):
+                raise ValueError("Completed module requires explicit reviewer sign-off and completion date")
+            done = date.fromisoformat(evidence["completed_at"])
+            if not reschedule_from or done > date.fromisoformat(reschedule_from):
+                raise ValueError("Completion evidence is after the reschedule cutoff")
+            first = date.fromisoformat(evidence["start_date"])
+            last = date.fromisoformat(evidence["end_date"])
+            if first > last or last > done or any(first <= checkpoint[p] for p in module["prerequisites"]):
+                raise ValueError("Completion evidence violates prerequisite or date ordering")
+            scheduled.append({"sequence":module["sequence"], "module_id":module["module_id"],
+                              "prerequisites":module["prerequisites"], "estimated_hours":module["estimated_hours"],
+                              "start_date":first.isoformat(), "end_date":last.isoformat(),
+                              "evaluation_checkpoint":done.isoformat(), "completion_status":"COMPLETED",
+                              "signed_off_by":evidence["signed_off_by"]})
+            checkpoint[module["module_id"]] = done
+            current = max(current, done + timedelta(days=1))
+            continue
         gates = [checkpoint[p] for p in module["prerequisites"]]
         if gates:
             current = max(current, max(gates) + timedelta(days=1))
@@ -63,7 +88,9 @@ def schedule_plan(plan: dict, start_date: str, base_weekly_hours: float,
         if not math.isfinite(hours_left) or hours_left <= 0:
             raise ValueError("Module hours must be finite and positive")
         first_day = last_day = None
+        horizon = current + timedelta(days=3650)
         while hours_left > 1e-9:
+            if current > horizon: raise ValueError("No feasible schedule within ten-year safety horizon")
             current = _next_weekday(current)
             daily = _day_capacity(capacity_for(current))
             if daily > 1e-9:
