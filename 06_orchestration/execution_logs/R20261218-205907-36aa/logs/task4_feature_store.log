@@ -1,0 +1,17 @@
+[registry] ok version=55bb49b3b7b3 scoring_cfg=sc-1.0.0 n_features=27
+[quality_gate] PASS entity=NH-001
+[feature_compute] ok entity=NH-001 n=15 dropped_future={}
+[quality_gate] PASS entity=PR-002
+[feature_compute] ok entity=PR-002 n=17 dropped_future={}
+[quality_gate] PASS entity=PC-003
+[feature_compute] ok entity=PC-003 n=16 dropped_future={}
+[materialize_online] ok rows=48
+[proof] ok name=skew_online_vs_recomputed
+[proof] ok name=stale_definition_blocked
+[proof] ok name=no_earlier_snapshot
+[proof] ok name=future_snapshot_blocked
+[proof] ok name=feature_cannot_be_written_as_label
+[proof] ok name=label_cannot_be_written_as_feature
+[proof] ok name=fairness_counterfactual
+[proof] ok name=fairness_cohort_parity
+[pipeline] complete registry_version=55bb49b3b7b3 failed_proofs=[]
