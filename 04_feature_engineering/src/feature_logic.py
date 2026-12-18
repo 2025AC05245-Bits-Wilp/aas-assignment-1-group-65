@@ -49,7 +49,11 @@ class _Ctx:
 
 # ---------------------------------------------------------------- shared transformations
 def gap_features(reqs, have):
-    tw = sum(r["weight"] for r in reqs) or 1
+    if not reqs:
+        raise ValueError("No visible skill requirements")
+    if any(r["level"] <= 0 or r["weight"] <= 0 for r in reqs):
+        raise ValueError("Requirement levels and weights must be positive")
+    tw = sum(r["weight"] for r in reqs)
     cov = sum(r["weight"] * min(have.get(r["skill"], 0) / r["level"], 1) for r in reqs) / tw
     gaps = [r for r in reqs if have.get(r["skill"], 0) < r["level"]]
     return {
@@ -88,11 +92,15 @@ def required_modules(reqs, have, catalogue):
 
 
 def prereq_depth(mods):
-    memo = {}
+    memo, visiting = {}, set()
     def depth(mid):
         if mid in memo: return memo[mid]
+        if mid in visiting:
+            raise ValueError("Prerequisite cycle")
+        visiting.add(mid)
         pre = [p for p in mods[mid]["prerequisites"] if p in mods]
         memo[mid] = 1 + max((depth(p) for p in pre), default=0)
+        visiting.remove(mid)
         return memo[mid]
     return max((depth(m) for m in mods), default=0)
 
@@ -112,6 +120,8 @@ def capacity_features(sched, ctx: _Ctx, cfg, as_of: date, req_hours, deadline: d
     cal = [e for e in ctx.visible(sched.get("calendar"), "calendar") if e["type"] in cfg["high_load_event_types"]]
     contracted, committed = sched["contracted_hours"], sched["committed_hours"] + sched.get("shift_duty_hours", 0)
 
+    if contracted <= 0:
+        raise ValueError("Contracted hours must be positive")
     leave_days = {x for l in leave for x in weekdays(d(l["start"]), d(l["end"]))}
     load_days = {x for e in cal for x in weekdays(d(e["start"]), d(e["end"]))}
 
@@ -189,6 +199,8 @@ def compute_features(rec: dict, catalogue: list, cfg: dict, as_of: str | None = 
             deadline = d(brief["deadline"])
             target = {r["skill"] for r in reqs}
             cur = {s for s, lvl in have.items() if lvl > 0}
+            if not target:
+                raise ValueError("PoC target skills missing")
             delta = 1 - len(target & cur) / len(target)
             v["stack_delta"] = round(delta, 4)
             days = (deadline - as_of_d).days

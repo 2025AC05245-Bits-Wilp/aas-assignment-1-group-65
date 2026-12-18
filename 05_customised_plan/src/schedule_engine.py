@@ -2,6 +2,7 @@
 from __future__ import annotations
 from datetime import date, timedelta
 import copy
+import math
 
 EVALUATION_LAG_DAYS = 2   # evaluation checkpoint two days after a module's last study day
 
@@ -25,7 +26,19 @@ def schedule_plan(plan: dict, start_date: str, base_weekly_hours: float,
     schedule-change events all use this form. When several cover the same day, the most restrictive wins.
     A module whose prerequisites are in the plan starts only after their evaluation checkpoints.
     """
+    base_weekly_hours = float(base_weekly_hours)
+    if not math.isfinite(base_weekly_hours) or base_weekly_hours < 0:
+        raise ValueError("Weekly capacity must be finite and non-negative")
+    if plan["modules"] and base_weekly_hours == 0:
+        raise ValueError("Cannot schedule learning with zero permanent capacity")
     events = events or []
+    for ev in events:
+        if ev["type"] == "capacity_override":
+            cap = float(ev["weekly_hours"])
+            if not math.isfinite(cap) or cap < 0:
+                raise ValueError("Invalid event capacity")
+            if date.fromisoformat(ev["start"]) > date.fromisoformat(ev["end"]):
+                raise ValueError("Event start is after end")
     overrides = [e for e in events if e["type"] == "capacity_override"]
     current = date.fromisoformat(start_date)
     scheduled, checkpoint = [], {}
@@ -38,10 +51,17 @@ def schedule_plan(plan: dict, start_date: str, base_weekly_hours: float,
         return cap
 
     for module in plan["modules"]:
-        gates = [checkpoint[p] for p in module["prerequisites"] if p in checkpoint]
+        if module["module_id"] in checkpoint:
+            raise ValueError("Duplicate module")
+        missing = set(module["prerequisites"]) - checkpoint.keys()
+        if missing:
+            raise ValueError(f"Unscheduled prerequisites: {sorted(missing)}")
+        gates = [checkpoint[p] for p in module["prerequisites"]]
         if gates:
             current = max(current, max(gates) + timedelta(days=1))
         hours_left = float(module["estimated_hours"])
+        if not math.isfinite(hours_left) or hours_left <= 0:
+            raise ValueError("Module hours must be finite and positive")
         first_day = last_day = None
         while hours_left > 1e-9:
             current = _next_weekday(current)
@@ -61,7 +81,7 @@ def schedule_plan(plan: dict, start_date: str, base_weekly_hours: float,
         checkpoint[module["module_id"]] = evaluation_date
         current = last_day + timedelta(days=1)
 
-    end_date = max((date.fromisoformat(m["end_date"]) for m in scheduled), default=date.fromisoformat(start_date))
+    end_date = max((date.fromisoformat(m["evaluation_checkpoint"]) for m in scheduled), default=date.fromisoformat(start_date))
     deadline = plan.get("target_deadline")
     at_risk = bool(deadline) and end_date > date.fromisoformat(deadline)
     out = {
