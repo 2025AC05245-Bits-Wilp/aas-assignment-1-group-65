@@ -15,7 +15,7 @@
   "generation_policy": {
     "module_selection": "Task-4 required_modules gap coverage and unmet prerequisite closure",
     "ordering": "stable topological sort; prerequisites before dependent modules",
-    "evaluation": "module-skill practical deliverable + weighted rubric + 80% pass threshold + named reviewer role",
+    "evaluation": "validated rubric ID/version, practical task, weighted criteria, pass threshold and reviewer (standalone fixtures use templates)",
     "scheduling": "sequential dependency-safe schedule; a dependent module starts only after its prerequisite's evaluation checkpoint; weekly capacity spread across weekdays; baseline already respects known high-load calendar events and approved leave; the most restrictive capacity signal wins",
     "human_control": "SME/manager review and sign-off required; no automated promotion/probation decision"
   },
@@ -25,7 +25,7 @@
       "case_id": "CASE-1",
       "track": "onboarding",
       "as_of": "2026-12-14",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-4f263bd9363c",
       "generation_basis": "Task-4 point-in-time features + required_modules + module catalogue",
       "features_used": {
         "skill_gap_severity": 0.2727,
@@ -65,6 +65,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
             "sign_off_required": true
           }
@@ -97,6 +99,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
             "sign_off_required": true
           }
@@ -129,6 +133,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
             "sign_off_required": true
           }
@@ -163,18 +169,24 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Assigned Data Engineering SME; reporting manager approves sign-off",
             "sign_off_required": true
           }
         }
-      ]
+      ],
+      "approval_status": "PENDING_REVIEW",
+      "uncovered_skills": [],
+      "source_refs": {},
+      "requirement_candidates": []
     },
     "PR-002": {
       "entity_id": "PR-002",
       "case_id": "CASE-2",
       "track": "promotion",
       "as_of": "2026-12-14",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-64816e0ca075",
       "generation_basis": "Task-4 point-in-time features + required_modules + module catalogue",
       "features_used": {
         "skill_gap_severity": 0.2197,
@@ -214,6 +226,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Target-role SME panel; reporting manager validates evidence",
             "sign_off_required": true
           }
@@ -246,6 +260,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Target-role SME panel; reporting manager validates evidence",
             "sign_off_required": true
           }
@@ -278,6 +294,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Target-role SME panel; reporting manager validates evidence",
             "sign_off_required": true
           }
@@ -312,6 +330,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Target-role SME panel; reporting manager validates evidence",
             "sign_off_required": true
           }
@@ -346,18 +366,24 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "Target-role SME panel; reporting manager validates evidence",
             "sign_off_required": true
           }
         }
-      ]
+      ],
+      "approval_status": "PENDING_REVIEW",
+      "uncovered_skills": [],
+      "source_refs": {},
+      "requirement_candidates": []
     },
     "PC-003": {
       "entity_id": "PC-003",
       "case_id": "CASE-3",
       "track": "poc_shift",
       "as_of": "2026-12-14",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-25b2a0124b46",
       "generation_basis": "Task-4 point-in-time features + required_modules + module catalogue",
       "features_used": {
         "skill_gap_severity": 0.8182,
@@ -397,6 +423,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
             "sign_off_required": true
           }
@@ -431,6 +459,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
             "sign_off_required": true
           }
@@ -465,6 +495,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
             "sign_off_required": true
           }
@@ -499,6 +531,8 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
             "sign_off_required": true
           }
@@ -533,17 +567,23 @@
               }
             ],
             "pass_threshold_percent": 80,
+            "rubric_id": null,
+            "rubric_version": null,
             "reviewer": "GCP/Vertex AI PoC technical lead; project manager accepts demo",
             "sign_off_required": true
           }
         }
-      ]
+      ],
+      "approval_status": "PENDING_REVIEW",
+      "uncovered_skills": [],
+      "source_refs": {},
+      "requirement_candidates": []
     }
   },
   "baseline_timelines": {
     "NH-001": {
       "timeline_version": "timeline-1.0",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-4f263bd9363c",
       "entity_id": "NH-001",
       "start_date": "2026-12-15",
       "scheduled_modules": [
@@ -586,7 +626,7 @@
           "evaluation_checkpoint": "2027-02-10"
         }
       ],
-      "completion_date": "2027-02-08",
+      "completion_date": "2027-02-10",
       "target_deadline": null,
       "deadline_status": "ON_TIME",
       "events_applied": [
@@ -610,7 +650,7 @@
     },
     "PR-002": {
       "timeline_version": "timeline-1.0",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-64816e0ca075",
       "entity_id": "PR-002",
       "start_date": "2026-12-15",
       "scheduled_modules": [
@@ -664,7 +704,7 @@
           "evaluation_checkpoint": "2027-02-15"
         }
       ],
-      "completion_date": "2027-02-11",
+      "completion_date": "2027-02-15",
       "target_deadline": null,
       "deadline_status": "ON_TIME",
       "events_applied": [
@@ -680,7 +720,7 @@
     },
     "PC-003": {
       "timeline_version": "timeline-1.0",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-25b2a0124b46",
       "entity_id": "PC-003",
       "start_date": "2026-12-15",
       "scheduled_modules": [
@@ -738,7 +778,7 @@
           "evaluation_checkpoint": "2027-02-18"
         }
       ],
-      "completion_date": "2027-02-16",
+      "completion_date": "2027-02-18",
       "target_deadline": "2027-01-22",
       "deadline_status": "AT_RISK",
       "events_applied": [
@@ -759,14 +799,14 @@
           "source": "approved leave (Task-4 input)"
         }
       ],
-      "deadline_shortfall_days": 25,
+      "deadline_shortfall_days": 27,
       "action_required": "Escalate to the PoC lead/manager: increase protected learning time, reduce PoC scope, add support, or revise the deadline. No automatic change is made."
     }
   },
   "disrupted_timelines": {
     "NH-001": {
       "timeline_version": "timeline-2.0",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-4f263bd9363c",
       "entity_id": "NH-001",
       "start_date": "2026-12-15",
       "scheduled_modules": [
@@ -809,7 +849,7 @@
           "evaluation_checkpoint": "2027-02-15"
         }
       ],
-      "completion_date": "2027-02-11",
+      "completion_date": "2027-02-15",
       "target_deadline": null,
       "deadline_status": "ON_TIME",
       "events_applied": [
@@ -843,7 +883,7 @@
     },
     "PR-002": {
       "timeline_version": "timeline-2.0",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-64816e0ca075",
       "entity_id": "PR-002",
       "start_date": "2026-12-15",
       "scheduled_modules": [
@@ -897,7 +937,7 @@
           "evaluation_checkpoint": "2027-02-15"
         }
       ],
-      "completion_date": "2027-02-12",
+      "completion_date": "2027-02-15",
       "target_deadline": null,
       "deadline_status": "ON_TIME",
       "events_applied": [
@@ -923,7 +963,7 @@
     },
     "PC-003": {
       "timeline_version": "timeline-2.0",
-      "plan_version": "plan-1.0.0",
+      "plan_version": "plan-25b2a0124b46",
       "entity_id": "PC-003",
       "start_date": "2026-12-15",
       "scheduled_modules": [
@@ -981,7 +1021,7 @@
           "evaluation_checkpoint": "2027-03-01"
         }
       ],
-      "completion_date": "2027-02-26",
+      "completion_date": "2027-03-01",
       "target_deadline": "2027-01-22",
       "deadline_status": "AT_RISK",
       "events_applied": [
@@ -1012,7 +1052,7 @@
           "source": "synthetic sprint calendar event"
         }
       ],
-      "deadline_shortfall_days": 35,
+      "deadline_shortfall_days": 38,
       "action_required": "Escalate to the PoC lead/manager: increase protected learning time, reduce PoC scope, add support, or revise the deadline. No automatic change is made."
     }
   },
@@ -1075,8 +1115,8 @@
           }
         }
       ],
-      "completion_date_before": "2027-02-08",
-      "completion_date_after": "2027-02-11",
+      "completion_date_before": "2027-02-10",
+      "completion_date_after": "2027-02-15",
       "deadline_status_before": "ON_TIME",
       "deadline_status_after": "ON_TIME"
     },
@@ -1138,8 +1178,8 @@
           }
         }
       ],
-      "completion_date_before": "2027-02-11",
-      "completion_date_after": "2027-02-12",
+      "completion_date_before": "2027-02-15",
+      "completion_date_after": "2027-02-15",
       "deadline_status_before": "ON_TIME",
       "deadline_status_after": "ON_TIME"
     },
@@ -1214,8 +1254,8 @@
           }
         }
       ],
-      "completion_date_before": "2027-02-16",
-      "completion_date_after": "2027-02-26",
+      "completion_date_before": "2027-02-18",
+      "completion_date_after": "2027-03-01",
       "deadline_status_before": "AT_RISK",
       "deadline_status_after": "AT_RISK"
     }

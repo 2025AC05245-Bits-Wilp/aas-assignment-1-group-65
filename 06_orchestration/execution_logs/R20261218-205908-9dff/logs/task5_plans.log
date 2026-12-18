@@ -1,0 +1,42 @@
+{
+  "summary": [
+    {
+      "entity_id": "NH-001",
+      "track": "onboarding",
+      "modules": 4,
+      "learning_hours": 18,
+      "baseline_completion": "2027-01-14",
+      "disrupted_completion": "2027-01-25",
+      "baseline_deadline_status": "ON_TIME",
+      "disrupted_deadline_status": "ON_TIME",
+      "changed_modules": 3
+    },
+    {
+      "entity_id": "PR-002",
+      "track": "promotion",
+      "modules": 4,
+      "learning_hours": 18,
+      "baseline_completion": "2027-01-07",
+      "disrupted_completion": "2027-01-18",
+      "baseline_deadline_status": "ON_TIME",
+      "disrupted_deadline_status": "ON_TIME",
+      "changed_modules": 4
+    },
+    {
+      "entity_id": "PC-003",
+      "track": "poc_shift",
+      "modules": 4,
+      "learning_hours": 24,
+      "baseline_completion": "2027-01-21",
+      "disrupted_completion": "2027-01-29",
+      "baseline_deadline_status": "AT_RISK",
+      "disrupted_deadline_status": "AT_RISK",
+      "changed_modules": 4
+    }
+  ],
+  "quarantined": [],
+  "outputs": [
+    "outputs/part5_demo_outputs.json",
+    "outputs/part5_comparison.csv"
+  ]
+}

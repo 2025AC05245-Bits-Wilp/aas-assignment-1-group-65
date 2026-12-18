@@ -3,6 +3,7 @@ Consumes Task-4 feature outputs and the shared module catalogue.
 """
 from __future__ import annotations
 from collections import defaultdict, deque
+import hashlib, json
 
 REVIEWERS = {
     "onboarding": "Assigned Data Engineering SME; reporting manager approves sign-off",
@@ -59,25 +60,28 @@ def build_plan(record: dict, feature_result, catalogue: list) -> dict:
     modules = []
     for index, mod in enumerate(ordered, 1):
         task, threshold = EVALUATIONS.get(mod["skill"], (f"Complete a practical {mod['skill']} task and submit evidence.", 80))
+        rubric = mod.get("rubric")
         modules.append({
             "sequence": index, "module_id": mod["id"], "skill": mod["skill"],
             "target_level": mod["level_to"], "estimated_hours": mod["hours"],
             "prerequisites": [p for p in mod.get("prerequisites", []) if p in selected],
             "evaluation": {
-                "deliverable": task,
-                "rubric": [
+                "deliverable": rubric["practical_task"] if rubric else task,
+                "rubric": [{"criterion": k, "weight": v} for k,v in rubric["criteria"].items()] if rubric else [
                     {"criterion": "Technical correctness and completeness", "weight": 40},
                     {"criterion": "Practical execution and reproducibility", "weight": 25},
                     {"criterion": "Quality, security and best practices", "weight": 20},
                     {"criterion": "Explanation and evidence", "weight": 15},
                 ],
-                "pass_threshold_percent": threshold,
-                "reviewer": REVIEWERS[record["track"]],
+                "pass_threshold_percent": rubric["pass_threshold"] if rubric else threshold,
+                "rubric_id": rubric["rubric_id"] if rubric else None,
+                "rubric_version": rubric["version"] if rubric else None,
+                "reviewer": rubric["reviewer_role"] if rubric else REVIEWERS[record["track"]],
                 "sign_off_required": True,
             }
         })
     deadline = record.get("brief", {}).get("deadline") if record["track"] == "poc_shift" else None
-    return {
+    plan = {
         "entity_id": record["entity_id"], "case_id": record["case_id"], "track": record["track"],
         "as_of": feature_result.as_of, "plan_version": "plan-1.0.0",
         "generation_basis": "Task-4 point-in-time features + required_modules + module catalogue",
@@ -85,5 +89,10 @@ def build_plan(record: dict, feature_result, catalogue: list) -> dict:
             "skill_gap_severity", "skill_gap_count", "required_learning_hours",
             "weekly_available_learning_hours", "prereq_chain_depth") if k in feature_result.values},
         "target_deadline": deadline, "total_learning_hours": sum(m["estimated_hours"] for m in modules),
-        "modules": modules,
+        "modules": modules, "approval_status": "PENDING_REVIEW",
+        "uncovered_skills": feature_result.audit.get("uncovered_skills", []),
+        "source_refs": record.get("source_refs", {}),
+        "requirement_candidates": record.get("requirement_candidates", []),
     }
+    plan["plan_version"] = "plan-" + hashlib.sha256(json.dumps(plan,sort_keys=True).encode()).hexdigest()[:12]
+    return plan

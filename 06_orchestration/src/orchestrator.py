@@ -25,6 +25,8 @@ import json
 import os
 import shutil
 import subprocess
+import math
+import re
 import sys
 import time
 import traceback
@@ -153,7 +155,7 @@ def _task2(fn_name, module):
             run.data["quality"] = summary
         summary = dict(summary)
         if summary.get("failed", 0) > 0:
-            summary["_status"] = "WARNING"
+            raise StageError(f"{fn_name} reported {summary['failed']} failed records/files")
         return summary
     return stage
 
@@ -216,10 +218,9 @@ def _prepare_workspace(run):
     ignore = shutil.ignore_patterns("outputs", "tests", "__pycache__", "*.pyc", "*.sqlite")
     for d in ("04_feature_engineering", "05_customised_plan"):
         shutil.copytree(REPO / d, run.workspace / d, ignore=ignore)
-    cases_file = run.workspace / "04_feature_engineering/data/cases.json"
-    cases = json.loads(cases_file.read_text(encoding="utf-8"))
-    keep = [c for c in cases if c["entity_id"] in set(run.data["admitted_cases"])]
-    cases_file.write_text(json.dumps(keep, indent=2), encoding="utf-8")
+    from src.feature_handoff import write_contract
+    links = [link for link in run.cfg["case_links"] if link["case_id"] in run.data["admitted_cases"]]
+    write_contract(run.silver_dir, run.workspace, links, REPO)
 
 
 def _run_script(run, script, log_name):
@@ -258,25 +259,34 @@ REQUIRED_EVENT_FIELDS = ("event_id", "type", "start", "end", "weekly_hours", "re
 
 
 def validate_event(ev):
+    if not isinstance(ev, dict): return ["event must be an object"]
     errors = [f"missing {k}" for k in REQUIRED_EVENT_FIELDS if k not in ev]
-    if errors:
-        return errors
-    if ev["type"] != "capacity_override":
-        errors.append(f"unsupported type {ev['type']}")
+    if errors: return errors
+    if not isinstance(ev["event_id"],str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}",ev["event_id"]):
+        errors.append("invalid event_id")
+    if ev["type"] != "capacity_override": errors.append(f"unsupported type {ev['type']}")
     try:
-        if datetime.fromisoformat(ev["start"]) > datetime.fromisoformat(ev["end"]):
-            errors.append("start is after end")
-    except ValueError:
-        errors.append("start/end are not ISO dates")
-    if not isinstance(ev["weekly_hours"], (int, float)) or ev["weekly_hours"] < 0:
+        from datetime import date
+        if date.fromisoformat(ev["start"]) > date.fromisoformat(ev["end"]): errors.append("start is after end")
+    except (ValueError, TypeError): errors.append("start/end are not ISO dates")
+    try:
+        if datetime.fromisoformat(ev["received_at"]).tzinfo is None: errors.append("received_at requires a timezone")
+    except (ValueError, TypeError): errors.append("invalid received_at")
+    hours=ev["weekly_hours"]
+    if isinstance(hours,bool) or not isinstance(hours,(int,float)) or not math.isfinite(hours) or hours<0:
         errors.append("weekly_hours must be a non-negative number")
+    if "entity_ids" in ev and (not isinstance(ev["entity_ids"],list) or not ev["entity_ids"] or any(not isinstance(x,str) for x in ev["entity_ids"])):
+        errors.append("entity_ids must be a nonempty list of strings")
     return errors
 
 
 def read_inbox(inbox: Path):
     events = {}
     for p in sorted(inbox.glob("*.json")):
-        events[p.name] = json.loads(p.read_text(encoding="utf-8"))
+        try:
+            value=json.loads(p.read_text(encoding="utf-8"))
+            events[p.name]=value if isinstance(value,dict) else {}
+        except (ValueError,OSError): events[p.name]={}
     return dict(sorted(events.items(), key=lambda kv: str(kv[1].get("received_at", ""))))
 
 
@@ -309,20 +319,25 @@ def stage_schedule_listener(run):
     updates_dir = run.dir / "schedule_updates"
     updates_dir.mkdir(exist_ok=True)
     processed, rejected, slip_events, slip_days, latencies = [], [], 0, 0, []
+    seen = set()
     for fname, ev in events.items():
         errors = validate_event(ev)
         if errors:
             rejected.append({"file": fname, "errors": errors})
             run.log("schedule_listener", "EVENT_REJECTED", file=fname, errors=errors)
             continue
+        if ev["event_id"] in seen or (ev.get("entity_ids") and set(ev["entity_ids"]) - current.keys()):
+            rejected.append({"file":fname,"errors":["duplicate event ID or unknown target"]})
+            continue
+        seen.add(ev["event_id"])
         t0 = time.perf_counter()
-        targets = [e for e in (ev.get("entity_ids") or current) if e in current]
+        targets = list(dict.fromkeys(ev.get("entity_ids") or current))
         diffs, delayed = {}, False
         for ent in targets:
             applied[ent].append(ev)
             known = part5.known_capacity_signals(cases[ent], scfg)
             version = f"timeline-{len(applied[ent]) + 1}.0"
-            revised = sched.schedule_plan(out["plans"][ent], start, base_hours, known + applied[ent], version)
+            revised = sched.schedule_plan(out["plans"][ent], start, min(base_hours, cases[ent]["schedule"].get("protected_weekly_hours", base_hours)), known + applied[ent], version)
             diff = sched.timeline_diff(current[ent], revised)
             days = (datetime.fromisoformat(diff["completion_date_after"]) -
                     datetime.fromisoformat(diff["completion_date_before"])).days
@@ -343,6 +358,8 @@ def stage_schedule_listener(run):
                 completion={e: f"{d['completion_date_before']} -> {d['completion_date_after']} ({d['deadline_status_after']})"
                             for e, d in diffs.items()})
     (updates_dir / "current_timelines.json").write_text(json.dumps(current, indent=2), encoding="utf-8")
+    from src.operational_store import publish_plan_snapshots
+    publish_plan_snapshots(run.dir / "operational.db", out["plans"], current, {e:cases[e].get("target_role_name",cases[e]["track"]) for e in current})
     at_risk = sorted(e for e, t in current.items() if t["deadline_status"] == "AT_RISK")
     run.data["listener"] = {"events_processed": len(processed), "events_rejected": len(rejected),
                             "slippage_events": slip_events, "slippage_days": slip_days, "at_risk_cases": len(at_risk)}
@@ -403,8 +420,10 @@ def overall_status(run, stages):
 def finish(run, stages):
     status = overall_status(run, stages)
     meta = {"run_id": run.run_id, "mode": run.mode, "parent_run": run.parent, "status": status,
-            "started_at": run.started_at, "finished_at": now()}
+            "started_at": run.started_at, "finished_at": now(),
+            "pipeline_run_id": run.data.get("pipeline_run_id", run.run_id)}
     manifest = None
+    (run.dir / "events.json").write_text(json.dumps(run.data.get("events", {}), indent=2), encoding="utf-8")
     try:
         rule_versions = {"feature_registry_version": run.data.get("registry_version"),
                          "orchestration_version": run.cfg["orchestration_version"],
@@ -418,6 +437,14 @@ def finish(run, stages):
         events = {k: lineage.sha256_bytes(json.dumps(v, sort_keys=True).encode()) for k, v in run.data.get("events", {}).items()}
         manifest = lineage.build_manifest(REPO, run.dir, meta, events,
                                           run.silver_dir if run.silver_dir.exists() else None, rule_versions)
+        if run.parent:
+            parent = json.loads((run.run_root / run.parent / "manifest.json").read_text(encoding="utf-8"))
+            for k in ("inputs","configs","code"): manifest["detail"][k] = parent["detail"][k]
+            for k in ("dataset_version","config_version","code_version","feature_registry_version","quality_rules_version","scoring_config_version","pipeline_version","orchestration_version"):
+                manifest["versions"][k] = parent["versions"].get(k)
+            manifest["git"] = parent["git"]
+            manifest["versions"]["fingerprint"] = lineage.combine({k:manifest["versions"][k] for k in ("dataset_version","config_version","code_version","events_version")})
+            (run.dir/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
         run.log("lineage", "SUCCESS", fingerprint=manifest["versions"]["fingerprint"],
                 dataset=manifest["versions"]["dataset_version"], code=manifest["versions"]["code_version"])
     except Exception as e:  # noqa: BLE001
@@ -434,7 +461,8 @@ def finish(run, stages):
 
     summary = {**meta, "stages": run.results,
                "versions": manifest["versions"] if manifest else None,
-               "active_release": (read_active(run.run_root) or {}).get("run_id")}
+               "active_release": (read_active(run.run_root) or {}).get("run_id"),
+               "quality":run.data.get("quality", {}), "registry_version":run.data.get("registry_version")}
     (run.dir / "run_summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     export_evidence(run)
     print(f"\nRun {run.run_id}: {status}   (details: {run.dir.relative_to(REPO).as_posix() if run.dir.is_relative_to(REPO) else run.dir})")
@@ -445,7 +473,7 @@ def export_evidence(run):
     """Small, committable copy of the run: logs, summary, manifest, hand-off, drift and schedule updates."""
     dest = run.evidence_root / run.run_id
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("stage_log.jsonl", "run_summary.json", "manifest.json", "drift_report.json"):
+    for name in ("stage_log.jsonl", "run_summary.json", "manifest.json", "drift_report.json", "events.json"):
         if (run.dir / name).exists():
             shutil.copy2(run.dir / name, dest / name)
     for sub in ("handoff", "schedule_updates", "logs"):
@@ -479,7 +507,7 @@ def pipeline_stages():
         ("silver_handoff", stage_silver_handoff, ["quality_gates"], True),
         ("feature_store", stage_feature_store, ["silver_handoff"], True),
         ("plan_generation", stage_plan_generation, ["feature_store"], True),
-        ("schedule_listener", stage_schedule_listener, ["plan_generation"], False),
+        ("schedule_listener", stage_schedule_listener, ["plan_generation"], True),
         ("drift_monitor", stage_drift_monitor, ["schedule_listener"], False),
     ]
 
@@ -500,6 +528,10 @@ def cmd_event(args, cfg):
     if not active:
         sys.exit("No active release yet - run the full pipeline first.")
     parent_dir = run_root / active["run_id"]
+    parent_manifest = json.loads((parent_dir / "manifest.json").read_text(encoding="utf-8"))
+    current_versions = lineage.current_versions(REPO, {})["versions"]
+    if any(current_versions[k] != parent_manifest["versions"].get(k) for k in ("dataset_version", "config_version", "code_version")):
+        sys.exit("Source code, input or config has changed; run the full pipeline before applying an event.")
     ev_path = Path(args.event_file)
     ev = json.loads(ev_path.read_text(encoding="utf-8"))
     errors = validate_event(ev)
@@ -508,18 +540,21 @@ def cmd_event(args, cfg):
         print(json.dumps({"status": "EVENT_REJECTED", **run_log_reject}, indent=2))
         sys.exit("Event rejected: no timeline was changed.")
     inbox = REPO / cfg["schedule_listener"]["inbox"]
-    if args.queue:                                  # keep it in the inbox so later full runs include it
-        shutil.copy2(ev_path, inbox / ev_path.name)
 
     run = Run(cfg, "event", args.run_root, args.evidence_root, parent=active["run_id"])
     shutil.copytree(parent_dir / "workspace", run.workspace)        # reuse the parent's features and plans
     parent_summary = json.loads((parent_dir / "run_summary.json").read_text(encoding="utf-8"))
-    events = read_inbox(inbox)
-    events.setdefault(ev_path.name, ev)
+    event_snapshot = parent_dir / "events.json"
+    events = json.loads(event_snapshot.read_text(encoding="utf-8")) if event_snapshot.exists() else read_inbox(inbox)
+    if any(e.get("event_id") == ev["event_id"] for e in events.values()):
+        sys.exit("Event rejected: event_id already applied to this release.")
+    events[ev_path.name] = ev
+    if args.queue:
+        shutil.copy2(ev_path, inbox / ev_path.name)
     run.data.update({"events": dict(sorted(events.items(), key=lambda kv: str(kv[1].get("received_at", "")))),
-                     "pipeline_run_id": active["run_id"],
-                     "quality": parent_summary["stages"].get("quality_gates", {}).get("metrics", {}),
-                     "registry_version": parent_summary["stages"]["feature_store"]["metrics"]["registry_version"]})
+                     "pipeline_run_id": parent_summary.get("pipeline_run_id", active["run_id"]),
+                     "quality": parent_summary.get("quality", parent_summary["stages"].get("quality_gates", {}).get("metrics", {})),
+                     "registry_version": parent_summary.get("registry_version") or parent_summary["stages"]["feature_store"].get("metrics", {}).get("registry_version")})
     run.log("pipeline", "STARTED", mode="event", parent_run=active["run_id"], new_event=ev["event_id"])
     reused = ["ingestion", "parsing", "skill_extraction", "reconciliation", "quality_gates", "silver_handoff",
               "feature_store", "plan_generation"]
@@ -561,12 +596,13 @@ def cmd_verify(args, cfg):
     cur = lineage.current_versions(REPO, m["detail"]["events"])
     now_m = {"versions": {**m["versions"], **cur["versions"]}, "detail": cur, "outputs": m["outputs"]}
     diff = lineage.diff_manifests(m, now_m)
-    broken = lineage.verify_artifacts(run_root / args.run_id, m, None)
+    silver = REPO / json.loads((REPO / "config/pipeline_config.json").read_text())["silver_path"] / m.get("pipeline_run_id",args.run_id)
+    broken = lineage.verify_artifacts(run_root / args.run_id, m, silver)
     print(json.dumps({"run_id": args.run_id, "git_commit_of_run": m["git"]["commit"],
                       "inputs_configs_code_unchanged": diff["same_fingerprint"],
                       "changed_since_run": diff["changed_files"],
-                      "stored_artifacts_intact": [k for k in m["outputs"] if k != "silver" and k not in broken],
-                      "stored_artifacts_modified": [k for k in broken if k != "silver"]}, indent=2))
+                      "stored_artifacts_intact": [k for k in m["outputs"] if k not in broken],
+                      "stored_artifacts_modified": broken}, indent=2))
 
 
 def cmd_rollback(args, cfg):
@@ -574,7 +610,8 @@ def cmd_rollback(args, cfg):
     m = _manifest(run_root, args.to)
     if m["status"] == "FAILED":
         sys.exit(f"Run {args.to} failed; only successful runs can be served.")
-    broken = [k for k in lineage.verify_artifacts(run_root / args.to, m, None) if k != "silver"]
+    silver = REPO / json.loads((REPO / "config/pipeline_config.json").read_text())["silver_path"] / m.get("pipeline_run_id",args.to)
+    broken = lineage.verify_artifacts(run_root / args.to, m, silver)
     if broken:
         sys.exit(f"Run {args.to} artefacts no longer match its manifest: {broken}")
     promote(cfg, run_root, args.to, f"manual rollback: {args.reason}")
@@ -594,6 +631,7 @@ def cmd_demo(args, cfg):
 
     print("\n=== 1. Full run ===")
     first = cmd_run(run_ns(), cfg)
+    if first["status"] == "FAILED": return first
     if not base_file.exists():
         cmd_baseline(argparse.Namespace(from_run=first["run_id"], **roots), cfg)
         notes.append(f"No drift baseline existed, so run {first['run_id']} was approved as the baseline.")
@@ -602,6 +640,7 @@ def cmd_demo(args, cfg):
         record("Full run", first, "all stages ran")
     print("\n=== 2. Same inputs again (reproducibility) ===")
     second = cmd_run(run_ns(), cfg)
+    if second["status"] == "FAILED": return second
     run_root = Path(args.run_root or REPO / cfg["paths"]["run_root"])
     diff = lineage.diff_manifests(_manifest(run_root, first["run_id"]), _manifest(run_root, second["run_id"]))
     record("Re-run, same inputs", second,

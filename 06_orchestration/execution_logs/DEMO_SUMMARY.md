@@ -1,24 +1,23 @@
 # Task 6 - demo execution summary
 
-Generated 2026-12-17T19:35:07+00:00 by `python 06_orchestration/src/orchestrator.py demo`. Each run's full logs are in the folder of the same name next to this file.
+Generated 2026-12-18T15:29:09+00:00 by `python 06_orchestration/src/orchestrator.py demo`. Each run's full logs are in the folder of the same name next to this file.
 
 | Scenario | Run | Mode | Status | Result |
 |---|---|---|---|---|
-| Full run | `R20261218-010450-5f14` | full | SUCCESS_WITH_WARNINGS | no drift baseline yet, so drift_monitor warns; this run becomes the baseline |
-| Re-run, same inputs | `R20261218-010505-bc64` | full | SUCCESS | fingerprint same: True; changed outputs: none |
-| Injected failure at feature_store | `R20261218-010506-3499` | full | FAILED | plan_generation, schedule_listener, drift_monitor SKIPPED; previous release kept |
-| Transient failure at ingestion | `R20261218-010506-02ca` | full | SUCCESS | ingestion succeeded on attempt 2 |
-| Live event EVT-SICK-LEAVE-003 | `R20261218-010507-1a98` | event | SUCCESS | PC-003 completion 2027-02-26 -> 2027-03-05; upstream stages REUSED |
+| Full run | `R20261218-205907-36aa` | full | SUCCESS | all stages ran |
+| Re-run, same inputs | `R20261218-205907-3433` | full | SUCCESS | fingerprint same: True; changed outputs: none |
+| Injected failure at feature_store | `R20261218-205908-700f` | full | FAILED | plan_generation, schedule_listener, drift_monitor SKIPPED; previous release kept |
+| Transient failure at ingestion | `R20261218-205908-9dff` | full | SUCCESS | ingestion succeeded on attempt 2 |
+| Live event EVT-SICK-LEAVE-003 | `R20261218-205909-a0d6` | event | SUCCESS | PC-003 completion 2027-01-29 -> 2027-02-05; upstream stages REUSED |
 
 ## Clean run
 
 - Silver hand-off admitted NH-001, PR-002, PC-003; blocked BAD-004 (its Silver record was quarantined).
-- Feature registry version `52c4b7a17b89`; dataset `ds-cf7545510ffa`; config `cfg-95450bf7fc19`; code `code-c5812704f89c`; fingerprint `e9387ec90f97`.
-- Timelines after the queued events: NH-001 2027-02-16, PR-002 2027-02-19, PC-003 2027-02-26; AT_RISK: PC-003.
-- Drift alerts: RECURRING_SCHEDULE_SLIPPAGE.
+- Feature registry version `55bb49b3b7b3`; dataset `ds-cf7545510ffa`; config `cfg-7a03f442c69c`; code `code-0e53e56acf4a`; fingerprint `2e542af1d579`.
+- Timelines after the queued events: NH-001 2027-02-01, PR-002 2027-01-25, PC-003 2027-01-29; AT_RISK: PC-003.
+- Drift alerts: RECURRING_SCHEDULE_SLIPPAGE, FEATURE_DISTRIBUTION_DRIFT.
 
 ## Notes
 
-- No drift baseline existed, so run R20261218-010450-5f14 was approved as the baseline.
 - Malformed event EVT-BAD-004 rejected before any timeline changed (Event rejected: no timeline was changed.).
-- Rolled the active release back from R20261218-010507-1a98 to R20261218-010505-bc64.
+- Rolled the active release back from R20261218-205909-a0d6 to R20261218-205907-3433.

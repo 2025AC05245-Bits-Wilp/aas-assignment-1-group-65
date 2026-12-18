@@ -1,0 +1,106 @@
+{
+  "run_id": "R20261218-205909-a0d6",
+  "mode": "event",
+  "parent_run": "R20261218-205908-9dff",
+  "status": "SUCCESS",
+  "started_at": "2026-12-18T15:29:09+00:00",
+  "finished_at": "2026-12-18T15:29:09+00:00",
+  "pipeline_run_id": "R20261218-205908-9dff",
+  "stages": {
+    "ingestion": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "parsing": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "skill_extraction": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "reconciliation": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "quality_gates": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "silver_handoff": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "feature_store": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "plan_generation": {
+      "status": "REUSED",
+      "from_run": "R20261218-205908-9dff"
+    },
+    "schedule_listener": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "processed": [
+          "EVT-RELEASE-CRUNCH-001",
+          "EVT-ONCALL-ROTA-002",
+          "EVT-SICK-LEAVE-003"
+        ],
+        "rejected": [],
+        "slippage_events": 3,
+        "slippage_days": 51,
+        "at_risk": [
+          "PC-003"
+        ],
+        "completion": {
+          "NH-001": "2027-02-01",
+          "PR-002": "2027-01-25",
+          "PC-003": "2027-02-05"
+        },
+        "max_recalculation_ms": 0.2
+      }
+    },
+    "drift_monitor": {
+      "status": "SUCCESS",
+      "attempts": 1,
+      "metrics": {
+        "alerts": [
+          "RECURRING_SCHEDULE_SLIPPAGE",
+          "FEATURE_DISTRIBUTION_DRIFT"
+        ],
+        "baseline_run": "R20261218-010450-5f14",
+        "schedule": {
+          "events_processed": 3,
+          "slippage_events": 3,
+          "slippage_days": 51,
+          "at_risk_cases": 1
+        }
+      }
+    }
+  },
+  "versions": {
+    "dataset_version": "ds-cf7545510ffa",
+    "config_version": "cfg-7a03f442c69c",
+    "code_version": "code-0e53e56acf4a",
+    "events_version": "evt-37da475cf1ec",
+    "fingerprint": "22cfa6566dfd",
+    "feature_registry_version": "55bb49b3b7b3",
+    "orchestration_version": "orch-1.0.0",
+    "pipeline_version": "1.0.0",
+    "quality_rules_version": "1.0",
+    "scoring_config_version": "sc-1.0.0",
+    "drift_baseline_version": "base-8617f1b3d7f6"
+  },
+  "active_release": "R20261218-205909-a0d6",
+  "quality": {
+    "records_checked": 64,
+    "passed": 59,
+    "passed_with_fallback": 0,
+    "quarantined": 5,
+    "missing_datasets": 0,
+    "failed": 0
+  },
+  "registry_version": "55bb49b3b7b3"
+}

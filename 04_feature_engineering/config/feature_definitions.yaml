@@ -37,6 +37,9 @@ features:
   - {name: feedback_360_score, view: fitment_gap, dtype: float, tracks: [promotion], consumer: [plan_engine, model],
      source: "360 / mentor feedback", formula: "mean(score)/5",
      safeguards: {skew: "shared fn", leakage: "feedback.ts <= as_of", fairness: "restricted-visibility source; aggregate only"}}
+  - {name: work_history_coverage, view: fitment_gap, dtype: float, tracks: [promotion, poc_shift], consumer: [plan_engine],
+     source: "validated project history skills_used + target requirements", formula: "sum(weight of target skills evidenced in projects)/sum(target weights)",
+     safeguards: {skew: "shared fn", leakage: "only visible project records", fairness: "no schedule input"}}
   - {name: delivery_velocity_norm, view: fitment_gap, dtype: float, tracks: [promotion], consumer: [model],
      source: "project delivery history + HRMS available days",
      formula: "story_points_90d / available_days_90d  (available = working days minus approved leave minus shift-off days)",

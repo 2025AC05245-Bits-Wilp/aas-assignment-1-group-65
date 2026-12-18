@@ -1,0 +1,72 @@
+{
+  "event": {
+    "event_id": "EVT-SICK-LEAVE-003",
+    "type": "capacity_override",
+    "description": "Approved sick leave for one week; no study time",
+    "entity_ids": [
+      "PC-003"
+    ],
+    "start": "2027-01-04",
+    "end": "2027-01-08",
+    "weekly_hours": 0,
+    "received_at": "2026-12-19T08:15:00+05:30",
+    "source": "synthetic HRMS leave feed"
+  },
+  "targets": [
+    "PC-003"
+  ],
+  "recalculation_ms": 0.1,
+  "diffs": {
+    "PC-003": {
+      "from_version": "timeline-2.0",
+      "to_version": "timeline-3.0",
+      "changed_module_count": 3,
+      "changes": [
+        {
+          "module_id": "M10",
+          "before": {
+            "start_date": "2026-12-29",
+            "end_date": "2027-01-07",
+            "evaluation_checkpoint": "2027-01-11"
+          },
+          "after": {
+            "start_date": "2026-12-29",
+            "end_date": "2027-01-15",
+            "evaluation_checkpoint": "2027-01-18"
+          }
+        },
+        {
+          "module_id": "M11",
+          "before": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          },
+          "after": {
+            "start_date": "2027-01-18",
+            "end_date": "2027-01-21",
+            "evaluation_checkpoint": "2027-01-25"
+          }
+        },
+        {
+          "module_id": "M12",
+          "before": {
+            "start_date": "2027-01-19",
+            "end_date": "2027-01-27",
+            "evaluation_checkpoint": "2027-01-29"
+          },
+          "after": {
+            "start_date": "2027-01-26",
+            "end_date": "2027-02-03",
+            "evaluation_checkpoint": "2027-02-05"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-29",
+      "completion_date_after": "2027-02-05",
+      "deadline_status_before": "AT_RISK",
+      "deadline_status_after": "AT_RISK",
+      "completion_delay_days": 7
+    }
+  }
+}

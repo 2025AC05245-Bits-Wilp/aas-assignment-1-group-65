@@ -20,7 +20,7 @@ import subprocess
 from pathlib import Path
 
 CODE_DIRS = ["src", "04_feature_engineering/src", "05_customised_plan/src", "06_orchestration/src"]
-CONFIG_GLOBS = ["config/*.json", "04_feature_engineering/config/*.yaml", "06_orchestration/config/*.yaml"]
+CONFIG_GLOBS = ["config/*.json", "04_feature_engineering/config/*.yaml", "06_orchestration/config/*.yaml", "05_customised_plan/events/*.json", "requirements.txt"]
 # The approved drift baseline only changes alerts, never plans, so it is versioned on its own
 # (drift_baseline_version in the manifest) and kept out of the fingerprint.
 FEATURE_INPUT_GLOBS = ["04_feature_engineering/data/*.json"]   # Task-4 case snapshot + module catalogue
@@ -120,7 +120,7 @@ def build_manifest(repo: Path, run_dir: Path, run_meta: dict, events: dict, silv
     cur = current_versions(repo, events)
     manifest = {
         "run_id": run_meta["run_id"], "mode": run_meta["mode"], "parent_run": run_meta.get("parent_run"),
-        "status": run_meta["status"], "started_at": run_meta["started_at"], "finished_at": run_meta["finished_at"],
+        "status": run_meta["status"], "pipeline_run_id":run_meta.get("pipeline_run_id",run_meta["run_id"]), "started_at": run_meta["started_at"], "finished_at": run_meta["finished_at"],
         "git": git_info(repo),
         "versions": {**cur["versions"], **rule_versions},
         "outputs": output_hashes(run_dir, silver_dir),

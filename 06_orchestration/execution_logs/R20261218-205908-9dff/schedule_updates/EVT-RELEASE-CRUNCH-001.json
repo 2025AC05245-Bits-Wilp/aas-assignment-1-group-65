@@ -1,0 +1,199 @@
+{
+  "event": {
+    "event_id": "EVT-RELEASE-CRUNCH-001",
+    "type": "capacity_override",
+    "description": "Two-week release crunch; study capacity reduced to 1.5 hours/week",
+    "start": "2026-12-21",
+    "end": "2027-01-03",
+    "weekly_hours": 1.5,
+    "received_at": "2026-12-17T09:00:00+05:30",
+    "source": "synthetic sprint calendar event (same event as Task 5)"
+  },
+  "targets": [
+    "NH-001",
+    "PR-002",
+    "PC-003"
+  ],
+  "recalculation_ms": 0.2,
+  "diffs": {
+    "NH-001": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 3,
+      "changes": [
+        {
+          "module_id": "M02",
+          "before": {
+            "start_date": "2026-12-22",
+            "end_date": "2026-12-25",
+            "evaluation_checkpoint": "2026-12-28"
+          },
+          "after": {
+            "start_date": "2026-12-22",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          }
+        },
+        {
+          "module_id": "M03",
+          "before": {
+            "start_date": "2026-12-29",
+            "end_date": "2027-01-04",
+            "evaluation_checkpoint": "2027-01-06"
+          },
+          "after": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          }
+        },
+        {
+          "module_id": "M04",
+          "before": {
+            "start_date": "2027-01-07",
+            "end_date": "2027-01-12",
+            "evaluation_checkpoint": "2027-01-14"
+          },
+          "after": {
+            "start_date": "2027-01-19",
+            "end_date": "2027-01-22",
+            "evaluation_checkpoint": "2027-01-25"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-14",
+      "completion_date_after": "2027-01-25",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME",
+      "completion_delay_days": 11
+    },
+    "PR-002": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 4,
+      "changes": [
+        {
+          "module_id": "M05",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-21",
+            "evaluation_checkpoint": "2026-12-23"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-24",
+            "evaluation_checkpoint": "2026-12-28"
+          }
+        },
+        {
+          "module_id": "M07",
+          "before": {
+            "start_date": "2026-12-22",
+            "end_date": "2026-12-25",
+            "evaluation_checkpoint": "2026-12-28"
+          },
+          "after": {
+            "start_date": "2026-12-25",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          }
+        },
+        {
+          "module_id": "M08",
+          "before": {
+            "start_date": "2026-12-28",
+            "end_date": "2026-12-29",
+            "evaluation_checkpoint": "2026-12-31"
+          },
+          "after": {
+            "start_date": "2027-01-06",
+            "end_date": "2027-01-07",
+            "evaluation_checkpoint": "2027-01-11"
+          }
+        },
+        {
+          "module_id": "M06",
+          "before": {
+            "start_date": "2026-12-30",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          },
+          "after": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-07",
+      "completion_date_after": "2027-01-18",
+      "deadline_status_before": "ON_TIME",
+      "deadline_status_after": "ON_TIME",
+      "completion_delay_days": 11
+    },
+    "PC-003": {
+      "from_version": "timeline-1.0",
+      "to_version": "timeline-2.0",
+      "changed_module_count": 4,
+      "changes": [
+        {
+          "module_id": "M09",
+          "before": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-21",
+            "evaluation_checkpoint": "2026-12-23"
+          },
+          "after": {
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-24",
+            "evaluation_checkpoint": "2026-12-28"
+          }
+        },
+        {
+          "module_id": "M10",
+          "before": {
+            "start_date": "2026-12-24",
+            "end_date": "2026-12-30",
+            "evaluation_checkpoint": "2027-01-01"
+          },
+          "after": {
+            "start_date": "2026-12-29",
+            "end_date": "2027-01-07",
+            "evaluation_checkpoint": "2027-01-11"
+          }
+        },
+        {
+          "module_id": "M11",
+          "before": {
+            "start_date": "2026-12-31",
+            "end_date": "2027-01-05",
+            "evaluation_checkpoint": "2027-01-07"
+          },
+          "after": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-14",
+            "evaluation_checkpoint": "2027-01-18"
+          }
+        },
+        {
+          "module_id": "M12",
+          "before": {
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-19",
+            "evaluation_checkpoint": "2027-01-21"
+          },
+          "after": {
+            "start_date": "2027-01-19",
+            "end_date": "2027-01-27",
+            "evaluation_checkpoint": "2027-01-29"
+          }
+        }
+      ],
+      "completion_date_before": "2027-01-21",
+      "completion_date_after": "2027-01-29",
+      "deadline_status_before": "AT_RISK",
+      "deadline_status_after": "AT_RISK",
+      "completion_delay_days": 8
+    }
+  }
+}
